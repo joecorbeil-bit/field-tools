@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+html{touch-action:manipulation}.two input{font-size:16px!important}
 :root{
   --bg:#EEF2F6; --surface:#FFFFFF; --sunk:#F3F6F9; --ink:#00143B; --muted:#56667E; --line:#CDD6E0;
   --brand:#137FC0; --brand-ink:#FFFFFF; --brand-deep:#00143B; --brand-hi:#5BB4F0; --accent:#F2C230; --accent-ink:#1F1A05;
@@ -87,7 +88,7 @@ main.wrap{margin-top:0}
 .sechead small{font-family:"Barlow",sans-serif;font-weight:500;font-size:14px;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .two > *{min-width:0}
-.two input{min-width:0;padding:0 8px;font-size:15px}
+.two input{min-width:0;padding:0 8px;font-size:16px}
 .in{height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);padding:0 10px;font-size:16px;width:100%;min-width:0;color:var(--ink)}
 .lrow{display:grid;grid-template-columns:1fr 72px 36px;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
 .lrow:first-child{border-top:none;padding-top:0}
@@ -458,6 +459,9 @@ body::before{background:#FFFFFF}
 .chip .csm{font-size:14px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
 .tchips .chip{padding:0 3px;white-space:nowrap}
 .brandbar .who.tagline{color:#137FC0;font-weight:700;letter-spacing:.2px}
+/* No double-tap zoom (pinch zoom still works); text boxes at 16px or more so iPhone doesn't zoom on tap */
+html,body,button,a,input,label,select,textarea,[data-act]{touch-action:manipulation}
+input,textarea,select{font-size:max(16px,1em)}
 /* Time card summary strip */
 .tsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-bottom:1px solid var(--line)}
 .tsum div{padding:9px 14px;display:flex;flex-direction:column}
