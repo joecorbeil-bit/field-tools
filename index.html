@@ -755,6 +755,21 @@ body.desk .homewrap>.tcrow{grid-column:auto;grid-template-columns:minmax(0,1fr)}
 body.desk .homewrap>.tcrow>.wcard{margin:0}
 
 </style>
+<style>/* ---- modules/feedback.css ---- */
+/* Help & Feedback (0.27) */
+.fbseg{grid-template-columns:1fr;padding:0;margin:0 0 14px}
+.fbseg button{height:46px;font-size:15.5px}
+.fbdiag{margin:4px 0 14px;font-size:13px}
+.fbdiag summary{font-weight:700;cursor:pointer}
+.fbdiag ul{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fbdiag li{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-top:1px solid var(--line)}
+.fbdiag li:first-child{border-top:none}
+.fbdiag li span{color:var(--muted)}
+.fbdiag li b{text-align:right;font-weight:600}
+.fbsent{background:var(--sunk);border-radius:10px;padding:8px 10px}
+#fb-mod{width:100%;height:52px;padding:0 12px;font-size:17px}
+
+</style>
 <script>/* ---- modules/weather-icons.js ---- */
 /* Weather icons: one vector definition, two renderers (SVG for screens, jsPDF for PDFs).
    No emojis, no image files, works offline. Shapes differ by outline as well as color so they
@@ -1666,8 +1681,9 @@ const noJsonFiles = files => (files || []).filter(f => !(f && (/\.json$/i.test(f
    (github.com/joecorbeil-bit/field-tools, index.html, commit f84d8b2). Do not edit them. */
 const PDF_TEMPLATES = Object.freeze(window.PIPELINE_DEV
   ? { time:"redesign-2026", stockRequisition:"redesign-2026", stockReturn:"redesign-2026", tm:"redesign-2026" }
-  : { time:"approved-v0.19", stockRequisition:"approved-v0.19", stockReturn:"approved-v0.19", tm:"approved-v0.19" });
-function makeTMFiles(){ return PDF_TEMPLATES.tm === "approved-v0.19" ? makeTMFilesV019() : makeTMFilesRedesign(); }
+  : { time:"approved-v0.19", stockRequisition:"approved-v0.19", stockReturn:"approved-v0.19", tm:"approved-v0.19-fillable" });
+/* T&M: production uses the approved v0.19 layout with editable fields (modules/tm-fillable.js, 0.27). */
+function makeTMFiles(){ const t = PDF_TEMPLATES.tm; return t === "approved-v0.19-fillable" && typeof makeTMFilesFillable === "function" ? makeTMFilesFillable() : t.startsWith("approved-v0.19") ? makeTMFilesV019() : makeTMFilesRedesign(); }
 function buildPdf(){ return PDF_TEMPLATES.time === "approved-v0.19" ? buildPdfV019() : buildPdfRedesign(); }
 function buildMat(now){ const t = state.matMode === "ret" ? PDF_TEMPLATES.stockReturn : PDF_TEMPLATES.stockRequisition;
   return t === "approved-v0.19" ? buildMatV019(now) : buildMatRedesign(now); }
@@ -1863,6 +1879,139 @@ async function addImagePagesV019(doc, blobs, title, sub, per){
     doc.addImage(u, "JPEG", 36 + (bw-iw)/2, by, iw, ih);
     doc.setFontSize(8); doc.setTextColor(86,102,126); doc.text(`${title.split(" ")[0]} ${i+1} of ${blobs.length}`, 306, by + ih + 11, { align:"center" });
   }
+}
+
+</script>
+<script>/* ---- modules/tm-fillable.js ---- */
+/* Fillable T&M slip (production 0.27): the approved v0.19 "JOB INVOICE" layout, drawn by the same code as
+   buildTMV019 (modules/pdf-templates.js), except that every value is an editable AcroForm text field instead of
+   printed text, and the empty pricing cells are empty fields. No calculations, no locked fields, no flattening.
+   Fields are added with pdf-lib (already loaded for supply-slip PDFs). If pdf-lib isn't available, the plain v0.19
+   slip is produced instead, so a slip is never lost. Field names are unique across pages (e.g. Mat_37_Qty on page 2). */
+const TM_INK = [0, 20, 59];
+function buildTMFillable(){
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"pt", format:"letter" });
+  const d = tmd(), j = jobOf(d.job) || { name:"", no:"" };
+  const { lab, mats } = tmIssues(); lab.sort((a,b) => (a.date||"").localeCompare(b.date||""));
+  const BLK = [0,0,0], GRAY = [217,217,217];
+  const L = 36, M = 354, R0 = 360, R = 578;
+  const fields = [];
+  /* F: an editable field at x, top, w, h (points from the top-left), on the current page. */
+  const F = (name, x, top, w, h, value, o = {}) => fields.push({ name, page:doc.getNumberOfPages() - 1, x, top, w, h, value:String(value ?? "").trim(), size:o.s || 9, align:o.a || "left", multi:!!o.m });
+  const box = (x,y,w,h,fill) => { if (fill){ doc.setFillColor(...GRAY); doc.rect(x,y,w,h,"FD"); } else doc.rect(x,y,w,h); };
+  const t = (s,x,y,o={}) => { doc.setFont("helvetica", o.b ? "bold" : "normal"); doc.setFontSize(o.s || 9); doc.setTextColor(...(o.c || BLK)); doc.text(String(s ?? ""), x, y, { align:o.a || "left", maxWidth:o.w }); };
+  doc.setDrawColor(...BLK); doc.setLineWidth(0.6);
+  doc.addImage(TM_LH, "JPEG", L, 26, 150, 150*259/430);
+  t("JOB INVOICE", R, 50, { b:1, s:18, a:"right" });
+  t("TO:", L, 134, { s:10 }); doc.line(62,136,300,136); doc.line(L,154,300,154); doc.line(L,172,300,172);
+  F("Customer_To_1", 64, 121, 236, 15, d.to, { s:10 }); F("Customer_To_2", L, 140, 264, 14, ""); F("Customer_To_3", L, 158, 264, 14, "");
+  // header box
+  const hb = [[64,[["ORDER TAKEN BY",d.takenBy,360,110,"Order_Taken_By"],["DATE OF ORDER",mdy(d.orderDate),470,108,"Date_Of_Order"]]],[89,[["STARTING DATE",mdy(d.startDate),360,110,"Starting_Date"],["MJM JOB #",j.no,470,108,"Job_Number"]]],[114,[["JOB NAME",j.name,360,218,"Job_Name"]]],[139,[["JOB LOCATION",d.location,360,218,"Job_Location"]]]];
+  hb.forEach(([y,cells]) => cells.forEach(([lbl,val,x,w,name]) => { box(x,y,w,25); t(lbl, x+3, y+7, { s:5.5 }); F(name, x+2, y+8.5, w-4, 16, val, { s:10 }); }));
+  // materials
+  const mc = [36,66,232,292,354]; box(L,180,M-L,18,1);
+  [["QTY",51],["MATERIALS",149],["PRICE",262],["AMOUNT",323]].forEach(([s,x]) => t(s, x, 192, { s:8.5, a:"center" }));
+  for (let i = 1; i < 4; i++) doc.line(mc[i],180,mc[i],666);
+  const MR = 36, rowH = 13, nn = i => String(i + 1).padStart(2, "0");
+  for (let i = 0; i <= MR; i++) doc.line(L, 198 + i*rowH, M, 198 + i*rowH);
+  doc.line(L,180,L,666); doc.line(M,180,M,666);
+  for (let i = 0; i < MR; i++){ const m = mats[i] || {}, y = 198 + i*rowH + 0.8;
+    F(`Mat_${nn(i)}_Qty`, 37.5, y, 27, 11.4, m.qty, { s:8.5, a:"center" }); F(`Mat_${nn(i)}_Description`, 67.5, y, 163, 11.4, m.item, { s:8.5 });
+    F(`Mat_${nn(i)}_Price`, 233.5, y, 57, 11.4, "", { s:8.5, a:"right" }); F(`Mat_${nn(i)}_Amount`, 293.5, y, 59, 11.4, "", { s:8.5, a:"right" }); }
+  box(L,666,196,30); box(232,666,122,30);
+  t("DATE COMPLETED", L+3, 675, { b:1, s:7.5 }); t("TOTAL MATERIALS", 235, 675, { b:1, s:7.5 });
+  F("Date_Completed", L+2, 678, 192, 16, mdy(d.completed), { s:10 }); F("Materials_Box_Total", 234, 678, 118, 16, "", { s:10, a:"right" });
+  t("Work ordered by:", L, 712, { s:9 }); doc.line(L,715,M,715); F("Work_Ordered_By", 110, 701, 244, 13.5, d.orderedBy, { s:10 });
+  t("Signature:", L, 740, { s:9 }); doc.line(L,743,M,743);
+  if (d.sig){ doc.addImage(d.sig, "PNG", 88, 714, 150, 28); t("Signed " + new Date(d.sigAt).toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}), M, 740, { s:6.5, a:"right" }); }
+  t("I hereby acknowledge the satisfactory completion of the above described work.", L, 756, { s:6.5 });
+  // description (same font sizing as v0.19; text that doesn't fit continues on page 2, as before)
+  box(R0,180,R-R0,18,1); t("DESCRIPTION OF WORK", (R0+R)/2, 192, { s:8.5, a:"center" }); box(R0,198,R-R0,222);
+  doc.setFont("helvetica","normal");
+  let fs = 9, dl = [], DL = 0, lead = 11;
+  for (fs = 9; fs >= 6.5; fs -= 0.5){ doc.setFontSize(fs); lead = fs * 1.22; dl = doc.splitTextToSize(d.desc.trim(), R-R0-12); DL = Math.floor((222 - 10) / lead); if (dl.length <= DL) break; }
+  if (fs < 6.5){ fs = 6.5; doc.setFontSize(fs); lead = fs * 1.22; dl = doc.splitTextToSize(d.desc.trim(), R-R0-12); DL = Math.floor((222 - 10) / lead); }
+  F("Description_Of_Work", R0+2, 200, R-R0-4, 218, dl.slice(0, DL).join(" "), { s:fs, m:1 });
+  // other
+  const ov = [...OTHERS.map(([k,l]) => [l.toUpperCase()+":", d.other[k], k]), ["TOTAL OTHER","","total"]];
+  ov.forEach(([l,v,k],i) => { const y = 420 + i*13; doc.rect(R0,y,110,13); doc.rect(470,y,108,13); t(l, R0+3, y+9.5, { s:8 });
+    doc.setFontSize(8); const lw = doc.getTextWidth(l) + 5;
+    if (k !== "total") F(`Other_${i + 1}_${k}_Detail`, R0+2+lw, y+0.8, 107-lw, 11.4, v, { s:7.5 });
+    F(k === "total" ? "Total_Other_Amount" : `Other_${i + 1}_${k}_Amount`, 471.5, y+0.8, 105, 11.4, "", { s:8, a:"right" }); });
+  // labor
+  box(R0,511,R-R0,15,1); [["LABOR",R0+3,"left"],["HRS",485,"center"],["RATE",517.5,"center"],["AMOUNT",556.5,"center"]].forEach(([s,x,a]) => t(s, x, 521.5, { s:8, a }));
+  [470,500,535].forEach(x => doc.line(x,511,x,669));
+  const LR = 10;
+  for (let i = 0; i <= LR + 1; i++) doc.line(R0, 526 + i*13, R, 526 + i*13);
+  doc.line(R0,511,R0,669); doc.line(R,511,R,669);
+  for (let i = 0; i < LR; i++){ const l = lab[i], y = 526 + i*13 + 0.8;
+    F(`Labor_${nn(i)}_Employee`, R0+2, y, 107, 11.4, l ? `${l.name}  ${md2(l.date)}` : "", { s:7.5 }); F(`Labor_${nn(i)}_Hours`, 471.5, y, 27, 11.4, l ? l.hrs : "", { s:8, a:"center" });
+    F(`Labor_${nn(i)}_Rate`, 501.5, y, 32, 11.4, "", { s:8, a:"right" }); F(`Labor_${nn(i)}_Amount`, 536.5, y, 40, 11.4, "", { s:8, a:"right" }); }
+  t("Total Hours", R0+3, 656+9.5, { s:8 }); F("Labor_Total_Hours", 471.5, 656.8, 27, 11.4, fmt(tmHours()), { s:8, a:"center" });
+  F("Labor_Total_Rate", 501.5, 656.8, 32, 11.4, "", { s:8, a:"right" }); F("Labor_Total_Amount", 536.5, 656.8, 40, 11.4, "", { s:8, a:"right" });
+  ["TOTAL LABOR","TOTAL MATERIALS","MATERIAL TAX","OTHER","TOTAL"].forEach((s,i) => { const y = 669 + i*13; doc.line(R0,y+13,R,y+13); t(s, 532, y+9.5, { s:8, a:"right" });
+    F(["Total_Labor","Total_Materials","Material_Tax","Total_Other_Charges","Grand_Total"][i], 536.5, y+0.8, 40, 11.4, "", { s:8, a:"right" }); });
+  doc.line(535,669,535,734);
+  // overflow page (same tables as v0.19; values become fields, PRICE / RATE / AMOUNT stay blank fields)
+  const moreM = mats.slice(MR), moreL = lab.slice(LR), moreD = dl.slice(DL);
+  if (moreM.length || moreL.length || moreD.length){
+    doc.addPage(); t("JOB INVOICE, continued", L, 50, { b:1, s:14 }); t(`MJM JOB # ${j.no}   ${j.name}   Ordered ${mdy(d.orderDate)}`, L, 68, { s:9 });
+    let y = 84; const base = { theme:"grid", margin:{ left:L, right:L }, styles:{ lineColor:BLK, lineWidth:0.6, textColor:TM_INK, fontSize:8.5 }, headStyles:{ fillColor:GRAY, textColor:BLK } };
+    /* Body cells: measured with their text, drawn empty, and replaced by a field with that text. */
+    const asFields = names => ({ willDrawCell:c => { if (c.section === "body"){ c.cell.__v = c.cell.text.join(" "); c.cell.text = []; } },
+      didDrawCell:c => { if (c.section !== "body") return; const n = names(c.row.index, c.column.index); if (n) F(n, c.cell.x + 1.5, c.cell.y + 1, c.cell.width - 3, c.cell.height - 2, c.cell.__v, { s:8.5, a:c.column.index === 0 && n.includes("Qty") ? "center" : n.match(/Price|Amount|Rate/) ? "right" : "left" }); } });
+    if (moreD.length){ t("DESCRIPTION OF WORK (continued)", L, y, { b:1, s:9 }); const h = moreD.length*11 + 6;
+      F("Description_Of_Work_Continued", L, y + 4, 540, h, moreD.join(" "), { s:9, m:1 }); y += 24 + moreD.length*11; }
+    if (moreM.length){ doc.autoTable({ ...base, startY:y, head:[["QTY","MATERIALS","PRICE","AMOUNT"]], body:moreM.map(m => [m.qty, m.item, "", ""]), columnStyles:{0:{cellWidth:40},2:{cellWidth:70},3:{cellWidth:70}},
+      ...asFields((r, c) => `Mat_${MR + r + 1}_${["Qty","Description","Price","Amount"][c]}`) }); y = doc.lastAutoTable.finalY + 14; }
+    if (moreL.length){ doc.autoTable({ ...base, startY:y, head:[["LABOR","DATE","HRS","RATE","AMOUNT"]], body:moreL.map(l => [l.name, md2(l.date), l.hrs, "", ""]),
+      ...asFields((r, c) => `Labor_${LR + r + 1}_${["Employee","Date","Hours","Rate","Amount"][c]}`) }); }
+  }
+  return { doc, fields };
+}
+/* Turns the recorded spots into AcroForm text fields with their values (pdf-lib), in reading order:
+   header, materials, totals, description, other charges, labor, page 2. No borders or backgrounds. */
+async function tmAddFields(bytes, fields){
+  const { PDFDocument, StandardFonts, rgb, TextAlignment, PDFName, PDFBool } = PDFLib;
+  const pdf = await PDFDocument.load(bytes), form = pdf.getForm(), helv = await pdf.embedFont(StandardFonts.Helvetica), pages = pdf.getPages();
+  const ink = rgb(TM_INK[0] / 255, TM_INK[1] / 255, TM_INK[2] / 255), ALIGN = { left:TextAlignment.Left, center:TextAlignment.Center, right:TextAlignment.Right };
+  for (const f of fields){
+    const pg = pages[f.page], H = pg.getHeight(), tf = form.createTextField(f.name);
+    if (f.multi) tf.enableMultiline();
+    let size = f.size;
+    if (!f.multi && f.value){ while (size > 5 && helv.widthOfTextAtSize(f.value, size) > f.w - 4) size -= 0.25; if (helv.widthOfTextAtSize(f.value, size) > f.w - 4){ tf.enableMultiline(); size = Math.max(5, Math.min(size, f.h / 2.4)); } }
+    if (f.value) tf.setText(f.value);
+    tf.addToPage(pg, { x:f.x, y:H - f.top - f.h, width:f.w, height:f.h, font:helv, textColor:ink, borderWidth:0, borderColor:undefined, backgroundColor:undefined });
+    tf.setFontSize(size); tf.setAlignment(ALIGN[f.align] || TextAlignment.Left);
+    tf.acroField.getWidgets().forEach(w => { const mk = w.dict.get(PDFName.of("MK")); if (mk){ mk.delete(PDFName.of("BG")); mk.delete(PDFName.of("BC")); } });
+  }
+  form.updateFieldAppearances(helv);
+  form.acroForm.dict.set(PDFName.of("NeedAppearances"), PDFBool.False);
+  return pdf;
+}
+/* Same steps as makeTMFilesV019 (photos, supply slips, PDF slips, file name), with the fillable slip. */
+async function makeTMFilesFillable(){
+  if (!window.PDFLib) return makeTMFilesV019();   // can't add fields without pdf-lib: plain approved slip
+  const d = tmd(), j = jobOf(d.job) || {}, name = tmFileName(), atts = d.atts || [];
+  await loadAtts();
+  if (atts.some(a => !attMem.has(a.id))) toast("Some attachments were lost on this phone and were skipped.");
+  const { doc, fields } = buildTMFillable(), sub = `MJM JOB # ${j.no || ""}   ${j.name || ""}   T&M ordered ${mdy(d.orderDate)}`;
+  const imgs = k => atts.filter(a => a.kind === k && a.type === "img" && attMem.has(a.id)).map(a => attMem.get(a.id));
+  await addImagePagesV019(doc, imgs("photo"), "Photos of work completed", sub, 2);
+  await addImagePagesV019(doc, imgs("slip"), "Supply house slips", sub, 1);
+  let out;
+  try { out = await tmAddFields(doc.output("arraybuffer"), fields); }
+  catch(e){ console.warn("Fillable T&M failed; using the plain slip", e); return makeTMFilesV019(); }
+  const extra = [], pdfs = atts.filter(a => a.type === "pdf" && attMem.has(a.id));
+  const asFile = a => new File([attMem.get(a.id)], a.name || "Supply slip.pdf", { type:"application/pdf" });
+  for (const a of pdfs){ try { const src = await PDFLib.PDFDocument.load(await attMem.get(a.id).arrayBuffer(), { ignoreEncryption:true });
+    (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg)); } catch(e){ extra.push(asFile(a)); } }
+  const bytes = await out.save({ updateFieldAppearances:false });
+  const files = [new File([bytes], name, { type:"application/pdf" }), ...extra];
+  const mb = files.reduce((t,f) => t + f.size, 0) / 1048576;
+  if (extra.length) toast(`${extra.length} supply slip ${extra.length===1?"PDF":"PDFs"} attached separately.`);
+  else if (mb > 20) toast(`This is ${mb.toFixed(0)} MB. Some email won’t take files that big.`);
+  return { files, title:`T&M - ${j.no || ""} ${j.name || ""} - ${d.orderDate}` };
 }
 
 </script>
@@ -3152,6 +3301,101 @@ function etoSnapshot(){
 }
 
 </script>
+<script>/* ---- modules/feedback.js ---- */
+/* Help & Feedback (0.27): Settings → Help & Feedback. Builds a standard email the employee reviews and sends from
+   their own email app. Nothing is sent in the background; no database, analytics or tracking. Only the details
+   shown on screen go in the email (name, app version, time, device, OS, browser, app mode). */
+const FEEDBACK_CONFIG = Object.freeze({ to:"" });   // recipient; "" = employee fills in the To line
+const FB_TYPES = Object.freeze([
+  { id:"problem", label:"Report a Problem", code:"Bug Report" },
+  { id:"improve", label:"Suggest an Improvement", code:"Improvement" },
+  { id:"feature", label:"Request a New Feature", code:"Feature Request" }]);
+const FB_MODULES = Object.freeze(["Time card", "Earned Time Off & Holidays", "Daily Report", "T&M slip", "Stock room requisition", "Stock room return", "Valve charts",
+  "Test witness", "Job photos", "Toolbox talks", "Trade tools", "Resources", "Sent history", "Settings", "General", "Other"]);
+const FB_ACTIONS = new Set(["fbopen", "fbtype", "fbsend", "fbshare", "fbclear"]);
+const FB_SHEETS = new Set(["feedback"]);
+let fbDraft = { type:"problem", module:"", subject:"", desc:"", shot:null }, fbOpened = false;
+
+function fbEnv(){
+  const ua = navigator.userAgent || "", p = navigator.platform || "", touch = navigator.maxTouchPoints > 1;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (p === "MacIntel" && touch), android = /Android/.test(ua);
+  const device = /iPad/.test(ua) || (p === "MacIntel" && touch) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : android ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet") : "Computer";
+  const v = (re, f = s => s.replace(/_/g, ".")) => { const m = ua.match(re); return m ? f(m[1]) : ""; };
+  const os = ios ? `iOS ${v(/OS (\d+[_\d]*) like Mac/) || v(/Version\/([\d.]+)/)}`.trim() : android ? `Android ${v(/Android ([\d.]+)/)}`.trim()
+    : /Windows NT/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /CrOS/.test(ua) ? "ChromeOS" : /Linux/.test(ua) ? "Linux" : "Unknown";
+  const browser = /EdgA?\/([\d.]+)/.test(ua) ? `Edge ${v(/EdgA?\/([\d]+)/)}` : /CriOS\/([\d.]+)/.test(ua) ? `Chrome (iOS) ${v(/CriOS\/(\d+)/)}` : /FxiOS\/([\d.]+)/.test(ua) ? `Firefox (iOS) ${v(/FxiOS\/(\d+)/)}`
+    : /Firefox\/([\d.]+)/.test(ua) ? `Firefox ${v(/Firefox\/(\d+)/)}` : /Chrome\/([\d.]+)/.test(ua) ? `Chrome ${v(/Chrome\/(\d+)/)}` : /Safari\//.test(ua) ? `Safari ${v(/Version\/([\d.]+)/)}`.trim() : "Unknown";
+  let mode = "Browser";
+  try { if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) mode = "Installed app (home screen)"; } catch(e){}
+  return { device, os, browser, mode };
+}
+const fbType = () => FB_TYPES.find(t => t.id === fbDraft.type) || FB_TYPES[0];
+function fbStamp(){ const n = new Date(), p = x => String(x).padStart(2, "0");
+  return { text:n.toLocaleString("en-US", { year:"numeric", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZoneName:"short" }),
+    id:`FB-${n.getFullYear()}${p(n.getMonth() + 1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}` }; }
+/* The standard email. One "Label: value" per line, so a future Power Automate flow can read it. */
+function fbEmail(){
+  const e = fbEnv(), s = fbStamp(), t = fbType(), mod = fbDraft.module || "General";
+  const subject = `Pipeline Feedback | ${t.code} | ${mod} | v${APP_VERSION}`;
+  const body = ["PIPELINE EMPLOYEE FEEDBACK", "",
+    `Feedback ID: ${s.id}`, `Feedback Type: ${t.label}`, `Affected Module: ${mod}`, `Subject: ${fbDraft.subject.trim() || "(none)"}`,
+    `Employee: ${(state.settings && state.settings.name) || "(not set)"}`, `Application Version: ${APP_VERSION}`, `Date and Time: ${s.text}`,
+    `Device: ${e.device}`, `Operating System: ${e.os}`, `Browser: ${e.browser}`, `Application Mode: ${e.mode}`,
+    `Screenshot: ${fbDraft.shot ? "attached separately" : "none"}`, "", "DESCRIPTION:", "", fbDraft.desc.trim() || "(none)"].join("\n");
+  return { subject, body, id:s.id };
+}
+function fbSettingsBlock(){
+  return `<h3>Help &amp; Feedback</h3><div class="opts" style="margin-bottom:16px"><button class="opt" data-act="fbopen"><span><b>Help &amp; Feedback</b><span>Report a problem or suggest an idea</span></span></button></div>`;
+}
+function fbSheet(){
+  const t = fbType(), e = fbEnv(), shareFiles = fbDraft.shot && navigator.canShare && (() => { try { return navigator.canShare({ files:[fbDraft.shot] }); } catch(x){ return false; } })();
+  const hint = t.id === "problem" ? "What were you trying to do? What happened? What did you expect to happen?" : t.id === "improve" ? "What would make this better, and why?" : "What should Pipeline do, and how would it help you?";
+  return `<button class="linkbtn" data-act="settings">‹ Settings</button><h2>Help &amp; Feedback</h2><p class="sub">Goes to the person who looks after Pipeline. You review and send it from your email.</p>
+    <div class="seg fbseg" role="group" aria-label="Feedback type">${FB_TYPES.map(x => `<button data-act="fbtype" data-k="${x.id}" aria-selected="${x.id === t.id}">${x.label}</button>`).join("")}</div>
+    <label class="field"><span>Which part of Pipeline</span><select id="fb-mod"><option value="">General</option>${FB_MODULES.filter(m => m !== "General").map(m => `<option${m === fbDraft.module ? " selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
+    <label class="field"><span>Short title</span><input id="fb-subj" autocomplete="off" maxlength="80" value="${esc(fbDraft.subject)}" placeholder="${t.id === "problem" ? "e.g. PDF won’t open" : "e.g. Add a notes box"}"></label>
+    <label class="field"><span>Details</span><textarea id="fb-desc" rows="6" placeholder="${hint}">${esc(fbDraft.desc)}</textarea></label>
+    <label class="field"><span>Screenshot (optional)</span><input id="fb-shot" type="file" accept="image/*"></label>
+    ${fbDraft.shot ? `<p class="note" style="margin-top:-6px">Selected: ${esc(fbDraft.shot.name || "screenshot")} · <button class="linkbtn" data-act="fbclear">Remove</button></p>` : ""}
+    <details class="fbdiag" open><summary>Included with your feedback</summary><ul>
+      <li><span>Employee</span><b>${esc((state.settings && state.settings.name) || "(not set)")}</b></li><li><span>App version</span><b>${esc(APP_VERSION)}</b></li>
+      <li><span>Device</span><b>${esc(e.device)}</b></li><li><span>System</span><b>${esc(e.os)}</b></li><li><span>Browser</span><b>${esc(e.browser)}</b></li>
+      <li><span>Running as</span><b>${esc(e.mode)}</b></li><li><span>Date and time</span><b>When you tap Send</b></li></ul>
+      <p class="note">Nothing else is included: no jobs, time cards, documents, photos or ETO.</p></details>
+    <div class="stack">
+      <button class="btn primary" data-act="fbsend">Send feedback by email</button>
+      ${shareFiles ? `<button class="btn ghost" data-act="fbshare">Share with screenshot</button>` : ""}
+    </div>
+    ${fbDraft.shot ? `<p class="note">${shareFiles ? "“Send feedback by email” can’t attach pictures. Use “Share with screenshot” and pick Mail, or attach the screenshot yourself after your email opens." : "Email links can’t attach pictures. After your email opens, attach the screenshot from your photos."}</p>` : ""}
+    ${fbOpened ? `<p class="note fbsent">Your email app should have opened. The feedback is sent only when you tap Send there.</p>` : ""}`;
+}
+function fbOpenMail(url){ window.location.href = url; }
+function fbRead(){ const g = id => document.getElementById(id); if (g("fb-mod")){ fbDraft.module = g("fb-mod").value; fbDraft.subject = g("fb-subj").value; fbDraft.desc = g("fb-desc").value; } }
+function fbAction(a, el){
+  if (a !== "fbopen") fbRead();
+  switch (a){
+    case "fbopen": fbOpened = false; sheet = { type:"feedback" }; renderSheet(); return;
+    case "fbtype": fbDraft.type = el.dataset.k; renderSheet(); return;
+    case "fbclear": fbDraft.shot = null; renderSheet(); return;
+    case "fbsend": {
+      if (!fbDraft.subject.trim() && !fbDraft.desc.trim()) return toast("Add a short title or some details first.");
+      const m = fbEmail(); fbOpened = true;
+      const url = `mailto:${encodeURIComponent(FEEDBACK_CONFIG.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+      renderSheet();
+      try { fbOpenMail(url); } catch(e){ toast("Couldn’t open email on this device."); }
+      return; }
+    case "fbshare": {
+      if (!fbDraft.subject.trim() && !fbDraft.desc.trim()) return toast("Add a short title or some details first.");
+      const m = fbEmail();
+      if (!(navigator.share && navigator.canShare && navigator.canShare({ files:[fbDraft.shot] }))) return toast("This device can’t share a picture from here. Use Send feedback by email and attach it yourself.");
+      navigator.share({ files:[fbDraft.shot], title:m.subject, text:`${m.subject}\n\n${m.body}` + (FEEDBACK_CONFIG.to ? `\n\nSend to: ${FEEDBACK_CONFIG.to}` : "") })
+        .then(() => { fbOpened = true; renderSheet(); }).catch(e => { if (e && e.name !== "AbortError") toast("Sharing didn’t work. Use Send feedback by email."); });
+      return; }
+  }
+}
+document.addEventListener("change", e => { if (e.target && e.target.id === "fb-shot"){ fbRead(); fbDraft.shot = e.target.files && e.target.files[0] || null; renderSheet(); } });
+
+</script>
 <script>/* ---- modules/keypad.js ---- */
 /* Measurement keypad for quantity and size fields: <input data-keypad="measure">. The hint shows the field's aria-label.
    Touch devices only (coarse pointer); mouse/keyboard users type normally. Inserts plain ' and " so
@@ -3251,7 +3495,7 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.26.3";
+const APP_VERSION = "0.27.0";
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
 
 /* ---------- Dates ---------- */
@@ -5472,6 +5716,7 @@ function renderSheet(){
   if (typeof TW_SHEETS !== "undefined" && TW_SHEETS.has(sheet.type)) inner = twSheet();
   if (typeof TB_SHEETS !== "undefined" && TB_SHEETS.has(sheet.type)) inner = tbSheet();
   if (typeof ETO_SHEETS !== "undefined" && ETO_SHEETS.has(sheet.type)) inner = etoSheet();
+  if (typeof FB_SHEETS !== "undefined" && FB_SHEETS.has(sheet.type)) inner = fbSheet();
   const prevScroll = el.querySelector(".sheet") ? el.querySelector(".sheet").scrollTop : 0;
   el.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" data-stop><div class="grab" aria-hidden="true"></div><button class="sheetx" data-act="sheetclose" aria-label="Close">×</button>${inner}</div></div>`;
   lockBackground();
@@ -5804,6 +6049,7 @@ function settingsSheet(){
     ${first ? "" : `<div class="appver"><span>Pipeline <b>v${APP_VERSION}${window.PIPELINE_DEV ? " DEV" : ""}</b></span><button class="btn ghost" data-act="appupdate">Check for updates</button></div>
     <p class="note" style="margin:6px 0 0">Updating reloads the app. Your saved work stays on this phone.</p>`}
     ${first || typeof etoSettingsBlock !== "function" ? "" : etoSettingsBlock()}
+    ${first || typeof fbSettingsBlock !== "function" ? "" : fbSettingsBlock()}
     ${first ? "" : added + addedPh()}
     ${first ? "" : `<h3>Clear saved data</h3>
     <p class="note" style="margin:0 0 10px">Each one clears only that tool. Your name, settings, saved jobs, ETO balance and ETO history stay.</p>
@@ -5843,6 +6089,7 @@ document.addEventListener("click", e => {
   if (typeof TW_ACTIONS !== "undefined" && TW_ACTIONS.has(a)){ twAction(a, t); return; }
   if (typeof TB_ACTIONS !== "undefined" && TB_ACTIONS.has(a)){ tbAction(a, t); return; }
   if (typeof ETO_ACTIONS !== "undefined" && ETO_ACTIONS.has(a)){ etoAction(a, t); return; }
+  if (typeof FB_ACTIONS !== "undefined" && FB_ACTIONS.has(a)){ fbAction(a, t); return; }
   switch(a){
     case "devblocked": e.preventDefault(); toast("DEV: use Share Test PDF to email the actual PDF."); break;
     case "day": dayIdx = +t.dataset.d; render(); break;
