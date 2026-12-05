@@ -671,6 +671,90 @@ body.kpopen{padding-bottom:260px}
 }
 
 </style>
+<style>/* ---- modules/eto.css ---- */
+/* Earned Time Off and paid holidays (0.26). Uses the app's existing colors, cards and row controls. */
+.ptocard .ptohead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.ptocard .ptohead b{font-family:var(--display,"Barlow Condensed",sans-serif);font-size:19px;font-weight:800;color:var(--ink)}
+.ptocard .ptohead span{font-size:12px;color:var(--muted)}
+.prow.pto .ptol{display:flex;align-items:center;gap:8px;width:112px;flex:none;text-align:left;padding:0 8px;height:50px}
+.prow.pto .ptol svg{width:20px;height:20px;flex:none;color:var(--brand)}
+.prow.pto .ptol span{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.prow.pto .ptol b{font-size:15px;color:var(--ink)}
+.prow.pto .ptol small{font-size:10.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow.pto.active .ptol{border-color:var(--brand)}
+
+.etobar{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 2px}
+.etobar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.lv-low .etobar i{background:var(--warn,#D99A16)}
+.lv-strong .etobar i,.lv-zero .etobar i,.lv-over .etobar i{background:var(--danger)}
+.etowarn{display:block;grid-column:1/-1;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--warn-ink,#6B4800);background:var(--warn-bg,#FDF1D8);border-radius:8px;padding:5px 8px;text-align:left}
+.lv-strong .etowarn,.lv-zero .etowarn,.lv-over .etowarn{color:var(--danger-ink,#8E241D);background:var(--danger-bg)}
+.etonote{display:block;grid-column:1/-1;font-size:11.5px;color:var(--muted);text-align:left}
+
+/* Time card balance */
+.etobal{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-card,14px);border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;font:inherit}
+.etobal > i,.etohome > i{font-style:normal;font-size:22px;color:var(--muted)}
+.etobal.setup{grid-template-columns:auto 1fr auto}
+.etobal.setup svg,.etobig svg{width:30px;height:30px;color:var(--brand)}
+.etobal.setup span{display:flex;flex-direction:column}
+.etobal.setup b{font-size:16px}
+.etobal small{font-size:12px;color:var(--muted)}
+.etobig{display:flex;align-items:center;gap:10px}
+.etobig > span{display:flex;flex-direction:column;line-height:1.1}
+.etobig b{font-family:var(--display,"Barlow Condensed",sans-serif);font-size:30px;font-weight:800}
+.etobig b em,.etohome b em,.etohero b em{font-style:normal;font-size:.55em;margin-left:3px}
+.etorows{display:flex;flex-direction:column;gap:1px;font-size:12.5px;padding-left:12px;border-left:1px solid var(--line)}
+.etorows > span:not(.etobar){display:flex;justify-content:space-between;gap:8px}
+.etorows em{font-style:normal;color:var(--muted)}
+
+/* Home */
+.tcrow{display:grid;gap:12px}
+.etohome{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;width:100%;padding:12px 14px;border-radius:var(--r-card,14px);border:1.5px solid var(--brand);background:var(--surface);color:var(--ink);text-align:left;font:inherit}
+.etohome > svg{width:30px;height:30px;color:var(--brand)}
+.etomain{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.etomain small{font-size:12px;color:var(--muted)}
+.etomain b{font-family:var(--display,"Barlow Condensed",sans-serif);font-size:28px;font-weight:800}
+.etohome.setup .etomain b{font-family:inherit;font-size:16px}
+.etohol{grid-column:1/-1;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:12.5px}
+.etohol svg{width:20px;height:20px;color:var(--muted);flex:none}
+.etohol > span{display:flex;flex-direction:column;line-height:1.2}
+.etohol small{color:var(--muted);font-size:11.5px}
+.etohome > .etohol:not(:has(svg)){flex-direction:row;justify-content:space-between}
+@media (min-width:700px){ .tcrow{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch}
+  .etohome{align-content:start} }
+
+/* Details */
+.etohero{padding:12px 14px;border-radius:12px;background:var(--sunk);margin:0 0 12px}
+.etohero b{display:block;font-family:var(--display,"Barlow Condensed",sans-serif);font-size:40px;font-weight:800;line-height:1}
+.etohero > span:not(.etobar):not(.etowarn){font-size:13px;color:var(--muted)}
+.etofacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px}
+.etofacts > div{background:var(--surface);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.etofacts span{font-size:11.5px;color:var(--muted)}
+.etofacts b{font-size:14.5px}
+.etofacts > div:last-child:nth-child(odd){grid-column:1/-1}
+.etoacts{margin-bottom:6px}
+.etoform{border:1.5px solid var(--brand);border-radius:12px;padding:12px}
+.etohist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.etohist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.etohist li:first-child{border-top:none}
+.etohist li > span{flex:1;display:flex;flex-direction:column;min-width:0}
+.etohist small{font-size:11.5px;color:var(--muted)}
+.etohist em{font-style:normal;font-weight:700;white-space:nowrap}
+.etohist li.sys{background:var(--sunk)}
+.etohow{margin-top:12px;font-size:13px;color:var(--muted)}
+.etohow summary{font-weight:700;color:var(--ink);cursor:pointer}
+.etolegacy{background:var(--brand-soft,var(--sunk));color:var(--ink)}
+.etorev{background:var(--ok-bg);color:var(--ink)}
+.etorev.neg{background:var(--warn-bg,#FDF1D8)}
+.etorev ul{margin:4px 0;padding-left:18px}
+.etorev small{color:var(--muted)}
+.etochk{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:15px}
+.etochk input{width:22px;height:22px}
+/* Desktop home: time card and ETO share the time card's half of the grid, stacked. */
+body.desk .homewrap>.tcrow{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+body.desk .homewrap>.tcrow>.wcard{margin:0}
+
+</style>
 <script>/* ---- modules/weather-icons.js ---- */
 /* Weather icons: one vector definition, two renderers (SVG for screens, jsPDF for PDFs).
    No emojis, no image files, works offline. Shapes differ by outline as well as color so they
@@ -1427,14 +1511,23 @@ const DOC_JSON = {
     const w = wk(), dates = datesOf(week).map(d => d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : jDate(d)), name = state.settings.name || "";
     const lines = w.lines.filter(l => sum(l.h) > 0 || l.job);
     const entries = [];
-    lines.forEach((l, li) => l.h.forEach((h, i) => { if (h) entries.push({ id:`${l.id || "line" + li}-${dates[i]}`, lineId:l.id || null, workDate:dates[i], project:jProject(l.job), phaseCode:jTxt(l.phase), hours:h,
+    /* 0.26: ETO and Holiday rows are paid time off, not project labor: category set, no project, no phase. */
+    const cat = l => { const k = typeof ptoKind === "function" ? ptoKind(l.job) : null; return k === "eto" ? "eto" : k === "holiday" ? "holiday" : "labor"; };
+    const hol = (l, d) => cat(l) === "holiday" && w.hol && w.hol[d] ? w.hol[d].name : null;
+    lines.forEach((l, li) => l.h.forEach((h, i) => { if (h) entries.push({ id:`${l.id || "line" + li}-${dates[i]}`, lineId:l.id || null, workDate:dates[i], category:cat(l),
+      project:cat(l) === "labor" ? jProject(l.job) : null, phaseCode:cat(l) === "labor" ? jTxt(l.phase) : null, holidayName:hol(l, dates[i]), hours:h,
       regularHours:null, overtimeHours:null, doubleTimeHours:null }); }));
-    const keys = [...new Set(lines.map(l => l.job).filter(Boolean))];
+    const keys = [...new Set(lines.filter(l => cat(l) === "labor").map(l => l.job).filter(Boolean))];
+    const catTotal = c => sum(lines.filter(l => cat(l) === c).map(l => sum(l.h)));
     return { type:"time-card", documentId:`TC-${name.trim().replace(/\s+/g, "-").toUpperCase() || "EMPLOYEE"}-${week}`, status:w.sentAt ? "sent" : "draft",
       project:null, projects:keys.map(jProject), employee:jEmployee(name), documentDate:week, createdAt:null, modifiedAt:null, finalizedAt:jIso(w.sentAt), related:[],
       data:{ weekEnding:week, workDates:dates, hourClassification:"not-classified", hourClassificationNote:"Pipeline records total hours per day. Regular, overtime and double-time split is not entered in the app, so those fields are null.",
-        lines:lines.map((l, li) => ({ id:jId(l), project:jProject(l.job), phaseCode:jTxt(l.phase), dailyHours:l.h.map((h, i) => ({ date:dates[i], hours:h || 0 })), totalHours:sum(l.h) })),
-        entries, dailyTotals:dates.map((d, i) => ({ date:d, hours:dayTotal(i) })), weeklyTotalHours:weekTotal(), notes:jTxt(w.notes), unit:"hours" } };
+        lines:lines.map((l, li) => ({ id:jId(l), category:cat(l), label:cat(l) === "labor" ? null : (jobOf(l.job) || {}).name || null,
+          project:cat(l) === "labor" ? jProject(l.job) : null, phaseCode:cat(l) === "labor" ? jTxt(l.phase) : null, dailyHours:l.h.map((h, i) => ({ date:dates[i], hours:h || 0 })), totalHours:sum(l.h) })),
+        entries, dailyTotals:dates.map((d, i) => ({ date:d, hours:dayTotal(i) })), weeklyTotalHours:weekTotal(),
+        laborHours:catTotal("labor"), etoHours:catTotal("eto"), holidayHours:catTotal("holiday"),
+        paidTimeOffNote:"ETO and Holiday hours are included in weeklyTotalHours and listed separately; they are not project labor. ETO balances are not part of the time card.",
+        notes:jTxt(w.notes), unit:"hours" } };
   },
   daily(){
     const d = window.drViewing || drCur();
@@ -1572,8 +1665,9 @@ const noJsonFiles = files => (files || []).filter(f => !(f && (/\.json$/i.test(f
    buildPdfV019 and buildMatV019 are copied without changes from the deployed production app
    (github.com/joecorbeil-bit/field-tools, index.html, commit f84d8b2). Do not edit them. */
 const PDF_TEMPLATES = Object.freeze(window.PIPELINE_DEV
-  ? { time:"redesign-2026", stockRequisition:"redesign-2026", stockReturn:"redesign-2026" }
-  : { time:"approved-v0.19", stockRequisition:"approved-v0.19", stockReturn:"approved-v0.19" });
+  ? { time:"redesign-2026", stockRequisition:"redesign-2026", stockReturn:"redesign-2026", tm:"redesign-2026" }
+  : { time:"approved-v0.19", stockRequisition:"approved-v0.19", stockReturn:"approved-v0.19", tm:"approved-v0.19" });
+function makeTMFiles(){ return PDF_TEMPLATES.tm === "approved-v0.19" ? makeTMFilesV019() : makeTMFilesRedesign(); }
 function buildPdf(){ return PDF_TEMPLATES.time === "approved-v0.19" ? buildPdfV019() : buildPdfRedesign(); }
 function buildMat(now){ const t = state.matMode === "ret" ? PDF_TEMPLATES.stockReturn : PDF_TEMPLATES.stockRequisition;
   return t === "approved-v0.19" ? buildMatV019(now) : buildMatRedesign(now); }
@@ -1670,6 +1764,105 @@ function buildMatV019(now){
       columnStyles:{ 0:{cellWidth:32}, 1:{cellWidth:63}, 3:{cellWidth:36}, 4:{cellWidth:32}, 5:{cellWidth:54}, 6:{cellWidth:50}, 7:{cellWidth:58} } });
   }
   return doc.output("blob");
+}
+
+/* ---- approved production template: T&M slip (verbatim from production v0.19; only names changed) ---- */
+function buildTMV019(){
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"pt", format:"letter" });
+  const d = tmd(), j = jobOf(d.job) || { name:"", no:"" };
+  const { lab, mats } = tmIssues(); lab.sort((a,b) => (a.date||"").localeCompare(b.date||""));
+  const BLK = [0,0,0], GRAY = [217,217,217], INK = [0,20,59];
+  const L = 36, M = 354, R0 = 360, R = 578;
+  const box = (x,y,w,h,fill) => { if (fill){ doc.setFillColor(...GRAY); doc.rect(x,y,w,h,"FD"); } else doc.rect(x,y,w,h); };
+  const t = (s,x,y,o={}) => { doc.setFont("helvetica", o.b ? "bold" : "normal"); doc.setFontSize(o.s || 9); doc.setTextColor(...(o.c || BLK)); doc.text(String(s ?? ""), x, y, { align:o.a || "left", maxWidth:o.w }); };
+  const fit = (s, w, size) => { doc.setFontSize(size); let x = String(s || ""); while (x && doc.getTextWidth(x) > w) x = x.slice(0, -1); return x; };
+  doc.setDrawColor(...BLK); doc.setLineWidth(0.6);
+  doc.addImage(TM_LH, "JPEG", L, 26, 150, 150*259/430);
+  t("JOB INVOICE", R, 50, { b:1, s:18, a:"right" });
+  t("TO:", L, 134, { s:10 }); doc.line(62,136,300,136); doc.line(L,154,300,154); doc.line(L,172,300,172);
+  doc.setTextColor(...INK); fitBox(doc, d.to, 66, 121, 234, 15);
+  // header box
+  const hb = [[64,[["ORDER TAKEN BY",d.takenBy,360,110],["DATE OF ORDER",mdy(d.orderDate),470,108]]],[89,[["STARTING DATE",mdy(d.startDate),360,110],["MJM JOB #",j.no,470,108]]],[114,[["JOB NAME",j.name,360,218]]],[139,[["JOB LOCATION",d.location,360,218]]]];
+  hb.forEach(([y,cells]) => cells.forEach(([lbl,val,x,w]) => { box(x,y,w,25); t(lbl, x+3, y+7, { s:5.5 }); doc.setTextColor(...INK); fitBox(doc, val, x+4, y+8.5, w-8, 16); }));
+  // materials
+  const mc = [36,66,232,292,354]; box(L,180,M-L,18,1);
+  [["QTY",51],["MATERIALS",149],["PRICE",262],["AMOUNT",323]].forEach(([s,x]) => t(s, x, 192, { s:8.5, a:"center" }));
+  for (let i = 1; i < 4; i++) doc.line(mc[i],180,mc[i],666);
+  const MR = 36, rowH = 13;
+  for (let i = 0; i <= MR; i++) doc.line(L, 198 + i*rowH, M, 198 + i*rowH);
+  doc.line(L,180,L,666); doc.line(M,180,M,666);
+  mats.slice(0, MR).forEach((m,i) => { const y = 198 + i*rowH + 9.5; doc.setTextColor(...INK); fitBox(doc, m.qty, 38, y-9.5, 26, 13, 8.5, "center"); fitBox(doc, m.item, 69, y-9.5, 160, 13, 8.5); });
+  box(L,666,196,30); box(232,666,122,30);
+  t("DATE COMPLETED", L+3, 675, { b:1, s:7.5 }); t("TOTAL MATERIALS", 235, 675, { b:1, s:7.5 }); t(mdy(d.completed), L+4, 690, { s:10, c:INK });
+  t("Work ordered by:", L, 712, { s:9 }); doc.line(L,715,M,715); doc.setTextColor(...INK); fitBox(doc, d.orderedBy, 112, 701, 240, 14);
+  t("Signature:", L, 740, { s:9 }); doc.line(L,743,M,743);
+  if (d.sig){ const im = new Image(); doc.addImage(d.sig, "PNG", 88, 714, 150, 28); t("Signed " + new Date(d.sigAt).toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}), M, 740, { s:6.5, a:"right" }); }
+  t("I hereby acknowledge the satisfactory completion of the above described work.", L, 756, { s:6.5 });
+  // description
+  box(R0,180,R-R0,18,1); t("DESCRIPTION OF WORK", (R0+R)/2, 192, { s:8.5, a:"center" }); box(R0,198,R-R0,222);
+  doc.setFont("helvetica","normal");
+  let fs = 9, dl = [], DL = 0, lead = 11;
+  for (fs = 9; fs >= 6.5; fs -= 0.5){ doc.setFontSize(fs); lead = fs * 1.22; dl = doc.splitTextToSize(d.desc.trim(), R-R0-12); DL = Math.floor((222 - 10) / lead); if (dl.length <= DL) break; }
+  if (fs < 6.5){ fs = 6.5; doc.setFontSize(fs); lead = fs * 1.22; dl = doc.splitTextToSize(d.desc.trim(), R-R0-12); DL = Math.floor((222 - 10) / lead); }
+  doc.setTextColor(...INK); dl.slice(0, DL).forEach((ln,i) => doc.text(ln, R0+6, 198 + 6 + fs + i*lead));
+  // other
+  const ov = [...OTHERS.map(([k,l]) => [l.toUpperCase()+":", d.other[k]]), ["TOTAL OTHER",""]];
+  ov.forEach(([l,v],i) => { const y = 420 + i*13; doc.rect(R0,y,110,13); doc.rect(470,y,108,13); t(l, R0+3, y+9.5, { s:8 }); if (v){ doc.setFontSize(8); const lw = doc.getTextWidth(l) + 6; t(fit(v, 104-lw, 7.5), R0+3+lw, y+9.5, { s:7.5, c:INK }); } });
+  // labor
+  box(R0,511,R-R0,15,1); [["LABOR",R0+3,"left"],["HRS",485,"center"],["RATE",517.5,"center"],["AMOUNT",556.5,"center"]].forEach(([s,x,a]) => t(s, x, 521.5, { s:8, a }));
+  [470,500,535].forEach(x => doc.line(x,511,x,669));
+  const LR = 10;
+  for (let i = 0; i <= LR + 1; i++) doc.line(R0, 526 + i*13, R, 526 + i*13);
+  doc.line(R0,511,R0,669); doc.line(R,511,R,669);
+  lab.slice(0, LR).forEach((l,i) => { const y = 526 + i*13 + 9.5; doc.setTextColor(...INK); fitBox(doc, `${l.name}  ${md2(l.date)}`, R0+3, y-9.5, 104, 13, 7.5); t(l.hrs, 485, y, { s:8, a:"center", c:INK }); });
+  t("Total Hours", R0+3, 656+9.5, { s:8 }); t(fmt(tmHours()), 485, 665.5, { s:8, b:1, a:"center", c:INK });
+  ["TOTAL LABOR","TOTAL MATERIALS","MATERIAL TAX","OTHER","TOTAL"].forEach((s,i) => { const y = 669 + i*13; doc.line(R0,y+13,R,y+13); t(s, 532, y+9.5, { s:8, a:"right" }); });
+  doc.line(535,669,535,734);
+  // overflow page
+  const moreM = mats.slice(MR), moreL = lab.slice(LR), moreD = dl.slice(DL);
+  if (moreM.length || moreL.length || moreD.length){
+    doc.addPage(); t("JOB INVOICE, continued", L, 50, { b:1, s:14 }); t(`MJM JOB # ${j.no}   ${j.name}   Ordered ${mdy(d.orderDate)}`, L, 68, { s:9 });
+    let y = 84; const base = { theme:"grid", margin:{ left:L, right:L }, styles:{ lineColor:BLK, lineWidth:0.6, textColor:INK, fontSize:8.5 }, headStyles:{ fillColor:GRAY, textColor:BLK } };
+    if (moreD.length){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(...INK); t("DESCRIPTION OF WORK (continued)", L, y, { b:1, s:9 }); moreD.forEach((ln,i) => doc.text(ln, L, y + 14 + i*11)); y += 24 + moreD.length*11; }
+    if (moreM.length){ doc.autoTable({ ...base, startY:y, head:[["QTY","MATERIALS","PRICE","AMOUNT"]], body:moreM.map(m => [m.qty, m.item, "", ""]), columnStyles:{0:{cellWidth:40},2:{cellWidth:70},3:{cellWidth:70}} }); y = doc.lastAutoTable.finalY + 14; }
+    if (moreL.length){ doc.autoTable({ ...base, startY:y, head:[["LABOR","DATE","HRS","RATE","AMOUNT"]], body:moreL.map(l => [l.name, md2(l.date), l.hrs, "", ""]) }); }
+  }
+  return doc;
+}
+async function makeTMFilesV019(){
+  const d = tmd(), j = jobOf(d.job) || {}, name = tmFileName(), atts = d.atts || [];
+  await loadAtts();
+  if (atts.some(a => !attMem.has(a.id))) toast("Some attachments were lost on this phone and were skipped.");
+  const doc = buildTMV019(), sub = `MJM JOB # ${j.no || ""}   ${j.name || ""}   T&M ordered ${mdy(d.orderDate)}`;
+  const imgs = k => atts.filter(a => a.kind === k && a.type === "img" && attMem.has(a.id)).map(a => attMem.get(a.id));
+  await addImagePagesV019(doc, imgs("photo"), "Photos of work completed", sub, 2);
+  await addImagePagesV019(doc, imgs("slip"), "Supply house slips", sub, 1);
+  let bytes = doc.output("arraybuffer"); const extra = [];
+  const pdfs = atts.filter(a => a.type === "pdf" && attMem.has(a.id));
+  const asFile = a => new File([attMem.get(a.id)], a.name || "Supply slip.pdf", { type:"application/pdf" });
+  if (pdfs.length){
+    if (window.PDFLib){
+      try { const out = await PDFLib.PDFDocument.load(bytes);
+        for (const a of pdfs){ try { const src = await PDFLib.PDFDocument.load(await attMem.get(a.id).arrayBuffer(), { ignoreEncryption:true });
+          (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg)); } catch(e){ extra.push(asFile(a)); } }
+        bytes = await out.save(); } catch(e){ pdfs.forEach(a => extra.push(asFile(a))); }
+    } else pdfs.forEach(a => extra.push(asFile(a)));
+  }
+  const files = [new File([bytes], name, { type:"application/pdf" }), ...extra];
+  const mb = files.reduce((t,f) => t + f.size, 0) / 1048576;
+  if (extra.length) toast(`${extra.length} supply slip ${extra.length===1?"PDF":"PDFs"} attached separately.`);
+  else if (mb > 20) toast(`This is ${mb.toFixed(0)} MB. Some email won’t take files that big.`);
+  return { files, title:`T&M - ${j.no || ""} ${j.name || ""} - ${d.orderDate}` };
+}
+async function addImagePagesV019(doc, blobs, title, sub, per){
+  for (let i = 0; i < blobs.length; i++){
+    if (i % per === 0){ doc.addPage(); doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(0,0,0); doc.text(title, 36, 46);
+      doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(sub, 36, 62); }
+    const slot = i % per, bw = 540, bh = per === 2 ? 320 : 660, by = per === 2 ? 80 + slot*340 : 80;
+    const u = await blobToURL(blobs[i]), [w,h] = await imgSize(u), sc = Math.min(bw/w, (bh-14)/h), iw = w*sc, ih = h*sc;
+    doc.addImage(u, "JPEG", 36 + (bw-iw)/2, by, iw, ih);
+    doc.setFontSize(8); doc.setTextColor(86,102,126); doc.text(`${title.split(" ")[0]} ${i+1} of ${blobs.length}`, 306, by + ih + 11, { align:"center" });
+  }
 }
 
 </script>
@@ -2512,6 +2705,453 @@ function tbJson(t){ const j = jobOf(t.job) || {};
     supervisorSignedAt:t.supSig ? new Date(t.supSig.at).toISOString() : null, completedAt:t.completedAt ? new Date(t.completedAt).toISOString() : null }; }
 
 </script>
+<script>/* ---- modules/holidays.js ---- */
+/* ---------- Company paid holidays (works offline; no yearly updates needed) ----------
+   Edit COMPANY_HOLIDAYS to change the calendar, HOLIDAY_EXCEPTIONS for one-off company decisions.
+   Rules: fixed:[month, day] | { month, weekday (0 Sun … 6 Sat), nth (1-5, or -1 for last) } | { after:"<holiday id>", days:n }.
+   Observance: Saturday holidays are observed the Friday before, Sunday holidays the Monday after. */
+const COMPANY_HOLIDAYS = Object.freeze([
+  { id:"new-years-day",          name:"New Year’s Day",          rule:{ fixed:[1, 1] } },
+  { id:"memorial-day",           name:"Memorial Day",            rule:{ month:5, weekday:1, nth:-1 } },
+  { id:"independence-day",       name:"Independence Day",        rule:{ fixed:[7, 4] } },
+  { id:"labor-day",              name:"Labor Day",               rule:{ month:9, weekday:1, nth:1 } },
+  { id:"columbus-day",           name:"Columbus Day",            rule:{ month:10, weekday:1, nth:2 } },
+  { id:"veterans-day",           name:"Veterans Day",            rule:{ fixed:[11, 11] } },
+  { id:"thanksgiving",           name:"Thanksgiving",            rule:{ month:11, weekday:4, nth:4 } },
+  { id:"day-after-thanksgiving", name:"Day after Thanksgiving",  rule:{ after:"thanksgiving", days:1 } },
+  { id:"christmas-day",          name:"Christmas Day",           rule:{ fixed:[12, 25] } }
+]);
+const HOLIDAY_OBSERVANCE = Object.freeze({ 6:-1, 0:1 });     // weekday -> days to move (Sat -> Fri, Sun -> Mon)
+const HOLIDAY_DEFAULT_HOURS = 8;
+/* One-off exceptions, applied after the rules. Examples (none are active):
+   { year:2027, id:"christmas-day", date:"2027-12-23" }          observe on a different date that year
+   { year:2027, id:"columbus-day", remove:true }                 not a paid holiday that year
+   { date:"2027-12-24", id:"christmas-eve-2027", name:"Christmas Eve" }   extra paid holiday */
+const HOLIDAY_EXCEPTIONS = Object.freeze([]);
+
+const hYmd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const hParse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+function hRuleDate(rule, y, done){
+  if (rule.fixed) return new Date(y, rule.fixed[0] - 1, rule.fixed[1]);
+  if (rule.after){ const b = done[rule.after]; if (!b) return null; const d = new Date(b); d.setDate(d.getDate() + (rule.days || 1)); return d; }
+  if (rule.nth > 0){ const d = new Date(y, rule.month - 1, 1); d.setDate(1 + (rule.weekday - d.getDay() + 7) % 7 + 7 * (rule.nth - 1)); return d.getMonth() === rule.month - 1 ? d : null; }
+  const d = new Date(y, rule.month, 0); d.setDate(d.getDate() - (d.getDay() - rule.weekday + 7) % 7); return d;   // last weekday of the month
+}
+/* Holidays whose actual date is in year y: { id, name, date, observed, moved } (dates as YYYY-MM-DD). */
+function holidaysOfYear(y){
+  const done = {}, out = [];
+  COMPANY_HOLIDAYS.forEach(h => {
+    const d = hRuleDate(h.rule, y, done); if (!d) return; done[h.id] = d;
+    const o = new Date(d); o.setDate(o.getDate() + (HOLIDAY_OBSERVANCE[d.getDay()] || 0));
+    out.push({ id:h.id, name:h.name, date:hYmd(d), observed:hYmd(o), moved:hYmd(o) !== hYmd(d) });
+  });
+  HOLIDAY_EXCEPTIONS.forEach(x => {
+    if (x.year === y && x.id){ const i = out.findIndex(h => h.id === x.id); if (i < 0) return;
+      if (x.remove) out.splice(i, 1); else if (x.date) out[i] = { ...out[i], observed:x.date, moved:x.date !== out[i].date, exception:true }; }
+    else if (!x.year && x.date && +x.date.slice(0, 4) === y) out.push({ id:x.id || "extra-" + x.date, name:x.name || "Company holiday", date:x.date, observed:x.date, moved:false, exception:true });
+  });
+  return out;
+}
+/* Observed holidays from a to b inclusive (YYYY-MM-DD). Looks one year either side, so a Saturday Jan 1
+   observed on Dec 31 lands in the right week. */
+function observedHolidays(a, b){
+  const out = [];
+  for (let y = +a.slice(0, 4) - 1; y <= +b.slice(0, 4) + 1; y++) holidaysOfYear(y).forEach(h => { if (h.observed >= a && h.observed <= b) out.push(h); });
+  return out.sort((x, y) => x.observed < y.observed ? -1 : 1);
+}
+const holidayOn = date => observedHolidays(date, date)[0] || null;
+const holidayLabel = h => h.name + (h.moved ? " (observed)" : "");
+
+</script>
+<script>/* ---- modules/eto.js ---- */
+/* Earned Time Off and paid holidays (0.26). The employee's own estimate: never on the Time Card PDF, never sent.
+   Host calls only what it checks with typeof: etoApplyHolidays, etoTimeSection, etoHome, etoSettingsBlock, etoReviewNote,
+   etoOnSent, etoClearWeekWarn, etoAction (ETO_ACTIONS), etoSheet (ETO_SHEETS), ptoKind.
+   Data (state.benefits, schemaVersion 1):
+     eto       { hireDate, configuredAt, openingLater }
+     holidays  { eligible:null|true|false, hours, auto }
+     ledger    [{ id, type, date, hours, ... }]  append-only. Types: opening, usage, correction, adjustment, reversal, payout, setup.
+   Time card rows: lines with job "ETO" or "HOL" (PTO_KEYS in index.html), no number or phase, created only when hours are entered. */
+const ETO_POLICY = Object.freeze({ firstYearHours:40, stepHours:8, capHours:120, hoursPerDay:8, lowWarn:16, strongWarn:8,
+  feb29Renewal:"Feb 28 in non-leap years (to be confirmed by the company)" });
+const ETO_LEGACY = Object.freeze({ eto:["eto", "e.t.o.", "e.t.o", "earned time off"], holiday:["holiday", "holidays", "paid holiday"] });
+const ETO_ACTIONS = new Set(["etoopen","holopen","etosave","etoedit","etoadj","etoadjsave","etoadjcancel","etorev","etopay","etopaysave","etoreset",
+  "etomigrate","holsave","ptoinc","ptodec","ptoset","ptofocus"]);
+const ETO_SHEETS = new Set(["eto","holidays"]);
+let ptoActive = null, etoArm = null, etoArmAt = 0;
+
+function ben(){
+  if (!state.benefits) state.benefits = { schemaVersion:1, eto:{ hireDate:null, configuredAt:null, openingLater:false },
+    holidays:{ eligible:null, hours:HOLIDAY_DEFAULT_HOURS, auto:false }, ledger:[] };
+  return state.benefits;
+}
+const etoToday = () => ymd(new Date());
+const etoR = n => Math.round(n * 100) / 100;
+const etoH = n => (Math.round(n * 10) / 10).toFixed(1);
+const etoDays = n => { const d = Math.round(n / ETO_POLICY.hoursPerDay * 10) / 10; return `${d} day${d === 1 ? "" : "s"}`; };
+const etoD = s => s ? parse(s).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" }) : "";
+const etoDs = s => parse(s).toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" });
+
+/* ---------- Policy ---------- */
+const etoLeap = y => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+function etoAnniv(hire, y){ const [, m, d] = hire.split("-").map(Number); return ymd(new Date(y, m - 1, m === 2 && d === 29 && !etoLeap(y) ? 28 : d)); }
+function etoYears(hire, date){ const y = +date.slice(0, 4); let n = y - +hire.slice(0, 4); if (date < etoAnniv(hire, y)) n--; return Math.max(0, n); }
+const etoEntitlement = years => years < 1 ? 0 : Math.min(ETO_POLICY.capHours, ETO_POLICY.firstYearHours + ETO_POLICY.stepHours * (years - 1));
+/* The anniversary year containing date: start (anniversary, or hire date in year one) through end (day before next anniversary). */
+function etoPeriod(hire, date){
+  if (!hire || date < hire) return null;
+  const y = +date.slice(0, 4); let start = etoAnniv(hire, y); if (start > date) start = etoAnniv(hire, y - 1); if (start < hire) start = hire;
+  const next = etoAnniv(hire, +start.slice(0, 4) + 1), years = etoYears(hire, start);
+  return { start, end:ymd(addDays(parse(next), -1)), next, years, entitlement:etoEntitlement(years), nextEntitlement:etoEntitlement(years + 1) };
+}
+
+/* ---------- Time card rows ---------- */
+/* Built-in rows, plus old saved jobs named exactly ETO / Earned Time Off / Holiday with no job number (never partial matches). */
+function ptoKind(k){
+  if (k === "ETO") return "eto"; if (k === "HOL") return "holiday";
+  const j = (state.customJobs || []).find(x => x.key === k); if (!j || String(j.no || "").trim()) return null;
+  const n = String(j.name || "").trim().toLowerCase();
+  return ETO_LEGACY.eto.includes(n) ? "eto" : ETO_LEGACY.holiday.includes(n) ? "holiday" : null;
+}
+const legacyPtoJobs = () => (state.customJobs || []).filter(j => !j.hidden && ptoKind(j.key));
+function ptoLine(w, key, create){
+  let l = w.lines.find(x => x.job === key);
+  if (!l && create){ l = { id:uid(), job:key, phase:"", h:[0,0,0,0,0,0,0] }; w.lines.push(l); }
+  return l || null;
+}
+const etoCardOn = (w, i) => sum(w.lines.filter(l => ptoKind(l.job) === "eto").map(l => l.h[i] || 0));
+function ptoSet(key, v){
+  const w = wk(), l = ptoLine(w, key, v > 0); ptoActive = key; activeId = null; if (key === "ETO") w.etoEdited = true;
+  if (l){ l.h[dayIdx] = Math.max(0, Math.min(24, Math.round(v * 2) / 2)); if (!sum(l.h)) w.lines.splice(w.lines.indexOf(l), 1); }
+  save(); render();
+}
+
+/* ---------- Ledger ---------- */
+const etoLedger = () => ben().ledger;
+function etoAdd(e){ const r = { id:`eto-${Date.now().toString(36)}-${uid()}`, at:new Date().toISOString(), ...e }; etoLedger().push(r); return r; }
+const etoOpening = () => etoLedger().filter(e => e.type === "opening").slice(-1)[0] || null;
+function etoRecorded(){ const m = {}; etoLedger().forEach(e => { if (e.type === "usage" || e.type === "correction") m[e.date] = etoR((m[e.date] || 0) + e.hours); }); return m; }
+/* ETO typed on time cards still on this phone but not yet recorded (or changed since it was sent), by date. */
+function etoPending(){
+  const rec = etoRecorded(), out = {};
+  /* A card emptied by Clear this week / Clear all time cards isn't a correction; one with hours (or an ETO edit) is. */
+  Object.entries(state.weeks || {}).forEach(([we, w]) => { if (!w.lines.length && !w.etoEdited) return;
+    datesOf(we).forEach((d, i) => { const ds = ymd(d), diff = etoR(etoCardOn(w, i) - (rec[ds] || 0)); if (diff) out[ds] = diff; }); });
+  return out;
+}
+/* Called whenever a time card is marked sent. Records the difference per date, so sending again, regenerating the PDF,
+   reopening or updating the app never subtracts twice; an edit becomes a correction. */
+function etoOnSent(we){
+  const w = state.weeks[we]; if (!w) return [];
+  const rec = etoRecorded(), p = ben().eto.hireDate, out = [];
+  datesOf(we).forEach((d, i) => { const ds = ymd(d), diff = etoR(etoCardOn(w, i) - (rec[ds] || 0)); if (!diff) return;
+    const P = p ? etoPeriod(p, ds) : null;
+    out.push(etoAdd({ type:rec[ds] ? "correction" : "usage", date:ds, hours:diff, weekEnding:we, period:P ? P.start : null })); });
+  if (out.length) save();
+  return out;
+}
+
+/* ---------- Balance ---------- */
+const etoLevel = v => v === null ? "unknown" : v < -0.001 ? "over" : Math.abs(v) < 0.001 ? "zero" : v <= ETO_POLICY.strongWarn ? "strong" : v <= ETO_POLICY.lowWarn ? "low" : "ok";
+function etoSummary(today = etoToday()){
+  const b = ben(), hire = b.eto.hireDate;
+  if (!hire) return { status:"setup" };
+  const P = etoPeriod(hire, today); if (!P) return { status:"before-hire", hire };
+  const op = etoOpening(), cfg = (b.eto.configuredAt || new Date().toISOString()).slice(0, 10);
+  let base = null, from = P.start, priorUsed = 0, source = null;
+  if (P.years < 1){ base = 0; source = "first-year"; }
+  else if (op && op.date >= P.start && op.date <= P.end){
+    base = op.mode === "remaining" ? op.hours : P.entitlement - op.hours; from = op.date; source = "opening";
+    priorUsed = op.mode === "remaining" ? Math.max(0, P.entitlement - op.hours) : op.hours; }
+  else if ((op && op.date < P.start) || cfg < P.start){ base = P.entitlement; source = "renewal"; }
+  const inP = d => d >= from && d <= P.end;
+  const used = etoR(sum(etoLedger().filter(e => (e.type === "usage" || e.type === "correction") && inP(e.date)).map(e => e.hours)));
+  const adj = etoR(sum(etoLedger().filter(e => (e.type === "adjustment" || e.type === "reversal") && inP(e.date)).map(e => e.hours)));
+  const pend = etoPending();
+  const pending = etoR(sum(Object.entries(pend).filter(([d]) => inP(d)).map(([, h]) => h)));
+  const pendingNext = etoR(sum(Object.entries(pend).filter(([d]) => d > P.end).map(([, h]) => h)));
+  const known = base !== null, remaining = known ? etoR(base + adj - used) : null, projected = known ? etoR(remaining - pending) : null;
+  return { status:known ? "ok" : "opening-needed", hire, period:P, opening:op, from, source, base, used, priorUsed, usedThisPeriod:etoR(priorUsed + used),
+    adj, remaining, pending, pendingNext, projected, level:etoLevel(projected) };
+}
+function etoLevelMsg(s){
+  return { over:`Over your estimate by ${etoH(-s.projected)} hrs. You can still send; payroll has the official balance.`, zero:"No estimated ETO remaining.",
+    strong:"Only a little ETO left in your estimate.", low:"ETO is getting low." }[s.level] || "";
+}
+function etoNextHoliday(days = 30){
+  const t = etoToday(), h = observedHolidays(t, ymd(addDays(new Date(), days)))[0]; return h || null;
+}
+
+/* ---------- Holidays on the time card ---------- */
+/* Fills holiday hours once per holiday, only on unsent cards for this week, next weeks or last week.
+   A marker (w.hol[date]) remembers the decision, so removed or changed hours are never put back. */
+function etoApplyHolidays(we){
+  const hp = ben().holidays; if (hp.eligible !== true || !hp.auto || !(hp.hours > 0)) return;
+  const w = state.weeks[we]; if (!w || w.sentAt || we < ymd(addDays(parse(todayWE), -7))) return;
+  const ds = datesOf(we).map(ymd), hs = observedHolidays(ds[0], ds[6]); if (!hs.length) return;
+  w.hol = w.hol || {}; let changed = false;
+  hs.forEach(h => {
+    if (w.hol[h.observed]) return;
+    const i = ds.indexOf(h.observed), have = sum(w.lines.filter(l => ptoKind(l.job) === "holiday").map(l => l.h[i] || 0));
+    if (have > 0) w.hol[h.observed] = { id:h.id, name:holidayLabel(h), hours:0, state:"kept", at:Date.now() };
+    else { const l = ptoLine(w, "HOL", true); l.h[i] = Math.min(24, Math.round(hp.hours * 2) / 2); w.hol[h.observed] = { id:h.id, name:holidayLabel(h), hours:l.h[i], state:"added", at:Date.now() }; }
+    changed = true;
+  });
+  if (changed) save();
+}
+
+/* ---------- Screens ---------- */
+const ETO_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z"/><path d="M12 11v8a2 2 0 0 0 4 0"/></svg>`;
+const HOL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m12 13 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z"/></svg>`;
+const etoBar = s => s.period && s.period.entitlement > 0 && s.projected !== null
+  ? `<span class="etobar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, s.projected / s.period.entitlement * 100))}%"></i></span>` : "";
+
+function etoTimeSection(){
+  const w = wk(), ds = datesOf(week).map(ymd), d = ds[dayIdx], hol = holidayOn(d), mark = w.hol && w.hol[d];
+  const row = (key, label, sub, icon) => {
+    const l = ptoLine(w, key, false), v = l ? l.h[dayIdx] : 0, act = ptoActive === key;
+    return `<div class="prow pto${act ? " active" : ""}" data-act="ptofocus" data-k="${key}">
+        <button class="pcode none ptol" data-act="ptofocus" data-k="${key}">${icon}<span><b>${label}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>
+        <button class="b" data-act="ptodec" data-k="${key}" aria-label="Half hour less ${label}">−</button>
+        <output>${fmt(v)}</output>
+        <button class="b" data-act="ptoinc" data-k="${key}" aria-label="Half hour more ${label}">+</button>
+        <div class="pt"><b>${fmt(l ? sum(l.h) : 0)}</b>this wk</div>
+      </div>
+      ${act ? `<div class="quick">${[0,2,4,6,8,10].map(n => `<button data-act="ptoset" data-k="${key}" data-v="${n}" aria-pressed="${v === n}">${n}</button>`).join("")}</div>` : ""}`;
+  };
+  const tot = sum(w.lines.filter(l => PTO_KEYS.includes(l.job)).map(l => sum(l.h)));
+  return `<article class="line ptocard"><div class="ptohead"><b>Paid time off</b><span>${tot ? fmt(tot) + " hrs this wk" : "No job number or phase"}</span></div>
+    <div class="body"><div class="prows">${row("ETO", "ETO", "", ETO_ICON)}${row("HOL", "Holiday", hol ? holidayLabel(hol) : mark ? mark.name : "", HOL_ICON)}</div></div></article>
+    ${etoBalanceCard(w, ds)}`;
+}
+function etoBalanceCard(w, ds){
+  const s = etoSummary();
+  if (s.status !== "ok") return `<button class="etobal setup" data-act="etoopen">${ETO_ICON}<span><b>Set up your ETO</b><small>${s.status === "opening-needed" ? "Add your starting balance to see what’s left." : "See your Earned Time Off estimate while you enter hours."}</small></span><i aria-hidden="true">›</i></button>`;
+  const P = s.period, wkEto = etoR(sum(ds.map((_, i) => etoCardOn(w, i)))), rec = etoRecorded();
+  const wkPend = etoR(sum(ds.map((d, i) => etoCardOn(w, i) - (rec[d] || 0))));
+  const next = etoR(sum(ds.map((d, i) => d > P.end ? etoCardOn(w, i) : 0)));
+  const early = s.source === "opening" ? etoR(sum(ds.map((d, i) => d >= P.start && d < s.from ? etoCardOn(w, i) : 0))) : 0;
+  return `<button class="etobal lv-${s.level}" data-act="etoopen">
+    <span class="etobig">${ETO_ICON}<span><small>ETO balance</small><b>${etoH(s.projected)}<em>hrs</em></b><small>${etoDays(Math.max(0, s.projected))} left</small></span></span>
+    <span class="etorows">${etoBar(s)}
+      <span><em>Available (sent)</em><b>${etoH(s.remaining)} hrs</b></span>
+      <span><em>This week</em><b>${fmt(wkEto)} hrs</b></span>
+      <span><em>Projected</em><b>${etoH(s.projected)} hrs</b></span>
+      <span><em>Renews</em><b>${etoD(P.next)}</b></span>
+    </span><i aria-hidden="true">›</i>
+    ${etoLevelMsg(s) ? `<span class="etowarn">${etoLevelMsg(s)}</span>` : ""}
+    ${wkPend ? `<span class="etonote">${wkPend > 0 ? `${fmt(wkPend)} hrs this week not sent yet` : `Correction of ${fmt(-wkPend)} hrs not sent yet`}: counted in Projected.</span>` : ""}
+    ${early ? `<span class="etowarn">${fmt(early)} hrs on this card are before your starting balance date (${etoDs(s.from)}), so they aren’t subtracted. If your balance didn’t include them, change the date in Edit setup.</span>` : ""}
+    ${next ? `<span class="etonote">${fmt(next)} hrs this week fall in your next ETO year (from ${etoD(P.next)}).</span>` : ""}
+    <span class="etonote">Your estimate, not a payroll balance.</span></button>`;
+}
+function etoHome(){
+  const s = etoSummary(), hp = ben().holidays, h = hp.eligible !== false ? etoNextHoliday(30) : null;
+  const hol = h ? `<span class="etohol">${HOL_ICON}<span><small>Upcoming holiday</small><b>${esc(holidayLabel(h))}</b><small>${etoDs(h.observed)}${hp.eligible === true ? ` · ${fmt(hp.hours)} hrs` : ""}</small></span></span>` : "";
+  if (s.status !== "ok") return `<button class="etohome setup" data-act="etoopen">${ETO_ICON}<span class="etomain"><b>Set up your ETO</b><small>${s.status === "opening-needed" ? "Starting balance needed" : "Earned Time Off estimate"}</small></span><i aria-hidden="true">›</i>${hol}</button>`;
+  return `<button class="etohome lv-${s.level}" data-act="etoopen" aria-label="ETO details">${ETO_ICON}
+    <span class="etomain"><small>ETO</small><b>${etoH(s.projected)}<em>hrs</em></b><small>${etoDays(Math.max(0, s.projected))} left${s.pending ? ` · ${fmt(s.pending)} hrs not sent` : ""}</small>${etoBar(s)}</span><i aria-hidden="true">›</i>
+    <span class="etohol"><small>Next renewal</small><b>${etoD(s.period.next)}</b></span>${hol}
+    ${etoLevelMsg(s) ? `<span class="etowarn">${etoLevelMsg(s)}</span>` : ""}</button>`;
+}
+function etoSettingsBlock(){
+  const s = etoSummary(), hp = ben().holidays;
+  const etoSub = s.status === "ok" ? `${etoH(s.projected)} hrs left · renews ${etoD(s.period.next)}` : s.status === "opening-needed" ? "Starting balance needed" : "Not set up";
+  const holSub = hp.eligible === true ? `Eligible · ${fmt(hp.hours)} hrs${hp.auto ? " · fills in automatically" : ""}` : hp.eligible === false ? "Not eligible" : "Eligibility not confirmed";
+  return `<h3>Employment &amp; benefits</h3><div class="opts" style="margin-bottom:16px">
+    <button class="opt" data-act="etoopen" data-from="settings"><span><b>Earned Time Off</b><span>${esc(etoSub)}</span></span></button>
+    <button class="opt" data-act="holopen" data-from="settings"><span><b>Paid Holidays</b><span>${esc(holSub)}</span></span></button></div>`;
+}
+function etoReviewNote(){
+  const w = wk(), ds = datesOf(week).map(ymd), rec = etoRecorded();
+  const diffs = ds.map((d, i) => ({ d, c:etoCardOn(w, i), r:rec[d] || 0 })).filter(x => x.c || x.r);
+  if (!diffs.length) return "";
+  const ch = diffs.filter(x => etoR(x.c - x.r));
+  if (!ch.length) return `<p class="note etorev">ETO on this card (${fmt(sum(diffs.map(x => x.c)))} hrs) is already recorded in your estimate. Sending again won’t subtract it again.</p>`;
+  const neg = ch.some(x => x.c < x.r);
+  return `<div class="issues etorev${neg ? " neg" : ""}"><strong>${neg ? "ETO correction" : "ETO to record"}</strong><ul>${ch.map(x => `<li>${etoDs(x.d)}: ${x.r ? `${fmt(x.r)} → ${fmt(x.c)} hrs` : `${fmt(x.c)} hrs`}</li>`).join("")}</ul>
+    <small>Updates your ETO estimate when you send. ${neg ? "Hours removed go back to your estimate." : ""}</small></div>`;
+}
+function etoClearWeekWarn(){
+  const rec = etoRecorded(), h = etoR(sum(datesOf(week).map(d => rec[ymd(d)] || 0)));
+  return h ? `This week has ${fmt(h)} ETO hrs recorded. Clearing the card doesn’t change your ETO estimate unless you send the corrected card. Tap again to clear.` : "";
+}
+
+/* ETO details: one screen used from Home, the time card and Settings. */
+function etoSheet(){
+  const back = sheet.from === "settings" ? `<button class="linkbtn" data-act="settings">‹ Settings</button>` : "";
+  if (sheet.type === "holidays") return back + holSheet();
+  const b = ben(), s = etoSummary();
+  if (s.status === "setup" || sheet.edit) return back + etoSetupForm(s);
+  if (s.status === "before-hire") return back + `<h2>Earned Time Off</h2><p class="sub">Your hire date (${etoD(s.hire)}) is in the future.</p><button class="btn ghost" data-act="etoedit">Edit setup</button>`;
+  const P = s.period, F = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
+  const legacy = legacyPtoJobs();
+  return `${back}<h2>Earned Time Off</h2><p class="sub">Your estimate, not an official payroll balance.</p>
+    ${s.status === "ok" ? `<div class="etohero lv-${s.level}"><b>${etoH(s.projected)}<em>hrs</em></b><span>${etoDays(Math.max(0, s.projected))} projected remaining</span>${etoBar(s)}${etoLevelMsg(s) ? `<span class="etowarn">${etoLevelMsg(s)}</span>` : ""}</div>`
+      : `<div class="issues bad"><strong>Starting balance needed</strong><p style="margin:4px 0 0">Pipeline won’t show a balance until it knows what you had. Add it when you know it, or it starts automatically at your next renewal (${etoD(P.next)}).</p></div>`}
+    <div class="etofacts">
+      ${F("Hire date", etoD(s.hire))}${F("Years of service", P.years)}
+      ${F("Annual entitlement", `${P.entitlement} hrs`)}${F("ETO year", `${etoD(P.start)} – ${etoD(P.end)}`)}
+      ${s.status === "ok" ? F("Used this ETO year", `${etoH(s.usedThisPeriod)} hrs`) + F("Remaining (recorded)", `${etoH(s.remaining)} hrs`)
+        + F("Not sent yet", `${etoH(s.pending)} hrs`) + F("Projected remaining", `${etoH(s.projected)} hrs`) : ""}
+      ${F("Next renewal", `${etoD(P.next)} · ${P.nextEntitlement} hrs`)}${s.pendingNext ? F("Entered for next ETO year", `${etoH(s.pendingNext)} hrs`) : ""}
+    </div>
+    ${legacy.length ? `<div class="issues etolegacy"><strong>Old job${legacy.length > 1 ? "s" : ""} found: ${legacy.map(j => esc(j.name)).join(", ")}</strong>
+      <p style="margin:4px 0 8px">Hours on ${legacy.length > 1 ? "these jobs" : "this job"} already count as ${legacy.map(j => ptoKind(j.key) === "eto" ? "ETO" : "Holiday").join(" / ")}. You can move unsent cards to the Paid time off rows and remove the old job from your list. Sent cards and their PDFs stay as they are.</p>
+      <button class="btn ghost" data-act="etomigrate">Move to Paid time off rows</button></div>` : ""}
+    <div class="stack etoacts">
+      ${sheet.adj ? etoAdjForm() : sheet.pay ? etoPayForm() : `<button class="btn ghost" data-act="etoadj">Manual adjustment</button>
+      <button class="btn ghost" data-act="etopay">Record a payout (payroll confirmed)</button>
+      <button class="btn ghost" data-act="etoedit">Edit setup</button>`}
+    </div>
+    <h3>History</h3>${etoHistoryHtml(s)}
+    <details class="etohow"><summary>How this is figured</summary>
+      <p>Entitlement: 40 hrs after your first year, 8 more each year, up to 120. It renews in full on your hire anniversary; unused hours don’t carry over (payroll handles payouts).</p>
+      <p>Your starting balance covers ETO taken before its date. ETO you enter on time cards from that date on is subtracted on the day it was taken, once, when the card is sent. Changing a sent card and sending it again records only the difference. Hours on cards not sent yet show as projected. Holiday hours never come out of ETO.</p>
+      <p>February 29 hire dates renew on ${ETO_POLICY.feb29Renewal}.</p></details>
+    <button class="btn danger" data-act="etoreset" style="width:100%;margin-top:14px">Reset ETO setup and history</button>`;
+}
+function etoSetupForm(s){
+  const b = ben(), op = etoOpening(), t = etoToday(), mon = ymd(datesOf(todayWE)[0]);
+  const mode = op ? op.mode : b.eto.openingLater ? "later" : "remaining";
+  return `<h2>Set up your ETO</h2><p class="sub">Once is enough. Your ETO stays on this phone and never goes on your time card.</p>
+    <label class="field"><span>Original hire date</span><input id="eto-hire" type="date" max="${t}" value="${esc(b.eto.hireDate || "")}"></label>
+    <label class="field"><span>Starting balance</span><select id="eto-mode">
+      <option value="remaining"${mode === "remaining" ? " selected" : ""}>I know my remaining ETO hours</option>
+      <option value="used"${mode === "used" ? " selected" : ""}>I know the ETO hours I’ve used this ETO year</option>
+      <option value="later"${mode === "later" ? " selected" : ""}>I don’t know yet, add it later</option></select></label>
+    <div class="grid2"><label class="field"><span>Hours</span><input id="eto-hours" inputmode="decimal" autocomplete="off" placeholder="e.g. 72" value="${op ? esc(op.hours) : ""}"></label>
+      <label class="field"><span>As of the start of</span><input id="eto-asof" type="date" max="${t}" value="${esc(op ? op.date : mon)}"></label></div>
+    <p class="note" style="margin-top:0">Usually this Monday: your balance before this week’s time card. ETO you enter on time cards from this date on is subtracted; ETO before it is treated as already in your balance. Not needed in your first year.</p>
+    <div class="stack"><button class="btn primary" data-act="etosave">Save</button>${s.status !== "setup" ? `<button class="btn ghost" data-act="etoopen">Cancel</button>` : ""}</div>`;
+}
+function etoAdjForm(){
+  return `<div class="etoform"><label class="field"><span>Date</span><input id="eto-adate" type="date" value="${etoToday()}"></label>
+    <div class="grid2"><label class="field"><span>Change</span><select id="eto-asign"><option value="1">Add hours</option><option value="-1">Subtract hours</option></select></label>
+    <label class="field"><span>Hours</span><input id="eto-ahrs" inputmode="decimal" autocomplete="off"></label></div>
+    <label class="field"><span>Reason</span><input id="eto-areason" autocomplete="off" placeholder="e.g. Payroll correction"></label>
+    <div class="stack"><button class="btn primary" data-act="etoadjsave">Save adjustment</button><button class="btn ghost" data-act="etoadjcancel">Cancel</button></div></div>`;
+}
+function etoPayForm(){
+  return `<div class="etoform"><p class="note" style="margin-top:0">For your records only, after payroll confirms a payout. It doesn’t change your current balance.</p>
+    <div class="grid2"><label class="field"><span>Date paid</span><input id="eto-pdate" type="date" value="${etoToday()}"></label>
+    <label class="field"><span>Hours paid</span><input id="eto-phrs" inputmode="decimal" autocomplete="off"></label></div>
+    <label class="field"><span>Note</span><input id="eto-pnote" autocomplete="off" placeholder="e.g. Unused ETO, confirmed by payroll"></label>
+    <div class="stack"><button class="btn primary" data-act="etopaysave">Save payout</button><button class="btn ghost" data-act="etoadjcancel">Cancel</button></div></div>`;
+}
+/* History: stored records plus allocations and period ends worked out from the policy (never stored, so a hire
+   date correction can't leave wrong allocations behind). */
+function etoHistoryHtml(s){
+  const hire = s.hire, op = etoOpening(), rows = [];
+  const label = { usage:"ETO used", correction:"Correction", adjustment:"Adjustment", reversal:"Adjustment reversed", payout:"Payout confirmed", opening:"Starting balance", setup:"Setup changed" };
+  const reversed = new Set(etoLedger().filter(e => e.type === "reversal").map(e => e.of));
+  etoLedger().forEach(e => {
+    const early = (e.type === "usage" || e.type === "correction") && op && op.date && e.date < op.date && etoPeriod(hire, e.date) && etoPeriod(hire, op.date) && etoPeriod(hire, e.date).start === etoPeriod(hire, op.date).start;
+    const hrs = e.type === "opening" ? `${fmt(e.hours)} hrs ${e.mode === "used" ? "used" : "left"}` : e.type === "setup" ? "" : e.type === "usage" || e.type === "correction" ? `${e.hours > 0 ? "−" : "+"}${fmt(Math.abs(e.hours))}` : e.type === "payout" ? `${fmt(e.hours)} paid` : `${e.hours > 0 ? "+" : "−"}${fmt(Math.abs(e.hours))}`;
+    const sub = [e.reason || e.note || "", e.weekEnding ? `card week ending ${md(parse(e.weekEnding))}` : "", early ? "before starting balance, already counted" : "", e.type === "opening" && e !== op ? "replaced" : ""].filter(Boolean).join(" · ");
+    rows.push({ d:e.date, at:e.at, html:`<li><span><b>${label[e.type] || e.type}</b><small>${etoDs(e.date)}${sub ? " · " + esc(sub) : ""}</small></span><em>${hrs}</em>${e.type === "adjustment" && !reversed.has(e.id) ? `<button class="linkbtn" data-act="etorev" data-id="${e.id}">Reverse</button>` : ""}</li>` });
+  });
+  if (hire){ const t = etoToday(), first = op ? etoPeriod(hire, op.date) : etoPeriod(hire, (ben().eto.configuredAt || new Date().toISOString()).slice(0, 10));
+    let p = first ? etoPeriod(hire, first.start) : null, n = 0;
+    while (p && p.start <= t && n++ < 60){
+      if (p.years >= 1 && (p.start !== first.start || !op || op.date === p.start)) rows.push({ d:p.start, at:"", html:`<li class="sys"><span><b>${p.start === hire ? "Start" : "Renewal"}: ${p.entitlement} hrs</b><small>${etoDs(p.start)} · ETO year to ${etoD(p.end)}</small></span><em>+${p.entitlement}</em></li>` });
+      if (p.end < t){ const e = etoSummary(p.end); if (e.status === "ok") rows.push({ d:p.end, at:"~", html:`<li class="sys"><span><b>Unused at end of ETO year</b><small>${etoDs(p.end)} · not carried over; payout only if payroll confirms</small></span><em>${etoH(Math.max(0, e.remaining))}</em></li>` }); }
+      p = etoPeriod(hire, p.next);
+    } }
+  rows.sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : (a.at < b.at ? 1 : -1));
+  return rows.length ? `<ul class="etohist">${rows.slice(0, 80).map(r => r.html).join("")}</ul>` : `<p class="note">Nothing yet. ETO you send on time cards shows here.</p>`;
+}
+function holSheet(){
+  const hp = ben().holidays, y = new Date().getFullYear(), t = etoToday();
+  const list = observedHolidays(`${y}-01-01`, `${y + 1}-12-31`).filter(h => h.observed >= ymd(addDays(new Date(), -31)));
+  return `<h2>Paid Holidays</h2><p class="sub">M.J. Moran calendar, ${COMPANY_HOLIDAYS.length} holidays · ${COMPANY_HOLIDAYS.length * HOLIDAY_DEFAULT_HOURS} hrs a year at ${HOLIDAY_DEFAULT_HOURS} each.</p>
+    <label class="field"><span>Eligible for paid holidays</span><select id="hol-elig">
+      <option value=""${hp.eligible === null ? " selected" : ""}>Not confirmed yet</option><option value="yes"${hp.eligible === true ? " selected" : ""}>Yes, confirmed</option><option value="no"${hp.eligible === false ? " selected" : ""}>No (some part-time)</option></select></label>
+    <label class="field"><span>Holiday hours</span><input id="hol-hrs" inputmode="decimal" autocomplete="off" value="${esc(hp.hours)}"></label>
+    <label class="etochk"><input type="checkbox" id="hol-auto" ${hp.auto ? "checked" : ""} ${hp.eligible === true ? "" : "disabled"}> Fill in holiday hours on my time card automatically</label>
+    <p class="note">${hp.eligible === true ? "Added once on unsent cards. Change or remove them any time; Pipeline won’t put them back. Holiday hours never come out of ETO." : "Turns on after you confirm you’re eligible. You can still enter Holiday hours yourself."}</p>
+    <div class="stack"><button class="btn primary" data-act="holsave">Save</button></div>
+    <h3>Upcoming</h3><ul class="etohist">${list.map(h => `<li${h.observed < t ? ' class="sys"' : ""}><span><b>${esc(h.name)}</b><small>${etoDs(h.observed)}${h.moved ? ` · observed (falls on ${parse(h.date).toLocaleDateString("en-US", { weekday:"long" })})` : ""}</small></span></li>`).join("")}</ul>
+    <p class="note">Saturday holidays are observed the Friday before; Sunday holidays the Monday after.</p>`;
+}
+
+/* ---------- Actions ---------- */
+function etoNum(id){ const v = (document.getElementById(id) || {}).value; const n = Number(String(v ?? "").trim()); return String(v ?? "").trim() !== "" && isFinite(n) ? n : null; }
+function etoAction(a, el){
+  const b = ben(), k = el.dataset.k, t = etoToday();
+  const armed = key => { if (etoArm === key && Date.now() - etoArmAt < 4000){ etoArm = null; return true; } etoArm = key; etoArmAt = Date.now(); return false; };
+  switch (a){
+    case "ptofocus": if (ptoActive !== k){ ptoActive = k; activeId = null; render(); } return;
+    case "ptoinc": case "ptodec": { const l = ptoLine(wk(), k, false); ptoSet(k, (l ? l.h[dayIdx] : 0) + (a === "ptoinc" ? 0.5 : -0.5)); return; }
+    case "ptoset": ptoSet(k, +el.dataset.v); return;
+    case "etoopen": sheet = { type:"eto", from:el.dataset.from || (sheet && sheet.from) || null }; renderSheet(); return;
+    case "holopen": sheet = { type:"holidays", from:el.dataset.from || null }; renderSheet(); return;
+    case "etoedit": sheet.edit = true; renderSheet(); return;
+    case "etoadj": sheet.adj = true; sheet.pay = false; renderSheet(); return;
+    case "etopay": sheet.pay = true; sheet.adj = false; renderSheet(); return;
+    case "etoadjcancel": sheet.adj = sheet.pay = false; renderSheet(); return;
+    case "etosave": {
+      const hire = (document.getElementById("eto-hire") || {}).value, mode = document.getElementById("eto-mode").value;
+      const hrs = etoNum("eto-hours"), asof = document.getElementById("eto-asof").value;
+      if (!hire) return toast("Enter your hire date.");
+      if (hire > t) return toast("Hire date can’t be in the future.");
+      const P = etoPeriod(hire, t), needs = mode !== "later" && P && P.years >= 1;
+      if (needs && (hrs === null || hrs < 0)) return toast("Enter the hours, or choose “add it later”.");
+      if (needs && (!asof || asof > t || asof < hire)) return toast("The “as of” date must be between your hire date and today.");
+      if (b.eto.hireDate && b.eto.hireDate !== hire) etoAdd({ type:"setup", date:t, note:`Hire date changed from ${etoD(b.eto.hireDate)} to ${etoD(hire)}` });
+      b.eto.hireDate = hire; b.eto.configuredAt = b.eto.configuredAt || new Date().toISOString(); b.eto.openingLater = mode === "later";
+      if (needs){ const op = etoOpening(); if (!op || op.mode !== mode || op.hours !== hrs || op.date !== asof) etoAdd({ type:"opening", mode, hours:hrs, date:asof, period:etoPeriod(hire, asof).start }); }
+      save(); sheet = { type:"eto", from:sheet.from }; renderSheet(); render(); toast("ETO saved"); return; }
+    case "etoadjsave": {
+      const d = document.getElementById("eto-adate").value, h = etoNum("eto-ahrs"), r = document.getElementById("eto-areason").value.trim(), sg = +document.getElementById("eto-asign").value;
+      if (!d || !h || h <= 0) return toast("Enter a date and hours.");
+      if (!r) return toast("Add a reason.");
+      etoAdd({ type:"adjustment", date:d, hours:sg * h, reason:r, period:b.eto.hireDate && etoPeriod(b.eto.hireDate, d) ? etoPeriod(b.eto.hireDate, d).start : null });
+      save(); sheet.adj = false; renderSheet(); render(); toast("Adjustment saved"); return; }
+    case "etorev": {
+      const e = etoLedger().find(x => x.id === el.dataset.id); if (!e) return;
+      if (!armed("rev" + e.id)) return toast("Tap Reverse again to undo this adjustment. It stays in your history.");
+      etoAdd({ type:"reversal", of:e.id, date:e.date, hours:-e.hours, reason:`Reverses: ${e.reason || "adjustment"}`, period:e.period || null });
+      save(); renderSheet(); render(); toast("Adjustment reversed"); return; }
+    case "etopaysave": {
+      const d = document.getElementById("eto-pdate").value, h = etoNum("eto-phrs");
+      if (!d || !h || h <= 0) return toast("Enter the date and hours paid.");
+      etoAdd({ type:"payout", date:d, hours:h, note:document.getElementById("eto-pnote").value.trim() || "Confirmed by payroll" });
+      save(); sheet.pay = false; renderSheet(); return; }
+    case "etoreset":
+      if (!armed("reset")) return toast("This deletes your ETO setup and history on this phone. Tap again to reset.");
+      b.eto = { hireDate:null, configuredAt:null, openingLater:false }; b.ledger = []; save(); sheet = { type:"eto" }; renderSheet(); render(); toast("ETO reset"); return;
+    case "etomigrate": {
+      const jobs = legacyPtoJobs(); if (!jobs.length) return;
+      if (!armed("mig")) return toast(`Moves hours on unsent cards to the Paid time off rows and removes ${jobs.map(j => j.name).join(", ")} from your job list. Tap again to continue.`);
+      let moved = 0;
+      Object.values(state.weeks || {}).forEach(w => { if (w.sentAt) return;
+        w.lines.filter(l => jobs.some(j => j.key === l.job)).forEach(l => {
+          const key = ptoKind(l.job) === "eto" ? "ETO" : "HOL", dst = ptoLine(w, key, true);
+          dst.h = dst.h.map((h, i) => Math.min(24, h + (l.h[i] || 0))); w.lines.splice(w.lines.indexOf(l), 1); moved++; });
+        w.lines = w.lines.filter(l => !PTO_KEYS.includes(l.job) || sum(l.h)); });
+      jobs.forEach(j => j.hidden = true);
+      save(); renderSheet(); render(); toast(`Done. ${moved} unsent row${moved === 1 ? "" : "s"} moved.`); return; }
+    case "holsave": {
+      const e = document.getElementById("hol-elig").value, h = etoNum("hol-hrs");
+      if (h === null || h < 0 || h > 24) return toast("Holiday hours must be 0 to 24.");
+      const hp = b.holidays; hp.eligible = e === "yes" ? true : e === "no" ? false : null; hp.hours = h;
+      hp.auto = hp.eligible === true && document.getElementById("hol-auto").checked;
+      save(); renderSheet(); render(); toast("Holiday settings saved"); return; }
+  }
+}
+/* Eligibility controls the auto-fill box right away. */
+document.addEventListener("change", e => { if (e.target && e.target.id === "hol-elig"){ const c = document.getElementById("hol-auto"); if (c){ c.disabled = e.target.value !== "yes"; if (c.disabled) c.checked = false; } } });
+
+/* Internal, JSON-safe copy of the employee's benefit data for future backup or sync. Not shown, shared or sent. */
+function etoSnapshot(){
+  const b = ben(), s = etoSummary();
+  return JSON.parse(JSON.stringify({ schema:"mjm.pipeline.employee-benefits", schemaVersion:1, appVersion:APP_VERSION, environment:window.PIPELINE_DEV ? "development" : "production",
+    generatedAt:new Date().toISOString(), eto:b.eto, holidays:b.holidays, ledger:b.ledger,
+    summary:s.status === "ok" ? { periodStart:s.period.start, periodEnd:s.period.end, entitlement:s.period.entitlement, remaining:s.remaining, pending:s.pending, projected:s.projected, isEstimate:true } : { status:s.status } }));
+}
+
+</script>
 <script>/* ---- modules/keypad.js ---- */
 /* Measurement keypad for quantity and size fields: <input data-keypad="measure">. The hint shows the field's aria-label.
    Touch devices only (coarse pointer); mouse/keyboard users type normally. Inserts plain ' and " so
@@ -2585,8 +3225,10 @@ function tbJson(t){ const j = jobOf(t.job) || {};
 /* ---------- Placeholder lists (swap for the real ones) ---------- */
 const JOBS = [
   { key:"HOL",    name:"Holiday",       no:"",       needsPhase:false },
-  { key:"00-001", name:"Sample Job A", no:"00-001", needsPhase:true },
-  { key:"00-002", name:"Sample Job B", no:"00-002", needsPhase:true }
+  /* Sample projects exist only in DEV (for testing). In production they're hidden from every job list but still
+     resolve, so any old card that used one still opens and prints the same. */
+  { key:"00-001", name:"Sample Job A", no:"00-001", needsPhase:true, hidden:!window.PIPELINE_DEV, sample:true },
+  { key:"00-002", name:"Sample Job B", no:"00-002", needsPhase:true, hidden:!window.PIPELINE_DEV, sample:true }
 ];
 const PHASE_GROUPS = [
   { name:"Mechanical", items:[
@@ -2609,7 +3251,7 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.25.0";
+const APP_VERSION = "0.26.3";
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
 
 /* ---------- Dates ---------- */
@@ -2624,6 +3266,8 @@ const datesOf = we => DAYS.map((_,i) => addDays(parse(we), i-6));
 
 /* ---------- State ---------- */
 let state = load();
+/* Production: a sample project left as the active project is cleared (it no longer appears in job lists). */
+if (!window.PIPELINE_DEV && state.activeJob && JOBS.some(j => j.sample && j.key === state.activeJob)) state.activeJob = null;
 const todayWE = ymd(weekEndOf(new Date()));
 let week = todayWE;
 let dayIdx = (new Date().getDay()+6)%7;
@@ -2652,7 +3296,12 @@ function load(){
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
 function wk(){ if(!state.weeks[week]) state.weeks[week] = { lines:[], sentAt:null }; return state.weeks[week]; }
 const allJobs = () => JOBS.concat(state.customJobs || []);
-const jobOf = k => allJobs().find(j => j.key === k);
+/* Paid time off rows (0.26): ETO and Holiday, no job number or phase; kept out of job lists and project cards. */
+const PTO_KEYS = ["ETO", "HOL"];
+const PTO_JOBS = [{ key:"ETO", name:"ETO", no:"", needsPhase:false }];
+const isPtoKey = k => PTO_KEYS.includes(k);
+const isPtoAny = k => isPtoKey(k) || (typeof ptoKind === "function" && !!ptoKind(k));
+const jobOf = k => allJobs().find(j => j.key === k) || PTO_JOBS.find(j => j.key === k);
 const colorOf = k => { const i = allJobs().findIndex(j => j.key === k); return i < 0 ? COLORS[0] : COLORS[i % COLORS.length]; };
 const sum = a => a.reduce((x,y) => x+y, 0);
 const fmt = n => (Math.round(n*10)/10).toString();
@@ -2676,6 +3325,10 @@ function render(){
   if (tab === "vc"){ renderVC(); return; }
   if (tab === "tools"){ renderTools(); return; }
   if (tab === "res"){ renderRes(); return; }
+  if (typeof etoApplyHolidays === "function") etoApplyHolidays(week);
+  const laborDay = i => sum(w.lines.filter(l => !isPtoAny(l.job)).map(l => l.h[i] || 0));
+  const jobCards = groups().filter(g => !isPtoKey(g.job));
+  const pto = typeof etoTimeSection === "function" ? etoTimeSection() : "";
 
   let html = `${brandbar()}${tabsHtml()}
   <header class="top"><div class="wrap">
@@ -2694,10 +3347,10 @@ function render(){
     </div>
     ${w.sentAt ? `<div class="sent">Sent ${new Date(w.sentAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}. Edit and send again if something changes.</div>` : ""}
   </div></header>
-  <div class="tsum"><div><span>Week total</span><b>${fmt(weekTotal())} hrs</b></div><div><span>Days worked</span><b>${DAYS.filter((_,i) => dayTotal(i) > 0).length}</b></div><div><span>Jobs</span><b>${groups().filter(g => g.job && g.job !== "HOL").length}</b></div></div>
+  <div class="tsum"><div><span>Week total</span><b>${fmt(weekTotal())} hrs</b></div><div><span>Days worked</span><b>${DAYS.filter((_,i) => laborDay(i) > 0).length}</b></div><div><span>Jobs</span><b>${groups().filter(g => g.job && !isPtoAny(g.job)).length}</b></div></div>
   <main class="wrap">`;
 
-  if (!w.lines.length){
+  if (!jobCards.length){
     html += `<div class="empty">
       <h2>No hours yet</h2>
       <p>Add a job, then the phases you worked under it.</p>
@@ -2705,9 +3358,10 @@ function render(){
         <button class="btn primary" data-act="add">Add a job</button>
         ${prevWeek ? `<button class="btn ghost" data-act="copy">Copy jobs and phases from week ending ${md(parse(prevWeek))}</button>` : ""}
       </div></div>`;
+    if (pto) html += `<div class="daytitle">${longDate(dates[dayIdx]).replace(/, \d{4}$/,"")}<small>${fmt(dayTotal(dayIdx))} hrs this day</small></div>` + pto;
   } else {
     html += `<div class="daytitle">${longDate(dates[dayIdx]).replace(/, \d{4}$/,"")}<small>${fmt(dayTotal(dayIdx))} hrs this day</small></div>`;
-    html += groups().map(g => jobCard(g)).join("");
+    html += jobCards.map(g => jobCard(g)).join("") + pto;
   }
   html += `</main>
   <nav class="bar"><div class="wrap">
@@ -2919,7 +3573,7 @@ function tmFileName(){
   const short = clean(d.desc).split(" ").slice(0, 5).join(" ");
   return `${clean(j.no || j.name)} ${d.orderDate} T&M${short ? " - " + short : ""}.pdf`;
 }
-function buildTM(){
+function buildTMRedesign(){
   /* 0.24 redesign: two columns like the paper slip (materials left; description and labor right), other charges and
      totals across the bottom. Prices, rates and amounts stay blank for the office. Anything that doesn't fit page 1
      continues on the next pages with repeated table headers. */
@@ -3035,11 +3689,11 @@ async function addImagePages(doc, blobs, title, sub, per){
     doc.setFontSize(8); doc.setTextColor(107,114,128); doc.text(`${title.split(" ")[0]} ${i+1} of ${blobs.length}`, W/2, by + ih + 12, { align:"center" });
   }
 }
-async function makeTMFiles(){
+async function makeTMFilesRedesign(){
   const d = tmd(), j = jobOf(d.job) || {}, name = tmFileName(), atts = d.atts || [];
   await loadAtts();
   if (atts.some(a => !attMem.has(a.id))) toast("Some attachments were lost on this phone and were skipped.");
-  const k = buildTM(), doc = k.doc, sub = `Job ${j.no || ""}  ${j.name || ""}  ·  T&M ordered ${mdy(d.orderDate)}`;
+  const k = buildTMRedesign(), doc = k.doc, sub = `Job ${j.no || ""}  ${j.name || ""}  ·  T&M ordered ${mdy(d.orderDate)}`;
   const imgs = k => atts.filter(a => a.kind === k && a.type === "img" && attMem.has(a.id)).map(a => attMem.get(a.id));
   await addImagePages(doc, imgs("photo"), "Photos of work completed", sub, 2);
   await addImagePages(doc, imgs("slip"), "Supply house slips", sub, 1);
@@ -4583,13 +5237,13 @@ function renderHome(){
   <main class="wrap homewrap">
     <button class="apchip" data-act="apick" aria-label="Active project"><span>Active project</span><b>${activeJob() ? esc((jobOf(activeJob()).no ? jobOf(activeJob()).no + " " : "") + jobOf(activeJob()).name) : "None selected"}</b><i aria-hidden="true">▾</i></button>
     ${lastUnsent ? `<button class="alert" style="margin:0" data-act="openlast">Your time card for week ending ${parse(lastWE).toLocaleDateString("en-US",{month:"short",day:"numeric"})} hasn’t been sent. Tap to review it.</button>` : ""}
-    <section class="wcard">
+    ${typeof etoHome === "function" ? `<div class="tcrow">` : ""}<section class="wcard">
       <div class="wtop"><div><div class="wlbl">Time card, week ending ${parse(todayWE).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</div>
         <div class="whrs">${fmt(hrs)}<small>hrs</small></div></div>${status}</div>
       <div class="wbars" aria-label="Hours by day">${dayH.map((h,i) => `<div class="wbar${i===todayI ? " today" : ""}">${(() => { const bh = h ? Math.max(8, Math.round(h / maxH * 46)) : 6, lbl = h ? String(Math.round(h * 100) / 100) : "";
         return `${lbl && bh < 18 ? `<em class="wv out">${lbl}</em>` : ""}<i class="${h ? "" : "z"}" style="height:${bh}px">${lbl && bh >= 18 ? `<em class="wv">${lbl}</em>` : ""}</i>`; })()}<span>${DAYS[i][0]}</span></div>`).join("")}</div>
       <button class="btn primary" data-act="tab" data-t="time">Open time card</button>
-    </section>
+    </section>${typeof etoHome === "function" ? etoHome() + "</div>" : ""}
 
     ${typeof drHome === "function" ? drHome() : ""}
     <section class="hsec hs-field"><h2>Field</h2>
@@ -4817,6 +5471,7 @@ function renderSheet(){
   if (typeof DR_SHEETS !== "undefined" && DR_SHEETS.has(sheet.type)) inner = drSheet();
   if (typeof TW_SHEETS !== "undefined" && TW_SHEETS.has(sheet.type)) inner = twSheet();
   if (typeof TB_SHEETS !== "undefined" && TB_SHEETS.has(sheet.type)) inner = tbSheet();
+  if (typeof ETO_SHEETS !== "undefined" && ETO_SHEETS.has(sheet.type)) inner = etoSheet();
   const prevScroll = el.querySelector(".sheet") ? el.querySelector(".sheet").scrollTop : 0;
   el.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" data-stop><div class="grab" aria-hidden="true"></div><button class="sheetx" data-act="sheetclose" aria-label="Close">×</button>${inner}</div></div>`;
   lockBackground();
@@ -4869,7 +5524,7 @@ function lineSheet(){
   if (m === "editphase") ready = sheet.phases.length === 1;
   return `<h2>${titles[m]}</h2><p class="sub">${esc(subs[m])}</p>
     ${showJobs ? `<h3>Job</h3>
-    <div class="opts">${allJobs().filter(o => !o.hidden).map(o => `
+    <div class="opts">${allJobs().filter(o => !o.hidden && !isPtoKey(o.key)).map(o => `
       <button class="opt" data-act="pickjob" data-k="${o.key}" aria-pressed="${job===o.key}" style="--c:${colorOf(o.key)}">
         <span class="sw"></span><span><b>${esc(o.name)}</b><span>${o.no ? "Job " + esc(o.no) : "No job number"}${o.custom ? ", added on this phone" : ""}${m==="new" && onCard(o.key).length ? ", already on this card" : ""}</span></span>
       </button>`).join("")}</div>
@@ -4946,6 +5601,7 @@ function reviewSheet(){
       <tbody>${rows}</tbody>
       <tfoot><tr><td class="l" colspan="3">Totals</td>${DAYS.map((_,i)=>`<td>${fmt(dayTotal(i))}</td>`).join("")}<td style="color:var(--brand)">${fmt(weekTotal())}</td></tr></tfoot>
     </table></div>
+    ${typeof etoReviewNote === "function" ? etoReviewNote() : ""}
     <div class="stack">
       ${bad.length
         ? `<button class="btn go" disabled>Send time card</button>`
@@ -5090,7 +5746,7 @@ async function sendFromPreview(){
   const bufs = await Promise.all(sh.files.map(f => f.arrayBuffer())).catch(() => null);
   if (sh.kind === "hist"){ const h = (state.hist || []).find(x => x.id === sh.hid); if (h){ h.resentAt = Date.now(); } save(); sheet = null; render(); toast("Sent again"); return; }
   histAdd(sh.kind, sh.files, histLabel(sh.kind), currentJob(sh.kind), bufs);
-  if (sh.kind === "time") wk().sentAt = Date.now();
+  if (sh.kind === "time"){ wk().sentAt = Date.now(); if (typeof etoOnSent === "function") etoOnSent(week); }
   if (sh.kind === "tm") tmSent();
   if (sh.kind === "mat") mdraft().sentAt = Date.now();
   if (sh.kind === "daily" && typeof drRecord === "function") drRecord("submitted", sh.drRef);
@@ -5099,7 +5755,7 @@ async function sendFromPreview(){
   save(); sheet = null; render();
 }
 
-function markSent(){ wk().sentAt = Date.now(); save(); sheet = null; render(); }
+function markSent(){ wk().sentAt = Date.now(); if (typeof etoOnSent === "function") etoOnSent(week); save(); sheet = null; render(); }
 
 function fallbackSheet(){
   return `<h2>Did your mail app open?</h2>
@@ -5147,9 +5803,10 @@ function settingsSheet(){
     </div>
     ${first ? "" : `<div class="appver"><span>Pipeline <b>v${APP_VERSION}${window.PIPELINE_DEV ? " DEV" : ""}</b></span><button class="btn ghost" data-act="appupdate">Check for updates</button></div>
     <p class="note" style="margin:6px 0 0">Updating reloads the app. Your saved work stays on this phone.</p>`}
+    ${first || typeof etoSettingsBlock !== "function" ? "" : etoSettingsBlock()}
     ${first ? "" : added + addedPh()}
     ${first ? "" : `<h3>Clear saved data</h3>
-    <p class="note" style="margin:0 0 10px">Each one clears only that tool. Your name, settings, and saved jobs stay.</p>
+    <p class="note" style="margin:0 0 10px">Each one clears only that tool. Your name, settings, saved jobs, ETO balance and ETO history stay.</p>
     <div class="stack">
       <button class="btn danger" data-act="wipe" data-w="time">Clear all time cards</button>
       <button class="btn danger" data-act="wipe" data-w="tm">Clear T&amp;M slip and its attachments</button>
@@ -5158,7 +5815,7 @@ function settingsSheet(){
       <button class="btn danger" data-act="wipe" data-w="vc">Clear all valve charts</button>
       <button class="btn danger" data-act="wipe" data-w="hist">Clear sent history</button>
     </div>`}
-    <p class="note">Job and phase lists in this preview are placeholders taken from one time card.</p>`;
+    ${window.PIPELINE_DEV ? `<p class="note">DEV includes two sample projects for testing; the live app has none.</p>` : ""}`;
 }
 
 /* ---------- Actions ---------- */
@@ -5172,6 +5829,7 @@ function toast(msg){
 }
 function setHours(id, v){
   const l = wk().lines.find(x => x.id === id); if (!l) return;
+  if (typeof ptoActive !== "undefined") ptoActive = null;
   l.h[dayIdx] = Math.max(0, Math.min(24, Math.round(v*2)/2));
   wk().sentAt && (wk().sentAt = wk().sentAt); save(); render();
 }
@@ -5184,12 +5842,13 @@ document.addEventListener("click", e => {
   if (typeof DR_ACTIONS !== "undefined" && DR_ACTIONS.has(a)){ drAction(a, t); return; }
   if (typeof TW_ACTIONS !== "undefined" && TW_ACTIONS.has(a)){ twAction(a, t); return; }
   if (typeof TB_ACTIONS !== "undefined" && TB_ACTIONS.has(a)){ tbAction(a, t); return; }
+  if (typeof ETO_ACTIONS !== "undefined" && ETO_ACTIONS.has(a)){ etoAction(a, t); return; }
   switch(a){
     case "devblocked": e.preventDefault(); toast("DEV: use Share Test PDF to email the actual PDF."); break;
     case "day": dayIdx = +t.dataset.d; render(); break;
     case "wkprev": week = ymd(addDays(parse(week), -7)); render(); break;
     case "wknext": if (week < todayWE){ week = ymd(addDays(parse(week), 7)); render(); } break;
-    case "focus": if (activeId !== id){ activeId = id; render(); } break;
+    case "focus": if (activeId !== id || (typeof ptoActive !== "undefined" && ptoActive)){ activeId = id; if (typeof ptoActive !== "undefined") ptoActive = null; render(); } break;
     case "inc": { activeId = id; const l = w.lines.find(x=>x.id===id); setHours(id, l.h[dayIdx]+0.5); break; }
     case "dec": { activeId = id; const l = w.lines.find(x=>x.id===id); setHours(id, l.h[dayIdx]-0.5); break; }
     case "set": activeId = id; setHours(id, +t.dataset.v); break;
@@ -5416,7 +6075,7 @@ document.addEventListener("click", e => {
     case "deljob": w.lines = w.lines.filter(x => x.job !== sheet.orig); sheet = null; save(); render(); toast("Job removed"); break;
     case "delline": w.lines = w.lines.filter(x=>x.id!==sheet.id); sheet = null; save(); render(); toast("Phase removed"); break;
     case "copy": { const p = latestWeekBefore(week);
-      w.lines = state.weeks[p].lines.map(l => ({ id:uid(), job:l.job, phase:l.phase, h:[0,0,0,0,0,0,0] }));
+      w.lines = state.weeks[p].lines.filter(l => !isPtoKey(l.job)).map(l => ({ id:uid(), job:l.job, phase:l.phase, h:[0,0,0,0,0,0,0] }));
       save(); render(); toast(`Copied ${groups().length} jobs. Hours start at zero.`); break; }
     case "review": sheet = { type:"review" }; renderSheet(); break;
     case "settings": sheet = { type:"settings" }; renderSheet(); break;
@@ -5424,8 +6083,10 @@ document.addEventListener("click", e => {
       state.settings.name = document.getElementById("s-name").value.trim();
       state.settings.sendTo = document.getElementById("s-to").value.trim();
       sheet = null; save(); render(); toast("Saved"); break;
-    case "clearweek": state.weeks[week] = { lines:[], sentAt:null }; sheet = null; save(); render(); toast("Week cleared"); break;
-    case "sent": w.sentAt = Date.now(); save(); setTimeout(() => { sheet = { type:"fallback" }; render(); }, 400); break;
+    case "clearweek": { const m = typeof etoClearWeekWarn === "function" ? etoClearWeekWarn() : "";
+      if (m && (wipeArmed !== "week" || Date.now() - wipeAt > 4000)){ wipeArmed = "week"; wipeAt = Date.now(); toast(m); break; } wipeArmed = null; }
+      state.weeks[week] = { lines:[], sentAt:null }; sheet = null; save(); render(); toast("Week cleared"); break;
+    case "sent": w.sentAt = Date.now(); if (typeof etoOnSent === "function") etoOnSent(week); save(); setTimeout(() => { sheet = { type:"fallback" }; render(); }, 400); break;
     case "copysub": copyText(subject()).then(() => toast("Subject copied")).catch(() => toast("Press and hold to copy instead.")); break;
     case "copybody": copyText(emailText()).then(() => toast("Message copied")).catch(() => toast("Press and hold the message to copy it.")); break;
     case "done": sheet = null; render(); break;
