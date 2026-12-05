@@ -3312,7 +3312,7 @@ const FB_TYPES = Object.freeze([
   { id:"feature", label:"Request a New Feature", code:"Feature Request" }]);
 const FB_MODULES = Object.freeze(["Time card", "Earned Time Off & Holidays", "Daily Report", "T&M slip", "Stock room requisition", "Stock room return", "Valve charts",
   "Test witness", "Job photos", "Toolbox talks", "Trade tools", "Resources", "Sent history", "Settings", "General", "Other"]);
-const FB_ACTIONS = new Set(["fbopen", "fbtype", "fbsend", "fbshare", "fbclear"]);
+const FB_ACTIONS = new Set(["fbopen", "fbtype", "fbsend", "fbshare", "fbclear", "fbcopy"]);
 const FB_SHEETS = new Set(["feedback"]);
 let fbDraft = { type:"problem", module:"", subject:"", desc:"", shot:null }, fbOpened = false;
 
@@ -3362,11 +3362,13 @@ function fbSheet(){
       <li><span>Device</span><b>${esc(e.device)}</b></li><li><span>System</span><b>${esc(e.os)}</b></li><li><span>Browser</span><b>${esc(e.browser)}</b></li>
       <li><span>Running as</span><b>${esc(e.mode)}</b></li><li><span>Date and time</span><b>When you tap Send</b></li></ul>
       <p class="note">Nothing else is included: no jobs, time cards, documents, photos or ETO.</p></details>
-    <div class="stack">
-      <button class="btn primary" data-act="fbsend">Send feedback by email</button>
-      ${shareFiles ? `<button class="btn ghost" data-act="fbshare">Share with screenshot</button>` : ""}
-    </div>
-    ${fbDraft.shot ? `<p class="note">${shareFiles ? "“Send feedback by email” can’t attach pictures. Use “Share with screenshot” and pick Mail, or attach the screenshot yourself after your email opens." : "Email links can’t attach pictures. After your email opens, attach the screenshot from your photos."}</p>` : ""}
+    ${shareFiles ? `<div class="stack">
+      <button class="btn primary" data-act="fbshare">Share with screenshot</button>
+      <button class="btn ghost" data-act="fbcopy">Copy subject line</button>
+      <button class="btn ghost" data-act="fbsend">Send by email without the picture</button></div>
+      <p class="note">Pick Mail in the share sheet. Mail leaves the subject blank, so paste it in with Copy subject line${FEEDBACK_CONFIG.to ? ` and send it to ${esc(FEEDBACK_CONFIG.to)}` : ""}.</p>`
+    : `<div class="stack"><button class="btn primary" data-act="fbsend">Send feedback by email</button></div>
+      ${fbDraft.shot ? `<p class="note">This phone can’t attach the picture automatically. After your email opens, attach the screenshot from your photos.</p>` : ""}`}
     ${fbOpened ? `<p class="note fbsent">Your email app should have opened. The feedback is sent only when you tap Send there.</p>` : ""}`;
 }
 function fbOpenMail(url){ window.location.href = url; }
@@ -3383,6 +3385,12 @@ function fbAction(a, el){
       const url = `mailto:${encodeURIComponent(FEEDBACK_CONFIG.to)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
       renderSheet();
       try { fbOpenMail(url); } catch(e){ toast("Couldn’t open email on this device."); }
+      return; }
+    case "fbcopy": {
+      const sub = fbEmail().subject;
+      const done = () => toast("Subject copied. Paste it into the Mail subject.");
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sub).then(done, () => toast(sub));
+      else toast(sub);
       return; }
     case "fbshare": {
       if (!fbDraft.subject.trim() && !fbDraft.desc.trim()) return toast("Add a short title or some details first.");
