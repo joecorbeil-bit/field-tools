@@ -606,6 +606,27 @@ input,textarea,select{font-size:max(16px,1em)}
 .chk{display:block;width:100%;text-align:left;padding:10px 12px 10px 38px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;position:relative}
 .chk::before{content:"";position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--muted);border-radius:4px}
 .chk.on::before{background:var(--accent, #2a8fd6);border-color:var(--accent, #2a8fd6)}
+/* Weekly toolbox talk (0.28) */
+.tbwk{border:2px solid var(--brand);display:flex;flex-direction:column;gap:10px}
+.tbwk-late{border-color:var(--danger)}
+.tbwk-done{border-color:var(--ok)}
+.tbwkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600}
+.tbwktag{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--sunk);color:var(--brand)}
+.tbwk-late .tbwktag{background:var(--danger-bg);color:var(--danger)}
+.tbwk-done .tbwktag{background:var(--ok-bg);color:var(--ok)}
+.tbwktitle{display:flex;align-items:center;gap:12px;color:var(--brand)}
+.tbwk-late .tbwktitle{color:var(--danger)}
+.tbwk-done .tbwktitle{color:var(--ok)}
+.tbwktitle span{display:flex;flex-direction:column;line-height:1.15;color:var(--ink)}
+.tbwktitle b{font-family:var(--display,"Barlow Condensed",sans-serif);font-size:26px;font-weight:800}
+.tbwktitle small{font-size:14px;color:var(--muted)}
+.tbwk-late .btn.primary{background:var(--danger);border-color:var(--danger)}
+.tbwkcrew{align-self:flex-start;font-size:14px}
+.tbsoloack{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px;margin:6px 0 12px;border-radius:12px;border:2px solid var(--brand);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.35}
+.tbbox{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.tbsoloack[aria-checked="true"] .tbbox{background:var(--brand)}
+.tbsolodone{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ok)}
+.tbsolodone .twh{color:var(--ink);margin:6px 0 2px}
 
 </style>
 <style>/* ---- modules/keypad.css ---- */
@@ -768,6 +789,36 @@ body.desk .homewrap>.tcrow>.wcard{margin:0}
 .fbdiag li b{text-align:right;font-weight:600}
 .fbsent{background:var(--sunk);border-radius:10px;padding:8px 10px}
 #fb-mod{width:100%;height:52px;padding:0 12px;font-size:17px}
+
+</style>
+<style>/* ---- modules/whatsnew.css ---- */
+/* What's New sheet (0.29.0). Uses the standard bottom sheet; the header runs edge to edge and the button stays pinned. */
+.sheet[data-kind=whatsnew]{padding:0}
+.sheet[data-kind=whatsnew] .grab{position:absolute;left:50%;top:6px;margin:0;transform:translateX(-50%);background:rgba(255,255,255,.35);z-index:2}
+.sheet[data-kind=whatsnew] .sheetx{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.wnhead{background:var(--brand-deep);color:#fff;padding:24px 18px 16px}
+.wnbrand{display:flex;align-items:baseline;gap:10px;padding-right:44px}
+.wnbrand b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;letter-spacing:.3px}
+.wnbrand i{font-style:normal;color:#9FC7E8;font-size:14px}
+.sheet .wnhead h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:34px;margin:10px 0 4px;color:#fff;line-height:1.05}
+.wnmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#C9D8EA}
+.wnmeta .pill{background:var(--brand);color:#fff;border:0}
+.wnbody{padding:4px 18px 12px}
+.sheet .wnsec h3{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.wnsec h3 span{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.wnsec ul{margin:0;padding:0;list-style:none}
+.wnsec li{padding:10px 12px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:16px;line-height:1.35}
+.wnsec li b{display:block;font-size:16px;margin-bottom:2px}
+.wnsec li small{display:block;color:var(--muted);font-size:14.5px}
+.wnnote{border-left:4px solid var(--accent);background:var(--sunk);padding:10px 12px;border-radius:8px;font-size:15px;margin-bottom:8px}
+.wnrel{border-bottom:1px solid var(--line);padding-bottom:6px}
+.wnrel:last-child{border-bottom:0}
+.wnrel h4{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 0;font-size:18px}
+.wnrel h4 span{font-size:13px;font-weight:600;color:var(--muted)}
+.wnall{display:block;margin:10px auto 0}
+.wnfoot{position:sticky;bottom:0;background:var(--surface);padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.wnfoot .btn{width:100%}
+.wnfoot p{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
 
 </style>
 <script>/* ---- modules/weather-icons.js ---- */
@@ -2566,6 +2617,770 @@ const TB_TOPICS = [
 ].map(t => ({ rev:TB_LIB_REV, status:"draft", reviewer:"", ...t }));
 
 </script>
+<script>/* ---- modules/toolbox-topics-more.js ---- */
+/* Toolbox Talk library, part 2 (0.28). Written from OSHA standards and other public guidance for M.J. Moran.
+   Same shape as toolbox-topics.js, plus optional months:[1-12]: the months a seasonal topic can be assigned as the
+   weekly talk (no months = any time of year). Add, edit or remove entries here; no other code changes are needed.
+   A topic's id must never change once it has been used: the weekly schedule refers to topics by id. */
+(() => {
+/* 0.29.0: in production too (Joe, 12/6/2026). */
+const T = (id, title, mins, months, intro, hazards, practices, ppe, questions, takeaways, sources) =>
+  ({ id, title, mins, ...(months ? { months } : {}), intro, hazards, practices, ppe, questions, takeaways, sources });
+const NIOSH = (label, url) => SRC("NIOSH: " + label, url);
+const MORE = [
+/* ---------- Plumbing, HVAC and mechanical ---------- */
+T("boilers", "Boiler Start-up and Shutdown", 7, null,
+  "Boilers store a lot of energy as heat and pressure. Most boiler injuries happen during start-up, shutdown or when safeties are bypassed.",
+  ["Burns from steam, hot water or hot surfaces", "Over-pressure when relief valves are blocked or safeties bypassed", "Flame-out, delayed ignition and flue gas leaks"],
+  ["Follow the manufacturer's start-up and shutdown sequence", "Never block, plug or cap a relief valve or bypass a safety control", "Verify water level and venting before firing", "Lock out fuel and power before working inside the boiler or burner"],
+  ["Safety glasses and gloves rated for hot surfaces"], ["Who has the start-up checklist for this boiler?", "Where does the relief valve discharge, and is it piped safely?"],
+  ["Follow the sequence, never bypass safeties", "Lock out fuel and power before you open it up"], [SRC("Manufacturer's installation and operating manual"), OSHA("1910.147")]),
+T("gas-piping", "Gas Piping and Leak Checks", 7, null,
+  "Natural gas and propane leaks can cause fires, explosions and asphyxiation. Testing and purging have to be done carefully.",
+  ["Gas leaks near ignition sources", "Purging gas into a building or confined space", "Testing with the wrong pressure or gauge"],
+  ["Shut off and lock the gas supply before breaking into piping", "Leak-test new piping as the code and engineer require before putting gas in", "Purge to the outdoors or as the gas code allows, away from ignition sources", "Use a gas detector or approved leak solution, never a flame"],
+  ["Safety glasses", "Gas monitor when purging indoors"], ["Where is the gas shutoff for the area we're in?", "Who is purging today, and where is the gas going?"],
+  ["Shut off, lock, verify", "Never check for leaks with a flame"], [SRC("NFPA 54 National Fuel Gas Code"), SRC("Local gas utility requirements")]),
+T("co-venting", "Carbon Monoxide and Flue Venting", 6, null,
+  "Carbon monoxide has no color or smell. Bad venting, blocked flues and engines indoors can build up CO fast.",
+  ["Disconnected, damaged or blocked flues", "Running engines, saws or heaters indoors", "Testing appliances with the venting not finished"],
+  ["Finish and check venting before firing any appliance", "Keep gas engines and generators outdoors, away from intakes", "Use a CO monitor when testing combustion equipment indoors", "Know the symptoms: headache, dizziness, nausea; get to fresh air"],
+  ["Personal CO monitor where engines or combustion testing are indoors"], ["What on this job burns fuel indoors?", "Who has a CO monitor today?"],
+  ["Vent first, fire second", "Headache and dizziness? Get to fresh air and tell someone"], [SRC("OSHA Carbon Monoxide Fact Sheet", "https://www.osha.gov/sites/default/files/publications/carbonmonoxide-factsheet.pdf"), OSHA("1926.55")]),
+T("propane-torches", "Propane and MAPP Torches", 5, null,
+  "Small torches start a lot of jobsite fires. Most are from heat getting into hidden spaces behind walls and ceilings.",
+  ["Igniting wood, insulation or debris behind the work", "Leaking cylinders and fittings", "Burns from hot fittings and tips"],
+  ["Check what's behind and above the joint before you light", "Use a heat shield or wet rag to protect nearby materials", "Shut the valve and let the tip cool before setting it down", "Keep a fire extinguisher within reach; follow the hot work permit"],
+  ["Safety glasses", "Leather gloves"], ["What's behind the wall we're soldering on today?", "Where is the nearest extinguisher?"],
+  ["Look behind before you light", "Extinguisher in reach, permit in hand"], [OSHA("1926.352"), SRC("NFPA 51B")]),
+T("oxy-acetylene", "Oxy-Acetylene Torches", 7, null,
+  "Oxygen and acetylene make a very hot flame. Leaks, flashback and bad cylinder handling can cause fires and explosions.",
+  ["Flashback and hose fires", "Leaking regulators, hoses and fittings", "Cylinders falling or being knocked over"],
+  ["Inspect hoses, regulators and flashback arrestors before use", "Open cylinder valves slowly; never use oil or grease on oxygen fittings", "Secure cylinders upright, caps on when not in use", "Store oxygen apart from fuel gas as required"],
+  ["Shade-rated goggles or face shield", "Flame-resistant clothing and leather gloves"], ["When were the flashback arrestors last checked?", "Where are the cylinders secured on this floor?"],
+  ["Inspect, secure, no oil on oxygen", "Shut down the right way every time"], [OSHA("1926.350"), OSHA("1926.352")]),
+T("threading", "Pipe Threading Machines", 6, null,
+  "Threading machines can grab clothing, gloves and hands. Most injuries happen when someone reaches in while it's turning.",
+  ["Caught in rotating pipe or chuck", "Cuts from burrs and sharp threads", "Slips on cutting oil"],
+  ["Use the foot switch; never tape or block it on", "Keep loose clothing, gloves and long hair away from rotating parts", "Support long pipe with stands", "Clean up oil drips right away"],
+  ["Safety glasses", "Snug-fitting gloves only when the machine is stopped"], ["Is the foot switch working on our machine?", "Are pipe stands set up for long lengths?"],
+  ["Foot off the switch before hands go in", "Support the pipe, clean the oil"], [SRC("Manufacturer's operating manual"), OSHA("1926.300")]),
+T("grooving", "Pipe Cutting and Roll Grooving", 6, null,
+  "Roll groovers and pipe cutters use a lot of force. Hands, fingers and loose clothing can get pulled in.",
+  ["Pinch points between pipe and rollers", "Pipe walking or falling off stands", "Cuts from sharp pipe ends"],
+  ["Set up the groover and stands on level ground", "Keep hands clear of rollers while it's turning", "Deburr cut ends", "Use the right roll set for the pipe size and material"],
+  ["Safety glasses", "Gloves"], ["Who set up the groover and checked it today?", "Is the pipe properly supported?"],
+  ["Level setup, hands clear", "Right rolls for the pipe"], [SRC("Manufacturer's operating manual"), OSHA("1926.300")]),
+T("press-tools", "Press Tools", 5, null,
+  "Press tools like ProPress and MegaPress make fast joints, but the jaws close with tons of force.",
+  ["Fingers in the jaws", "Strain from awkward overhead pressing", "Unpressed fittings causing leaks or floods"],
+  ["Keep fingers out of the jaws and rings", "Use the right jaw or ring for the size and system", "Mark each fitting as you press it", "Inspect jaws for wear and damage"],
+  ["Safety glasses", "Gloves"], ["How are we marking pressed fittings?", "Are the jaws and rings in good shape?"],
+  ["Fingers out, right jaw", "Mark every press"], [SRC("Manufacturer's operating manual")]),
+T("powder-tools", "Powder-Actuated Tools", 6, null,
+  "Powder-actuated tools fire fasteners like a gun. Only trained operators may use them.",
+  ["Fasteners passing through material or ricocheting", "Firing into hard or brittle material", "Loaded tools left unattended"],
+  ["Only trained and certified operators use them", "Check the material before firing; no hard steel, cast iron or brittle surfaces", "Never point the tool at anyone; keep it unloaded until ready", "Store tools and loads locked up"],
+  ["Safety glasses and hearing protection"], ["Who is trained to use the powder tool?", "What's on the other side of the deck or wall?"],
+  ["Trained operators only", "Unloaded until it's against the work"], [OSHA("1926.302")]),
+T("overhead-drilling", "Overhead Drilling and Anchors", 6, null,
+  "Drilling overhead for hangers puts dust and debris in your face and strain on your shoulders and neck.",
+  ["Concrete dust in eyes and lungs", "Hitting rebar, conduit or post-tension cables", "Neck and shoulder strain"],
+  ["Use a dust shroud or vacuum on the drill", "Check drawings or scan before drilling post-tensioned slabs", "Use a lift or platform to get close to the work", "Install anchors to the manufacturer's instructions"],
+  ["Safety glasses or goggles", "Respirator when dust controls aren't enough"], ["Is this a post-tensioned slab?", "What's our dust control for today's drilling?"],
+  ["Check before you drill", "Control the dust at the bit"], [OSHA("1926.1153"), SRC("Anchor manufacturer's installation instructions")]),
+T("pipe-handling", "Pipe Handling and Storage", 6, null,
+  "Pipe is heavy, long and rolls. Handling and storing it badly causes back injuries, crushed hands and struck-by injuries.",
+  ["Pipe rolling off racks or stacks", "Swinging long lengths into people", "Lifting more than you should alone"],
+  ["Chock or rack pipe so it can't roll", "Carry long lengths with a partner and watch both ends", "Use carts, dollies and lifts instead of muscle", "Keep aisles and exits clear of stored pipe"],
+  ["Gloves", "Safety-toe boots"], ["How is pipe stored on this floor?", "What's the heaviest lift we have today, and how will we do it?"],
+  ["Chock it, cart it, team-carry it", "Watch both ends"], [OSHA("1926.250")]),
+T("chain-falls", "Chain Falls and Come-Alongs", 6, null,
+  "Chain falls and come-alongs let us lift and pull heavy equipment, but only within their rating and from a solid anchor.",
+  ["Overloading the hoist or the anchor point", "Damaged chain, hooks or latches", "Standing under a suspended load"],
+  ["Check the rated capacity and stay under it", "Inspect chain, hooks and latches before use", "Anchor to structure that is rated or approved for the load", "Never stand or work under a suspended load"],
+  ["Gloves", "Hard hat", "Safety-toe boots"], ["What is the load, and what is our hoist rated for?", "Who approved the anchor point?"],
+  ["Know the load and the rating", "Nobody under the load"], [OSHA("1926.251"), OSHA("1926.554")]),
+T("trenching", "Trenching and Excavation", 8, null,
+  "Trench collapses can bury and kill a worker in seconds. Underground plumbing work often puts us in trenches.",
+  ["Cave-ins", "Falling loads and spoil piles", "Hazardous atmospheres and water in the trench"],
+  ["A competent person inspects the trench daily and after rain", "Trenches 5 feet or deeper need a protective system such as shoring, shielding or sloping", "Keep spoil and equipment back from the edge", "Have a safe way out, such as a ladder, close to where you work"],
+  ["Hard hat", "Hi-vis"], ["Who is the competent person on this excavation?", "What protective system are we using today?"],
+  ["Never enter an unprotected trench", "Inspected daily and after rain"], [OSHA("1926.651"), OSHA("1926.652")]),
+T("pits-sumps", "Pits, Sumps and Pump Basins", 6, null,
+  "Sump pits, ejector basins and elevator pits can hold sewage, gases and standing water, and they're easy to fall into.",
+  ["Falls into open pits", "Sewer gases such as hydrogen sulfide", "Electrical shock from pumps in water"],
+  ["Cover or guard open pits", "Test the air before entering a pit that may be a confined space", "Lock out pumps before working on them", "Ventilate and never enter alone"],
+  ["Gloves and eye protection", "Gas monitor"], ["Is this pit a permit-required confined space?", "Who locked out the pumps?"],
+  ["Cover it, test it, lock it out", "Never enter alone"], [OSHA("1926.1203"), OSHA("1926.502")]),
+T("sewage", "Sewage and Biological Hazards", 6, null,
+  "Sewage carries bacteria, viruses and parasites. Cuts, splashes and dirty hands are how they get in.",
+  ["Splashes to eyes, nose and mouth", "Cuts that get contaminated", "Eating or smoking with dirty hands"],
+  ["Wear gloves and eye protection when opening drain and waste lines", "Cover cuts before work", "Wash hands before eating, drinking or smoking", "Bag and dispose of contaminated rags and gloves"],
+  ["Waterproof gloves", "Safety glasses or face shield"], ["Where can we wash up on this job?", "Is everyone current on tetanus shots?"],
+  ["Gloves, eyes, wash up", "Cover every cut"], [NIOSH("Guidance for Controlling Potential Risks to Workers Exposed to Class B Biosolids"), SRC("CDC: Guidance for Reducing Health Risks to Workers Handling Human Waste or Sewage")]),
+T("drain-chemicals", "Chemical Drain Cleaners", 5, null,
+  "Drain openers and descalers can be strong acids or caustics. They can burn skin and eyes and react violently when mixed.",
+  ["Chemical burns to skin and eyes", "Splash-back when opening a line that was treated", "Dangerous reactions when products are mixed"],
+  ["Ask whether chemicals were poured in before opening a line", "Read the SDS before use", "Never mix products", "Add chemicals slowly and stand back"],
+  ["Chemical goggles or face shield", "Chemical-resistant gloves"], ["Has anyone put chemicals in this drain?", "Where's the eyewash or water for flushing?"],
+  ["Ask first, never mix", "Goggles and chemical gloves"], [OSHA("1926.59"), SRC("Product Safety Data Sheet")]),
+T("water-treatment", "Boiler and Cooling Tower Water Treatment", 6, null,
+  "Water treatment chemicals keep systems clean but can be corrosive or toxic. Feed pumps can spray under pressure.",
+  ["Splashes from chemical drums and feed lines", "Mixing incompatible chemicals", "Pressure in chemical feed lines"],
+  ["Read labels and SDS before handling", "Relieve pressure before breaking feed lines", "Keep chemicals in labeled, compatible containers", "Clean spills right away with the right materials"],
+  ["Chemical goggles", "Chemical-resistant gloves and apron"], ["What chemicals are in this treatment system?", "Where is the closest eyewash?"],
+  ["Know the chemical, relieve the pressure", "Labeled containers only"], [OSHA("1926.59"), SRC("Water treatment vendor SDS")]),
+T("legionella", "Legionella and Water Systems", 6, null,
+  "Legionella bacteria grow in warm, stagnant water and spread through mist. Cooling towers and domestic water systems can carry it.",
+  ["Breathing mist from cooling towers, showers or flushing", "Dead legs and stagnant piping", "Disturbing biofilm during repairs"],
+  ["Follow the building's water management plan", "Avoid creating mist when flushing or draining", "Remove dead legs where the design calls for it", "Use respiratory protection when required for tower work"],
+  ["Respirator when required", "Eye protection"], ["Does this building have a water management plan?", "Are we creating mist during this flush?"],
+  ["Stagnant warm water is the risk", "Don't breathe the mist"], [SRC("CDC: Legionella Control Toolkit"), SRC("ASHRAE Standard 188")]),
+T("backflow", "Backflow Testing Safety", 5, null,
+  "Backflow testing means working with pressurized water, tight spaces and sometimes contaminated systems.",
+  ["Pressurized water spraying from test cocks", "Tight or wet mechanical spaces", "Contaminated water from process or fire systems"],
+  ["Open test cocks slowly and point them away from people and equipment", "Know what the device protects before testing", "Coordinate any shutdown with the owner", "Keep the area dry and clear"],
+  ["Safety glasses", "Gloves"], ["What is this backflow device protecting?", "Who knows we're shutting this down?"],
+  ["Slow on the test cocks", "Know the system before you test"], [SRC("Local plumbing and backflow program requirements"), SRC("Test kit manufacturer instructions")]),
+T("sheet-metal", "Ductwork and Sheet Metal", 6, null,
+  "Sheet metal edges cut like knives, and ductwork is awkward to carry and hang.",
+  ["Deep cuts from edges and corners", "Ductwork falling during hanging", "Strains from carrying large sections"],
+  ["Wear cut-resistant gloves and sleeves when handling sheet metal", "Support duct sections until hangers are tight", "Use a lift or duct jack for heavy runs", "Bag and remove scrap right away"],
+  ["Cut-resistant gloves", "Safety glasses"], ["How are we lifting the large duct sections?", "Where is scrap going?"],
+  ["Cut gloves on, edges covered", "Support it until it's hung"], [OSHA("1926.95"), OSHA("1926.25")]),
+T("fiberglass", "Fiberglass and Insulation", 5, null,
+  "Fiberglass and mineral wool can irritate skin, eyes and lungs, especially when cut or disturbed overhead.",
+  ["Skin and eye irritation", "Breathing fibers and dust", "Working overhead in attics and ceilings"],
+  ["Wear long sleeves, gloves and eye protection", "Cut with a knife rather than a saw where possible", "Use a dust mask or respirator as the SDS recommends", "Wash with cool water after work"],
+  ["Safety glasses", "Gloves", "Dust mask or respirator per SDS"], ["What does the SDS for this insulation recommend?", "Do we have long sleeves for everyone?"],
+  ["Cover up and protect your eyes", "Follow the SDS"], [SRC("Product Safety Data Sheet"), OSHA("1926.59")]),
+T("asbestos", "Asbestos in Old Pipe Insulation", 7, null,
+  "Older buildings often have asbestos in pipe insulation, fittings, boilers and floor tile. Disturbing it releases fibers that cause cancer.",
+  ["Breathing fibers from damaged or disturbed insulation", "Cutting or demolishing without knowing what it is", "Carrying dust home on clothes"],
+  ["Ask for the building's asbestos survey before work", "If you find suspect material, stop and report it", "Only trained, licensed abatement workers remove asbestos", "Never sweep or blow suspect debris"],
+  ["None for our trade: we stop work, we don't remove it"], ["Has this building been surveyed for asbestos?", "What does suspect insulation look like here?"],
+  ["Suspect it? Stop and report it", "Only licensed abatement removes it"], [OSHA("1926.1101")]),
+T("lead", "Lead in Old Solder, Pipe and Paint", 6, null,
+  "Old solder, lead pipe and painted surfaces can contain lead. Heating, cutting or sanding it creates fumes and dust.",
+  ["Lead fumes from torching old joints", "Dust from cutting or sanding painted pipe", "Eating or smoking with lead on your hands"],
+  ["Assume old joints and paint may contain lead", "Cut rather than torch old lead joints where possible", "Wash hands and face before eating, drinking or smoking", "Keep work clothes separate from family laundry"],
+  ["Respirator when required by the exposure assessment"], ["Are we working on any pre-1986 piping today?", "Where can we wash up?"],
+  ["Don't heat it if you don't have to", "Wash before you eat"], [OSHA("1926.62")]),
+T("mold", "Mold", 5, null,
+  "Mold grows wherever there's been a leak or flood. Disturbing it can cause allergic reactions and breathing problems.",
+  ["Breathing spores when removing wet materials", "Skin and eye irritation", "Hidden mold behind walls and ceilings"],
+  ["Fix the water source first", "Limit disturbance and bag moldy materials", "Report large areas so they can be handled properly", "Wash up after work"],
+  ["N95 or better respirator when disturbing mold", "Gloves and goggles"], ["How big is the affected area?", "Who's handling removal?"],
+  ["Stop the water, limit the spores", "Report large areas"], [SRC("EPA: Mold Remediation in Schools and Commercial Buildings")]),
+T("above-ceiling", "Above-Ceiling Work", 6, null,
+  "Above the ceiling there are live wires, sharp hangers, fire dampers and sometimes asbestos. You often can't see what you're grabbing.",
+  ["Contact with energized wiring", "Cuts from hangers, wire and sheet metal", "Falling ceiling tiles and debris on people below"],
+  ["Look before you reach; use a light", "Treat all wiring as live", "Barricade the area below", "Put tiles back when you leave"],
+  ["Safety glasses", "Gloves", "Hard hat"], ["Is the area below barricaded?", "Any infection control or asbestos rules for this ceiling?"],
+  ["Look before you reach", "Protect people below"], [OSHA("1926.416"), OSHA("1926.25")]),
+T("firestopping", "Firestopping Penetrations", 6, null,
+  "Every pipe and duct through a rated wall or floor has to be firestopped so smoke and fire can't spread.",
+  ["Unsealed or wrongly sealed penetrations", "Using a product that isn't part of a listed system", "Penetrations covered before inspection"],
+  ["Use the listed firestop system for the wall type, pipe and size", "Install it to the manufacturer's instructions", "Label or photograph each penetration as required", "Get inspection before it's covered"],
+  ["Gloves", "Safety glasses"], ["Which listed systems are we using on this job?", "Who is documenting penetrations?"],
+  ["Listed system, installed right", "Photograph it before it's covered"], [SRC("Firestop manufacturer's listed system (UL)"), SRC("Local building and fire code")]),
+T("sprinkler-impairments", "Fire Sprinkler Shutdowns and Impairments", 6, null,
+  "When a sprinkler system is shut down, the building has lost part of its fire protection. Impairments must be planned and controlled.",
+  ["Fire with the system out of service", "Unplanned flooding when draining or refilling", "Forgetting to restore the system"],
+  ["Follow the owner's impairment procedure and notify those required", "Tag the valves that are closed", "Keep the impairment as short as possible", "Restore, test and notify when done"],
+  ["Safety glasses", "Gloves"], ["Who did we notify about this impairment?", "Who confirms it's back in service?"],
+  ["Planned, tagged, restored", "Never leave a system off"], [SRC("NFPA 25"), SRC("Owner's impairment procedure")]),
+T("rooftop", "Rooftop Units and Roof Edges", 7, null,
+  "Rooftop work brings fall hazards from edges, skylights and hatches, plus hazards from the equipment itself.",
+  ["Falls from roof edges and through skylights", "Rotating fans and electrical in rooftop units", "Weather: wind, ice and heat"],
+  ["Use the fall protection set up for the roof: guardrails, warning lines or personal fall arrest", "Treat skylights as holes", "Lock out the unit before opening it", "Check the weather before going up"],
+  ["Fall protection as required", "Gloves and safety glasses"], ["How far is the unit from the edge?", "Are the skylights covered or guarded?"],
+  ["Edges and skylights kill", "Lock out before you open it"], [OSHA("1926.501"), OSHA("1926.502"), OSHA("1910.147")]),
+
+/* ---------- General construction ---------- */
+T("scaffolds", "Scaffolds", 7, null,
+  "Scaffolds must be built, inspected and used correctly. Falls and collapses from scaffolds are a leading cause of serious injury.",
+  ["Falls from unguarded platforms", "Collapse from bad footing or overloading", "Falling objects onto people below"],
+  ["A competent person inspects scaffolds before each shift", "Use guardrails on platforms as required", "Set on solid footing with base plates and mud sills", "Never overload; use toe boards or netting for falling objects"],
+  ["Hard hat", "Fall protection where required"], ["Who inspected this scaffold today?", "Is the tag green?"],
+  ["Inspected every shift", "Full planking, guardrails, solid footing"], [OSHA("1926.451")]),
+T("boom-lifts", "Boom Lifts", 7, null,
+  "Boom lifts can tip over, catapult the operator, or crush them against structure.",
+  ["Tip-over on slopes or soft ground", "Being thrown from the basket", "Crushing against overhead structure"],
+  ["Only trained, authorized operators", "Inspect before each shift", "Wear a harness with a short lanyard tied off in the basket", "Watch for overhead obstructions and power lines"],
+  ["Full-body harness and lanyard"], ["Who is trained on this lift?", "What's overhead along our path?"],
+  ["Tie off in the basket", "Check the ground and what's overhead"], [OSHA("1926.453")]),
+T("floor-openings", "Floor Holes and Openings", 6, null,
+  "Uncovered holes in floors and roofs cause serious falls. A cover that slides or isn't marked is as bad as no cover.",
+  ["Falling through floor openings and skylights", "Covers that move or can't hold the load", "Tools and materials falling through"],
+  ["Cover holes with covers that can hold twice the expected load", "Secure covers so they can't move and mark them HOLE or COVER", "Guard larger openings with guardrails", "Never remove a cover without protection in place"],
+  ["Fall protection when working near unguarded openings"], ["Where are the open holes on this floor?", "Who is responsible for covers?"],
+  ["Covered, secured, marked", "Replace what you remove"], [OSHA("1926.501"), OSHA("1926.502")]),
+T("slips-trips", "Slips, Trips and Falls on the Same Level", 5, null,
+  "Slips and trips on the same level are among the most common jobsite injuries.",
+  ["Cords, hoses and debris in walkways", "Wet, icy or oily surfaces", "Poor lighting and uneven ground"],
+  ["Keep walkways and stairs clear", "Run cords overhead or along walls", "Clean spills right away", "Report poor lighting"],
+  ["Slip-resistant boots"], ["What's in our walkways right now?", "Where do we run cords on this floor?"],
+  ["Clear paths, clean spills", "Watch your footing"], [OSHA("1926.25"), OSHA("1926.56")]),
+T("hand-tools", "Hand Tools", 5, null,
+  "Hand tools cause many cuts, bruises and eye injuries, usually from using the wrong tool or a damaged one.",
+  ["Mushroomed chisels and cracked handles", "Using the wrong tool for the job", "Knives slipping toward your hand or body"],
+  ["Inspect tools before use; tag out damaged ones", "Use the right tool for the job", "Cut away from your body", "Carry and store tools safely"],
+  ["Safety glasses", "Gloves"], ["Any damaged tools in our gang box?", "What's the right tool for today's task?"],
+  ["Right tool, good condition", "Cut away from you"], [OSHA("1926.301")]),
+T("cords-gfci", "Cords and GFCIs", 5, null,
+  "Damaged cords and missing ground-fault protection cause shocks and electrocutions on jobsites.",
+  ["Cut or damaged cords", "Missing ground prongs", "Cords in water or pinched in doors"],
+  ["Inspect cords before use; remove damaged ones", "Use GFCI protection on temporary power", "Keep cords out of water and doorways", "Don't carry tools by the cord"],
+  ["None special"], ["Is our temporary power GFCI protected?", "Any damaged cords on this floor?"],
+  ["Inspect cords, use GFCIs", "Keep cords dry and protected"], [OSHA("1926.404"), OSHA("1926.405")]),
+T("electrical", "Electrical Awareness", 6, null,
+  "Mechanical work puts us near panels, motors, disconnects and temporary power every day.",
+  ["Contact with live parts", "Working on equipment that was not locked out", "Arc flash"],
+  ["Treat all wiring as live until proven dead", "Lock out and verify before working on equipment", "Only qualified electricians work on electrical systems", "Keep clear of open panels"],
+  ["Safety glasses"], ["Who verifies this equipment is de-energized?", "Where are the open panels on this floor?"],
+  ["Lock it, test it, then touch it", "Leave electrical work to electricians"], [OSHA("1926.416"), OSHA("1926.417")]),
+T("respirators", "Respirators", 6, null,
+  "Respirators only protect you if they're the right type, fit you, and you're cleared to wear one.",
+  ["Wrong cartridge or filter for the hazard", "Poor fit from facial hair or wrong size", "Damaged or dirty respirators"],
+  ["Use only respirators you've been fit-tested and cleared for", "Pick the right filter or cartridge for the hazard", "Do a seal check every time you put it on", "Clean and store it properly"],
+  ["Respirator as required"], ["What hazard are we protecting against today?", "When was your last fit test?"],
+  ["Right respirator, fit-tested, seal-checked", "Clean-shaven where it seals"], [OSHA("1910.134")]),
+T("welding-fumes", "Welding Fumes", 6, null,
+  "Welding fumes can contain metals like manganese and chromium. Breathing them can harm lungs and the nervous system.",
+  ["Breathing fumes in tight or poorly ventilated spaces", "Welding galvanized or coated steel", "UV burns to eyes and skin"],
+  ["Use local exhaust or ventilation", "Keep your head out of the plume", "Remove coatings or use extra protection on galvanized and painted metal", "Shield others from arc flash"],
+  ["Welding helmet and FR clothing", "Respirator when ventilation isn't enough"], ["How are we ventilating today?", "Is the metal galvanized or coated?"],
+  ["Head out of the plume", "Ventilate or protect"], [OSHA("1926.353"), OSHA("1926.354")]),
+T("eye-face", "Eye and Face Protection", 5, null,
+  "Most eye injuries come from flying particles, dust and splashes, and most could be prevented with the right protection.",
+  ["Flying chips from grinding, drilling and cutting", "Chemical and solvent splashes", "Dust when working overhead"],
+  ["Wear safety glasses at all times on site", "Add a face shield for grinding and chemicals", "Use goggles for dust and splashes", "Replace scratched or damaged eyewear"],
+  ["Safety glasses", "Face shield or goggles as needed"], ["Which tasks today need more than safety glasses?", "Where is the eyewash?"],
+  ["Glasses on all day", "Add a shield for grinding and chemicals"], [OSHA("1926.102")]),
+T("hand-protection", "Gloves and Hand Protection", 5, null,
+  "Hands are injured more than any other body part. The right glove depends on the task.",
+  ["Cuts from sheet metal, pipe and blades", "Chemical exposure", "Caught in rotating equipment while wearing gloves"],
+  ["Pick gloves for the task: cut, chemical, heat or general", "Never wear gloves near rotating parts that can grab them", "Replace worn or torn gloves", "Keep hands out of pinch points"],
+  ["Task-specific gloves"], ["What gloves does today's work need?", "Where are pinch points on our tools?"],
+  ["Right glove for the job", "No gloves near spinning parts"], [OSHA("1910.138")]),
+T("head-protection", "Hard Hats", 5, null,
+  "Hard hats protect against falling objects and bumps. They only work if worn right and in good condition.",
+  ["Falling tools and materials", "Bumping into structure, pipe and duct", "Worn or damaged shells and suspension"],
+  ["Wear your hard hat whenever required on site", "Inspect the shell and suspension; replace if cracked or damaged", "Don't drill holes or paint the shell", "Replace after any significant impact"],
+  ["Hard hat"], ["When were our hard hats last replaced?", "Where is overhead work happening today?"],
+  ["Wear it right, inspect it", "Replace after a hit"], [OSHA("1926.100")]),
+T("hi-vis", "High-Visibility Clothing", 4, null,
+  "Being seen by drivers and equipment operators can save your life.",
+  ["Being struck by vehicles and equipment", "Low light, rain and darkness", "Dirty or faded vests"],
+  ["Wear hi-vis near traffic and equipment", "Use reflective gear in low light", "Replace faded or dirty vests", "Make eye contact with operators"],
+  ["Hi-vis vest or shirt"], ["Where on this site do we need hi-vis?", "Are our vests still bright?"],
+  ["Be seen", "Eye contact with operators"], [OSHA("1926.201"), SRC("ANSI/ISEA 107")]),
+T("lifting", "Lifting and Back Safety", 5, null,
+  "Back injuries are among the most common and costly injuries in construction.",
+  ["Lifting too much alone", "Twisting while lifting", "Repeated lifting without breaks"],
+  ["Plan the lift and clear the path", "Get help or use equipment for heavy or awkward loads", "Keep the load close and lift with your legs", "Turn with your feet, don't twist"],
+  ["Gloves"], ["What's the heaviest thing we'll move today?", "What equipment can help?"],
+  ["Plan it, get help, keep it close", "Don't twist"], [NIOSH("Ergonomic Guidelines for Manual Material Handling")]),
+T("overhead-work", "Overhead Work and Strain", 5, null,
+  "Working above your shoulders for long periods strains your neck, shoulders and back. It's a big part of mechanical work.",
+  ["Neck and shoulder strain", "Fatigue leading to dropped tools", "Overreaching from ladders and lifts"],
+  ["Get close to the work with a lift or platform", "Use extension tools and tool supports", "Take short breaks and switch tasks", "Keep the work between your shoulders and waist when you can"],
+  ["Safety glasses"], ["How can we get closer to the work today?", "Which tasks can be done on the ground first?"],
+  ["Get close, take breaks", "Do it on the ground when you can"], [NIOSH("Simple Solutions: Ergonomics for Construction Workers")]),
+T("struck-by", "Struck-By Hazards", 6, null,
+  "Being struck by vehicles, falling objects or flying material is one of construction's Focus Four hazards.",
+  ["Vehicles and equipment backing up", "Tools and materials falling from above", "Flying particles from tools"],
+  ["Stay out of equipment swing and travel areas", "Secure tools and materials at heights", "Wear hard hats and eye protection", "Make eye contact with operators"],
+  ["Hard hat", "Safety glasses", "Hi-vis"], ["Where is equipment moving today?", "What could fall from above us?"],
+  ["Stay out of the path", "Secure it at height"], [SRC("OSHA Construction Focus Four: Struck-By Hazards", "https://www.osha.gov/training/outreach/construction/focus-four")]),
+T("caught-between", "Caught-In and Caught-Between Hazards", 6, null,
+  "Getting caught in machinery, between equipment and structure, or in a collapse is one of construction's Focus Four hazards.",
+  ["Rotating parts on threaders, groovers and drills", "Being pinned between equipment and walls", "Trench and excavation collapses"],
+  ["Keep guards in place", "Lock out before reaching into machinery", "Never stand between moving equipment and a fixed object", "Stay out of unprotected trenches"],
+  ["Snug clothing, no loose items"], ["Where are the pinch points today?", "Who checks the guards on our machines?"],
+  ["Guards on, locked out", "Never get between"], [SRC("OSHA Construction Focus Four: Caught-In or -Between", "https://www.osha.gov/training/outreach/construction/focus-four")]),
+T("forklifts", "Forklifts and Telehandlers", 6, null,
+  "Forklifts and telehandlers move heavy loads around crowded sites. Tip-overs and struck-by incidents are common.",
+  ["Tip-overs from uneven ground or high loads", "Striking workers in blind spots", "Loads falling from forks"],
+  ["Only trained and authorized operators", "Inspect before each shift", "Keep loads low while traveling", "Stay clear of forks and loads; never ride on forks"],
+  ["Hi-vis", "Seat belt for operators"], ["Who is authorized to run the lift?", "Where are the blind spots on this site?"],
+  ["Trained operators only", "Stay clear, never ride the forks"], [OSHA("1910.178"), OSHA("1926.602")]),
+T("deliveries", "Unloading Deliveries", 5, null,
+  "Deliveries mean trucks backing, loads shifting and heavy material being moved by hand or equipment.",
+  ["Loads shifting when straps are released", "Trucks backing in tight areas", "Hand injuries from banding and pallets"],
+  ["Check that the load is stable before cutting straps or bands", "Use a spotter for backing trucks", "Use equipment for heavy items", "Keep people clear of the unloading zone"],
+  ["Gloves", "Hi-vis", "Safety glasses for banding"], ["Where will today's delivery go?", "Who is spotting the truck?"],
+  ["Check before you cut", "Clear the zone"], [OSHA("1926.250"), OSHA("1926.602")]),
+T("vehicles", "Driving Company Vehicles", 5, null,
+  "Driving to and between jobs is one of the riskiest things we do every day.",
+  ["Speeding and rushing between jobs", "Unsecured tools and materials in vans and trucks", "Poor vehicle maintenance"],
+  ["Wear your seat belt every trip", "Secure loads and tools in the vehicle", "Do a quick walk-around before driving", "Follow speed limits and leave time"],
+  ["Seat belt"], ["Is everything in the van secured?", "Any vehicle problems to report?"],
+  ["Belt on, load secured", "Leave time, don't rush"], [SRC("OSHA Guidelines for Employers to Reduce Motor Vehicle Crashes")]),
+T("backing", "Backing and Spotters", 4, null,
+  "Many vehicle incidents happen while backing up, often at low speed in parking lots and jobsites.",
+  ["Blind spots behind vans and trucks", "People walking behind vehicles", "Tight jobsite access"],
+  ["Walk around before backing", "Use a spotter when you can't see", "Back into spaces so you can pull out forward", "Agree on hand signals with the spotter"],
+  ["Hi-vis for spotters"], ["Where on this site do we need a spotter?", "What hand signals do we use?"],
+  ["Walk around first", "Use a spotter"], [SRC("OSHA Guidelines for Employers to Reduce Motor Vehicle Crashes")]),
+T("distracted-driving", "Distracted Driving", 4, null,
+  "Looking at a phone for a few seconds at highway speed means driving blind for the length of a football field.",
+  ["Texting and phone use while driving", "Eating, paperwork and GPS setup while moving", "Fatigue after long days"],
+  ["Put the phone away or use hands-free only where allowed", "Set GPS before you leave", "Pull over to call or text", "Don't drive drowsy"],
+  ["Seat belt"], ["Where do we keep our phones while driving?", "Who drives home tired after a long shift?"],
+  ["Phone down, eyes up", "Pull over to text"], [SRC("NHTSA: Distracted Driving"), SRC("Massachusetts hands-free driving law")]),
+T("site-traffic", "Jobsite Traffic", 5, null,
+  "Jobsites mix workers, deliveries, equipment and sometimes the public in tight spaces.",
+  ["Walking in equipment paths", "Unplanned traffic routes", "Public and building occupants near work"],
+  ["Follow the site traffic plan and walkways", "Wear hi-vis near traffic", "Make eye contact with drivers and operators", "Keep work zones barricaded"],
+  ["Hi-vis"], ["Where are the walkways and vehicle routes?", "Is the public near our work today?"],
+  ["Follow the plan, be seen", "Barricade the work zone"], [OSHA("1926.200"), OSHA("1926.201")]),
+T("extinguishers", "Fire Extinguishers", 5, null,
+  "A fire extinguisher only helps if it's nearby, charged and you know how to use it.",
+  ["Missing or discharged extinguishers", "Using the wrong type", "Fighting a fire that's too big"],
+  ["Know where the nearest extinguisher is", "Remember PASS: pull, aim, squeeze, sweep", "Fight only small, contained fires with an exit behind you", "Report used or damaged extinguishers"],
+  ["None"], ["Where is the nearest extinguisher right now?", "When is a fire too big to fight?"],
+  ["Know where it is, know PASS", "Small fires only, exit behind you"], [OSHA("1926.150")]),
+T("emergency-plan", "Emergency Action Plan", 5, null,
+  "In an emergency there's no time to figure out what to do. Everyone needs to know the plan ahead of time.",
+  ["Not knowing exits or the meeting point", "No one calling 911 or giving the right address", "Blocked exits"],
+  ["Know at least two ways out of your work area", "Know the site address and meeting point", "Keep exits and stairs clear", "Account for everyone after an evacuation"],
+  ["None"], ["What's the address of this job for 911?", "Where is our meeting point?"],
+  ["Two ways out, one meeting point", "Know the address"], [OSHA("1926.35")]),
+T("first-aid", "First Aid on the Job", 5, null,
+  "Quick first aid can make a big difference while help is on the way.",
+  ["Not knowing where the first aid kit is", "Delaying care for small injuries", "Not knowing who is trained"],
+  ["Know where the first aid kit is and keep it stocked", "Know who on site is trained in first aid and CPR", "Report every injury, even small ones", "Call 911 for serious injuries"],
+  ["Gloves when giving first aid"], ["Where is the first aid kit on this job?", "Who is trained in first aid or CPR?"],
+  ["Know the kit, know who's trained", "Report every injury"], [OSHA("1926.50")]),
+T("bloodborne", "Bloodborne Pathogens", 5, null,
+  "Blood and body fluids can carry diseases like hepatitis B and HIV. Treat all blood as infectious.",
+  ["Contact with blood while helping an injured coworker", "Needles and sharps in buildings and hospitals", "Cleaning up blood without protection"],
+  ["Wear gloves before touching blood or body fluids", "Never pick up needles or sharps by hand; report them", "Wash hands right after any exposure", "Report exposures right away"],
+  ["Disposable gloves"], ["Where are gloves in the first aid kit?", "What do we do if we find a needle?"],
+  ["Gloves first, always", "Don't touch sharps, report them"], [OSHA("1910.1030")]),
+T("near-miss", "Reporting Injuries and Near Misses", 5, null,
+  "A near miss is a warning. Reporting it lets us fix the problem before someone gets hurt.",
+  ["Unreported injuries getting worse", "The same hazard hurting someone else", "Fear of blame keeping people quiet"],
+  ["Report every injury and near miss to your foreman the same day", "Describe what happened, not who to blame", "Suggest a fix if you have one", "Follow up to make sure it's fixed"],
+  ["None"], ["Any near misses this week?", "What would make reporting easier?"],
+  ["Report it the same day", "Fix the problem, not the blame"], [OSHA("1904.35")]),
+T("stop-work", "Stop-Work Authority", 4, null,
+  "Everyone on the job has the right and responsibility to stop work that looks unsafe.",
+  ["Feeling pressured to keep going", "Assuming someone else will speak up", "Unclear hazards after changes"],
+  ["Stop work if something looks unsafe", "Tell your foreman and the people involved", "Fix the hazard before restarting", "Support coworkers who speak up"],
+  ["None"], ["Has anyone ever felt they couldn't stop work?", "What should we do right after stopping?"],
+  ["See it, stop it, fix it", "No one gets in trouble for stopping unsafe work"], [SRC("Company safety program")]),
+T("impairment", "Impairment on the Job", 5, null,
+  "Alcohol, drugs, some medications and lack of sleep slow reactions and judgment, putting everyone at risk.",
+  ["Working impaired around tools, heights and vehicles", "Medications that cause drowsiness", "Hangovers and fatigue"],
+  ["Never work or drive impaired", "Ask your doctor or pharmacist about medication side effects", "Tell your foreman if a medication affects you", "Speak up if a coworker seems impaired"],
+  ["None"], ["What would you do if a coworker seemed impaired?", "Who do you tell about medication side effects?"],
+  ["Show up fit for work", "Speak up for each other"], [SRC("Company drug and alcohol policy")]),
+T("fatigue", "Fatigue", 5, null,
+  "Long hours, early starts and overtime add up. Tired workers make more mistakes.",
+  ["Slower reactions and poor judgment", "Drowsy driving after long shifts", "Shortcuts at the end of the day"],
+  ["Get enough sleep before shifts", "Take breaks and stay hydrated", "Tell your foreman if you're too tired to work safely", "Don't drive drowsy"],
+  ["None"], ["How many long days have we had in a row?", "What tasks are riskiest when we're tired?"],
+  ["Rest is safety equipment", "Speak up when you're worn out"], [NIOSH("Work Schedules: Shift Work and Long Work Hours")]),
+T("mental-health", "Mental Health and Suicide Prevention", 6, [9],
+  "Construction has one of the highest suicide rates of any industry. Checking on each other can save a life.",
+  ["Stress, long hours and time away from family", "Pain, injury and substance use", "Not knowing how to ask for help"],
+  ["Look for changes in coworkers: withdrawal, anger, talk of being a burden", "Ask directly and listen", "Know the help available: call or text 988", "Check in again later"],
+  ["None"], ["Do you know where to get help if you or a coworker are struggling?", "What makes it hard to talk about this on the job?"],
+  ["Ask, listen, connect", "Call or text 988 any time"], [SRC("988 Suicide & Crisis Lifeline", "https://988lifeline.org"), SRC("Construction Industry Alliance for Suicide Prevention")]),
+T("working-alone", "Working Alone", 5, null,
+  "If you're hurt while working alone, no one may know you need help.",
+  ["No one to call for help after an injury", "High-risk tasks done alone", "No check-in plan"],
+  ["Tell someone where you are and when you'll be done", "Check in at set times", "Don't do high-risk tasks alone: confined spaces, energized work, heavy lifts", "Keep your phone charged and with you"],
+  ["None"], ["Who works alone on this job?", "What's our check-in plan?"],
+  ["Someone always knows where you are", "No high-risk work alone"], [SRC("Company safety program")]),
+T("new-workers", "New Workers and Mentoring", 5, null,
+  "New workers are injured more often in their first months on the job. Good mentoring prevents that.",
+  ["New workers not knowing site hazards", "Being afraid to ask questions", "Being given tasks without training"],
+  ["Pair new workers with an experienced mentor", "Explain the why behind the rules", "Check understanding: show me, don't just tell me", "Encourage questions"],
+  ["As required for the task"], ["Who's new on this job?", "What do you wish someone told you your first week?"],
+  ["Mentor, explain, check", "No question is a dumb question"], [SRC("OSHA: Protecting New Workers")]),
+T("security", "Jobsite Security", 4, null,
+  "Theft and vandalism cost time and money, and an unsecured site can be dangerous to the public.",
+  ["Tools and material theft", "Unauthorized people on site", "Open holes and equipment left unsecured"],
+  ["Lock gang boxes and trailers at the end of the day", "Question people you don't recognize, politely", "Secure equipment and keys", "Report theft and damage right away"],
+  ["None"], ["What gets locked up at the end of the day?", "Who do we tell about strangers on site?"],
+  ["Lock it up every day", "Report what doesn't look right"], [SRC("Company procedures")]),
+T("respect", "Respect on the Jobsite", 4, null,
+  "A respectful site is a safer site. People who feel respected speak up about hazards.",
+  ["Harassment and hazing", "Distractions from conflict", "People afraid to speak up"],
+  ["Treat everyone with respect, including other trades and building occupants", "Speak up when you see harassment", "Report it to your foreman or the office", "Focus on the work, not the person"],
+  ["None"], ["How do we treat building occupants and other trades?", "Who do you report a problem to?"],
+  ["Respect keeps people talking", "Speak up, report it"], [SRC("Company policy")]),
+T("stairways", "Stairways and Temporary Stairs", 4, null,
+  "Stairs are one of the most common places for falls on a jobsite.",
+  ["Missing handrails", "Debris and cords on stairs", "Carrying loads that block your view"],
+  ["Keep stairs clear", "Use handrails; report missing ones", "Don't carry loads that block your view", "Watch for slippery or unfinished treads"],
+  ["Slip-resistant boots"], ["Are the handrails in place on our stairs?", "What's stored on the stairs right now?"],
+  ["Clear stairs, use the rail", "See where you're going"], [OSHA("1926.1052")]),
+T("gas-cylinders", "Compressed Gas Cylinders", 5, null,
+  "A cylinder with a broken valve can take off like a rocket. Handling and storage matter.",
+  ["Cylinders falling and breaking valves", "Leaks of flammable or inert gases", "Moving cylinders without caps"],
+  ["Secure cylinders upright with chains or straps", "Keep caps on when not in use", "Use a cart to move them", "Store fuel gases and oxygen apart as required"],
+  ["Gloves", "Safety-toe boots"], ["Where are cylinders stored on this job?", "Are all cylinders secured?"],
+  ["Upright, secured, capped", "Cart it, don't roll it"], [OSHA("1926.350")]),
+T("dust-control", "Jobsite Dust Control", 5, null,
+  "Dust from cutting, drilling and sweeping can hurt lungs and spread into occupied areas.",
+  ["Breathing silica and other dust", "Dust spreading to occupied spaces", "Dry sweeping"],
+  ["Use vacuums and shrouds on tools", "Use water to keep dust down where possible", "Don't dry sweep; use a HEPA vacuum or sweeping compound", "Seal off work areas in occupied buildings"],
+  ["Respirator when controls aren't enough"], ["What dust are we making today?", "How are we keeping it out of occupied areas?"],
+  ["Catch it at the tool", "Vacuum, don't dry sweep"], [OSHA("1926.1153"), OSHA("1926.55")]),
+
+/* ---------- Seasonal ---------- */
+T("ice-snow", "Ice and Snow on Site", 5, [12, 1, 2, 3],
+  "Ice and snow turn walkways, roofs, ladders and scaffolds into slip hazards.",
+  ["Slips on icy walkways and stairs", "Snow hiding holes and debris", "Icy ladders, scaffolds and roofs"],
+  ["Clear and salt walkways before work", "Check ladders, scaffolds and roofs for ice before use", "Take short, careful steps", "Report icy areas right away"],
+  ["Ice cleats where appropriate", "Insulated waterproof boots"], ["Which walkways need clearing this morning?", "Is anything covered by snow that could hide a hole?"],
+  ["Clear it before you walk it", "Check for ice before you climb"], [OSHA("1926.25"), SRC("OSHA Winter Weather", "https://www.osha.gov/winter-weather")]),
+T("temp-heaters", "Temporary Heaters and Carbon Monoxide", 6, [11, 12, 1, 2, 3],
+  "Temporary heaters keep work going in winter but can cause fires and carbon monoxide poisoning.",
+  ["CO buildup from fuel-burning heaters", "Fires from heaters near combustibles", "Propane leaks"],
+  ["Use heaters only as the manufacturer allows, with ventilation", "Keep heaters away from combustibles and tarps", "Never block heater vents or leave them unattended", "Use a CO monitor in enclosed areas"],
+  ["CO monitor in enclosed heated areas"], ["Where are temporary heaters running on this job?", "Who checks them at the end of the day?"],
+  ["Ventilate and monitor CO", "Keep combustibles back"], [OSHA("1926.154"), SRC("OSHA Winter Weather", "https://www.osha.gov/winter-weather")]),
+T("winter-driving", "Winter Driving", 5, [12, 1, 2, 3],
+  "Snow, ice and early darkness make the drive to and from work riskier.",
+  ["Black ice and slick roads", "Reduced visibility", "Vehicles not ready for winter"],
+  ["Clear all snow and ice from the vehicle before driving", "Slow down and increase following distance", "Keep a winter kit: scraper, blanket, flashlight", "Check tires and wipers"],
+  ["Seat belt"], ["Are our vehicles winter-ready?", "What's in your winter kit?"],
+  ["Clear it off, slow down", "Leave room to stop"], [SRC("NHTSA: Winter Driving Tips")]),
+T("thawing-pipes", "Thawing Frozen Pipes Safely", 5, [12, 1, 2, 3],
+  "Thawing frozen pipes with open flame starts many building fires every winter.",
+  ["Open flame igniting framing and insulation", "Pipes bursting when pressure builds", "Electrical shock from thawing equipment"],
+  ["Use approved thawing methods such as heat guns or electric thawing machines", "Never use an open flame on frozen pipe in concealed spaces", "Open a faucet to relieve pressure while thawing", "Thaw from the open end back toward the frozen section"],
+  ["Gloves", "Safety glasses"], ["What thawing equipment do we have?", "Where are freeze-prone areas in this building?"],
+  ["No open flame on frozen pipe", "Open a faucet, thaw from the open end"], [SRC("NFPA: Winter fire safety"), SRC("Thawing equipment manufacturer instructions")]),
+T("short-daylight", "Working in the Dark", 4, [10, 11, 12, 1],
+  "Short days mean starting and ending in the dark. Poor lighting hides hazards.",
+  ["Trips and falls in poorly lit areas", "Drivers not seeing workers", "Fatigue from long dark days"],
+  ["Make sure work areas and walkways are lit", "Wear reflective hi-vis outdoors in low light", "Carry a flashlight or headlamp", "Report burned-out temporary lights"],
+  ["Reflective hi-vis", "Headlamp or flashlight"], ["Which areas are poorly lit at start and end of shift?", "Who reports burned-out lights?"],
+  ["Light it up, be seen", "Report dark areas"], [OSHA("1926.56")]),
+T("holiday-distractions", "Holiday Distractions", 4, [11, 12],
+  "The holidays bring rushing, distraction and fatigue. Incidents often rise as people try to finish before time off.",
+  ["Rushing to finish before a break", "Distraction and stress", "Late nights and fatigue"],
+  ["Plan work so you're not rushing before time off", "Stay focused on the task in front of you", "Watch out for each other", "Leave the site secured before a break"],
+  ["As required for the task"], ["What needs to be finished before the break, and is it realistic?", "How are we securing the site for the holidays?"],
+  ["Don't rush the last day", "Secure the site before you leave"], [SRC("National Safety Council: Holiday safety")]),
+T("flu-season", "Flu Season and Hygiene", 4, [11, 12, 1, 2, 3],
+  "Illness spreads quickly on crews that share trucks, tools and break areas.",
+  ["Coming to work sick", "Shared tools and trucks", "Poor hand hygiene"],
+  ["Stay home when you're sick and tell your foreman", "Wash hands often, especially before eating", "Cover coughs and sneezes", "Consider getting a flu shot"],
+  ["None"], ["Where can we wash up on this job?", "What should you do if you're sick?"],
+  ["Sick? Stay home", "Wash your hands"], [SRC("CDC: Flu prevention")]),
+T("mud-site", "Mud and Changing Site Conditions", 4, [3, 4, 5],
+  "Spring thaw and rain turn sites into mud, soften ground and change how equipment and people move.",
+  ["Slips and falls in mud", "Soft ground under ladders, scaffolds and lifts", "Equipment getting stuck or tipping"],
+  ["Check ground conditions before setting up ladders, scaffolds and lifts", "Use mats or planks on soft ground", "Clean mud off boots before climbing", "Report washouts and soft spots"],
+  ["Waterproof boots with good tread"], ["Where is the ground soft today?", "Is our scaffold footing still solid?"],
+  ["Check the ground first", "Clean boots before you climb"], [OSHA("1926.451"), OSHA("1926.25")]),
+T("lightning", "Thunderstorms and Lightning", 5, [5, 6, 7, 8, 9],
+  "Lightning can strike miles ahead of a storm. Roofs, lifts, cranes and open areas are the most dangerous places.",
+  ["Lightning strikes on roofs, lifts and open ground", "High winds and flying debris", "Wet, slippery surfaces"],
+  ["Check the forecast and watch the sky", "When you hear thunder, get indoors or in a hard-top vehicle", "Get down from roofs, lifts and scaffolds", "Wait 30 minutes after the last thunder before going back out"],
+  ["None"], ["Where is our shelter if a storm hits?", "Who watches the weather today?"],
+  ["When thunder roars, go indoors", "Wait 30 minutes after the last thunder"], [SRC("OSHA Lightning Safety", "https://www.osha.gov/lightning"), SRC("NOAA National Weather Service: Lightning Safety")]),
+T("ticks", "Ticks and Lyme Disease", 5, [4, 5, 6, 7, 8, 9, 10],
+  "Ticks in grass and wooded areas around Massachusetts sites can carry Lyme disease and other illnesses.",
+  ["Tick bites in tall grass, brush and woods", "Missing ticks after work", "Not recognizing early symptoms"],
+  ["Use insect repellent on skin and clothing as labeled", "Wear long pants tucked into socks in grassy areas", "Check yourself for ticks after work", "See a doctor for a bullseye rash or flu-like symptoms after a bite"],
+  ["Repellent, long sleeves and pants"], ["Where on this site are grassy or wooded areas?", "Do we have repellent in the truck?"],
+  ["Repel, cover, check", "See a doctor about rashes after a bite"], [SRC("CDC: Preventing Tick Bites"), NIOSH("Tick-borne Diseases")]),
+T("high-winds", "High Winds", 4, [3, 4, 10, 11],
+  "Wind can blow materials off roofs and floors, push lifts and make handling sheet goods dangerous.",
+  ["Materials blowing off roofs and decks", "Lifts and scaffolds affected by wind", "Losing control of sheet goods and duct"],
+  ["Secure materials and debris at the end of each day", "Follow lift manufacturers' wind limits", "Use two people for sheet goods in wind", "Stop work at heights when winds are too strong"],
+  ["Hard hat with chin strap where needed"], ["What's loose on the roof or deck?", "What are the wind limits for our lift?"],
+  ["Tie it down before you leave", "Know the lift's wind limit"], [OSHA("1926.453"), OSHA("1926.250")]),
+T("spring-cleanup", "Spring Cleanup", 4, [3, 4],
+  "After a winter of work, sites build up debris, damaged equipment and clutter. Spring is a good time to reset.",
+  ["Debris hiding hazards", "Damaged tools and equipment from winter", "Blocked exits and walkways"],
+  ["Clean out gang boxes, trailers and work areas", "Tag out damaged tools", "Reopen exits and walkways", "Dispose of old chemicals properly"],
+  ["Gloves", "Safety glasses"], ["What needs cleaning out on this job?", "Any damaged tools to tag out?"],
+  ["Clean it out, tag it out", "Open the exits"], [OSHA("1926.25")]),
+T("sun-exposure", "Sun Exposure", 4, [5, 6, 7, 8, 9],
+  "Outdoor workers get a lot of sun. Over time it causes sunburn, eye damage and skin cancer.",
+  ["Sunburn on roofs and sitework", "Glare from roofs and concrete", "Skin cancer from years of exposure"],
+  ["Use sunscreen and reapply", "Wear long sleeves and a brim or neck shade", "Wear UV-rated safety glasses", "Check your skin for changes"],
+  ["Sunscreen", "UV-rated safety glasses"], ["Who's working outdoors most today?", "Do we have sunscreen on site?"],
+  ["Cover up, sunscreen on", "UV-rated glasses"], [SRC("CDC: Sun Safety"), NIOSH("Sun Exposure")]),
+T("hydration", "Hydration", 4, [5, 6, 7, 8, 9],
+  "Dehydration sneaks up on you and leads to heat illness, cramps and poor focus.",
+  ["Not drinking enough before you feel thirsty", "Energy drinks and caffeine replacing water", "Long tasks without breaks"],
+  ["Drink water often, before you're thirsty", "Keep cool water close to the work", "Take breaks in the shade", "Watch for dark urine, headaches and cramps"],
+  ["None"], ["Where is the water on this job?", "Who's working in the hottest areas today?"],
+  ["Drink before you're thirsty", "Water close by"], [SRC("OSHA Heat", "https://www.osha.gov/heat"), NIOSH("Heat Stress")]),
+T("insects", "Stinging Insects", 4, [6, 7, 8, 9],
+  "Bees, wasps and hornets nest in equipment, rooftop units and building openings. Stings can cause severe allergic reactions.",
+  ["Nests in rooftop units, louvers and equipment", "Severe allergic reactions", "Falls from ladders after being stung"],
+  ["Look for nests before opening equipment or reaching into openings", "Report nests and have them removed", "Tell your foreman if you're allergic and carry your epinephrine", "Move away calmly if insects swarm"],
+  ["None"], ["Is anyone on the crew allergic to stings?", "Where have we seen nests on this job?"],
+  ["Look before you reach in", "Allergic? Tell us and carry your epinephrine"], [NIOSH("Insects and Scorpions")]),
+T("roof-heat", "Roof Work in Heat", 5, [6, 7, 8],
+  "Roofs can be much hotter than the air on the ground, with no shade and lots of glare.",
+  ["Heat illness", "Burns from hot surfaces and equipment", "Fall risk rising with fatigue"],
+  ["Schedule roof work early in the day when possible", "Take breaks in the shade and drink water", "Watch each other for signs of heat illness", "Keep fall protection in use even when it's hot"],
+  ["Sun protection", "Fall protection as required"], ["Can we do the roof work earlier?", "What are the signs of heat illness?"],
+  ["Work early, rest in shade", "Watch your partner"], [SRC("OSHA Heat", "https://www.osha.gov/heat"), OSHA("1926.501")]),
+T("poison-ivy", "Poison Ivy", 4, [5, 6, 7, 8, 9],
+  "Poison ivy grows along fences, building edges and wooded areas around sites. The oil causes itchy rashes.",
+  ["Touching plants while clearing or trenching", "Oil on tools, gloves and clothing", "Burning brush that contains poison ivy"],
+  ["Learn to recognize it: leaves of three", "Wear gloves and long sleeves around brush", "Wash skin, tools and clothing after contact", "Never burn poison ivy"],
+  ["Gloves", "Long sleeves"], ["Is there poison ivy around this site?", "How do we clean tools after contact?"],
+  ["Leaves of three, let it be", "Wash it off fast"], [NIOSH("Poisonous Plants")]),
+T("severe-storms", "Severe Storms", 4, [6, 7, 8, 9],
+  "Summer storms bring wind, hail, flooding and power outages that can damage sites and hurt workers.",
+  ["Flying debris and falling objects", "Flooded excavations and basements", "Downed power lines"],
+  ["Secure materials when storms are forecast", "Stay out of flooded areas and excavations", "Treat downed lines as live and keep away", "Inspect the site before restarting work"],
+  ["None"], ["What do we secure when a storm is coming?", "Who inspects after a storm?"],
+  ["Secure before, inspect after", "Stay away from downed lines"], [SRC("Ready.gov: Severe Weather"), OSHA("1926.651")]),
+T("summer-workers", "Summer and Student Workers", 4, [6, 7, 8],
+  "Summer helpers and students are new to construction and don't know the hazards yet.",
+  ["Inexperience with tools and site hazards", "Being given tasks without training", "Not wanting to ask questions"],
+  ["Give new workers a site orientation", "Pair them with an experienced worker", "Know which tasks young workers are not allowed to do", "Encourage questions"],
+  ["As required for the task"], ["Who's new this summer?", "What tasks are off-limits for them?"],
+  ["Orient, mentor, check", "Questions are welcome"], [SRC("OSHA: Young Workers"), SRC("U.S. Department of Labor: YouthRules!")]),
+T("wet-leaves", "Wet Leaves and Slippery Surfaces", 4, [10, 11],
+  "Fall leaves and frost make walkways, stairs and ramps slick.",
+  ["Slips on wet leaves and early frost", "Leaves hiding holes and debris", "Slippery ramps and stairs"],
+  ["Clear leaves from walkways, stairs and ramps", "Watch for frost in the morning", "Use handrails", "Report slippery areas"],
+  ["Slip-resistant boots"], ["Which walkways need clearing?", "Where does frost form on this site?"],
+  ["Clear it, watch for frost", "Use the rail"], [OSHA("1926.25")]),
+T("hurricane-prep", "Hurricane and Storm Prep", 5, [8, 9, 10],
+  "Late summer and fall storms can bring high winds and flooding to New England. Sites need to be secured ahead of time.",
+  ["Loose materials becoming projectiles", "Flooding of excavations and below-grade spaces", "Power loss and damaged temporary utilities"],
+  ["Secure or remove loose materials before the storm", "Protect openings and equipment", "Shut down and secure temporary power as needed", "Inspect the site before anyone returns to work"],
+  ["As required for cleanup"], ["What's our storm checklist for this site?", "Who inspects before we go back to work?"],
+  ["Secure the site early", "Inspect before work restarts"], [SRC("OSHA Hurricane Preparedness", "https://www.osha.gov/hurricane"), SRC("Ready.gov: Hurricanes")]),
+T("fire-prevention", "Fire Prevention", 5, [10],
+  "October is Fire Prevention Month. Jobsites have fuel, heat and ignition sources everywhere.",
+  ["Hot work near combustibles", "Trash and debris buildup", "Blocked exits and missing extinguishers"],
+  ["Follow hot work permits and fire watch", "Remove trash and combustible debris daily", "Keep extinguishers charged and visible", "Keep exits and access for firefighters clear"],
+  ["As required for hot work"], ["What could start a fire on this job?", "Where are the extinguishers and exits?"],
+  ["Control heat, fuel and trash", "Extinguishers ready, exits clear"], [OSHA("1926.150"), OSHA("1926.352"), SRC("NFPA 241")]),
+T("winterizing", "Winterizing Temporary Water and Heat", 5, [10, 11],
+  "Temporary water lines and new piping can freeze and burst before buildings are closed in and heated.",
+  ["Burst pipes and flooding", "Frozen test water in new systems", "Unsafe temporary heating"],
+  ["Drain or protect temporary water lines before freezing weather", "Don't leave water in newly tested piping in unheated areas", "Plan temporary heat with the GC", "Check freeze-prone areas daily"],
+  ["Gloves"], ["Which lines on this job could freeze?", "Is any test water still in unheated piping?"],
+  ["Drain it or protect it", "Check freeze spots daily"], [SRC("Project winter protection plan")]),
+T("hunting-season", "Hunting Season Near Job Sites", 4, [10, 11, 12],
+  "During hunting season, sites near woods and fields can have hunters nearby.",
+  ["Not being seen near wooded areas", "Walking into hunting areas", "Not knowing local seasons"],
+  ["Wear bright hi-vis or blaze orange near wooded areas", "Stay on the site and on marked paths", "Be aware of local hunting seasons", "Report hunters on or near the site"],
+  ["Hi-vis or blaze orange"], ["Is this site near woods or fields?", "Do we have bright vests for walking the perimeter?"],
+  ["Be seen near the woods", "Stay on site"], [SRC("Massachusetts Division of Fisheries and Wildlife: Hunting seasons")])
+];
+TB_TOPICS.push(...MORE.map(t => ({ rev:"2026-12-05", status:"draft", reviewer:"", ...t })));
+/* Seasons for topics in part 1 (they keep everything else). */
+const SEASON = { heat:[5, 6, 7, 8, 9], cold:[11, 12, 1, 2, 3] };
+TB_TOPICS.forEach(t => { if (SEASON[t.id]) t.months = SEASON[t.id]; });
+})();
+
+</script>
+<script>/* ---- modules/toolbox-schedule.js ---- */
+/* Weekly toolbox talk schedule, frozen (made by tools/make_tb_schedule.js on 2026-12-05).
+   Monday of each week: topic id. Edit a line to change a week; run the tool again to add weeks. Weeks after the
+   last line are picked by the rule in toolbox-weekly.js. */
+const TB_SCHEDULE = Object.freeze({
+  "2026-11-30":"winter-driving",
+  "2026-12-07":"co-venting",
+  "2026-12-14":"threading",
+  "2026-12-21":"cold",
+  "2026-12-28":"thawing-pipes",
+  "2027-01-04":"short-daylight",
+  "2027-01-11":"hand-tools",
+  "2027-01-18":"ice-snow",
+  "2027-01-25":"temp-heaters",
+  "2027-02-01":"flu-season",
+  "2027-02-08":"first-aid",
+  "2027-02-15":"overhead-work",
+  "2027-02-22":"hot-work",
+  "2027-03-01":"rigging",
+  "2027-03-08":"sprinkler-impairments",
+  "2027-03-15":"scissor-lifts",
+  "2027-03-22":"high-winds",
+  "2027-03-29":"extinguishers",
+  "2027-04-05":"scaffolds",
+  "2027-04-12":"ticks",
+  "2027-04-19":"mud-site",
+  "2027-04-26":"hazcom",
+  "2027-05-03":"propane-torches",
+  "2027-05-10":"poison-ivy",
+  "2027-05-17":"above-ceiling",
+  "2027-05-24":"respect",
+  "2027-05-31":"dust-control",
+  "2027-06-07":"heat",
+  "2027-06-14":"firestopping",
+  "2027-06-21":"powder-tools",
+  "2027-06-28":"severe-storms",
+  "2027-07-05":"lightning",
+  "2027-07-12":"hydration",
+  "2027-07-19":"summer-workers",
+  "2027-07-26":"legionella",
+  "2027-08-02":"pits-sumps",
+  "2027-08-09":"impairment",
+  "2027-08-16":"sun-exposure",
+  "2027-08-23":"insects",
+  "2027-08-30":"caught-between",
+  "2027-09-06":"hurricane-prep",
+  "2027-09-13":"lead",
+  "2027-09-20":"mental-health",
+  "2027-09-27":"site-traffic",
+  "2027-10-04":"boilers",
+  "2027-10-11":"winterizing",
+  "2027-10-18":"trenching",
+  "2027-10-25":"chain-falls",
+  "2027-11-01":"short-daylight",
+  "2027-11-08":"hunting-season",
+  "2027-11-15":"sewage",
+  "2027-11-22":"ppe",
+  "2027-11-29":"cold",
+  "2027-12-06":"flu-season",
+  "2027-12-13":"ladders",
+  "2027-12-20":"core-drilling",
+  "2027-12-27":"fatigue",
+  "2028-01-03":"ice-snow",
+  "2028-01-10":"thawing-pipes",
+  "2028-01-17":"deliveries",
+  "2028-01-24":"stop-work",
+  "2028-01-31":"temp-heaters",
+  "2028-02-07":"winter-driving",
+  "2028-02-14":"pipe-handling",
+  "2028-02-21":"head-protection",
+  "2028-02-28":"high-winds",
+  "2028-03-06":"mud-site",
+  "2028-03-13":"spring-cleanup",
+  "2028-03-20":"hearing",
+  "2028-03-27":"pressure-testing",
+  "2028-04-03":"asbestos",
+  "2028-04-10":"press-tools",
+  "2028-04-17":"ticks",
+  "2028-04-24":"steam-hw",
+  "2028-05-01":"infection-control",
+  "2028-05-08":"silica",
+  "2028-05-15":"overhead-drilling",
+  "2028-05-22":"gas-cylinders",
+  "2028-05-29":"poison-ivy",
+  "2028-06-05":"heat",
+  "2028-06-12":"lightning",
+  "2028-06-19":"fire-watch",
+  "2028-06-26":"sheet-metal",
+  "2028-07-03":"shutdowns",
+  "2028-07-10":"insects",
+  "2028-07-17":"severe-storms",
+  "2028-07-24":"cranes",
+  "2028-07-31":"roof-heat",
+  "2028-08-07":"near-miss",
+  "2028-08-14":"sun-exposure",
+  "2028-08-21":"hurricane-prep",
+  "2028-08-28":"hydration",
+  "2028-09-04":"hi-vis",
+  "2028-09-11":"fiberglass",
+  "2028-09-18":"power-tools",
+  "2028-09-25":"mental-health",
+  "2028-10-02":"hunting-season",
+  "2028-10-09":"fire-prevention",
+  "2028-10-16":"winterizing",
+  "2028-10-23":"backing",
+  "2028-10-30":"flu-season",
+  "2028-11-06":"temp-heaters",
+  "2028-11-13":"new-workers",
+  "2028-11-20":"a2l",
+  "2028-11-27":"lifting",
+  "2028-12-04":"short-daylight",
+  "2028-12-11":"nitrogen",
+  "2028-12-18":"cold",
+  "2028-12-25":"winter-driving"
+});
+
+</script>
+<script>/* ---- modules/toolbox-weekly.js ---- */
+/* Weekly toolbox talk (0.28, DEV first). One talk a week, the same on every phone, picked at random from topics that
+   fit the time of year. It opens Monday and is due Friday; a missed week rolls over to the new talk on Monday.
+   No server: the pick comes from the week's Monday date, the topic library and the schedule below.
+   - TB_SCHEDULE: weeks already worked out and frozen, so adding or editing topics never changes a week that's set.
+     Regenerate the table with tools/make_tb_schedule.js when the library changes (frozen weeks stay as they are).
+   - TB_WEEK_OVERRIDES: force a topic for a week (for example after an incident): "2027-01-11":"ladders".
+   - Weeks past the table are picked by the same rule: season first, then no repeats for up to two years. */
+const TB_WEEKLY_ON = true;   // 0.29.0: approved for production by Joe (12/6/2026); set false to switch the weekly talk off
+const TB_WEEK_ANCHOR = "2026-11-30";
+const TB_WEEK_OVERRIDES = Object.freeze({});
+const TB_SEASONAL_SHARE = 0.5;                 // about half the weeks get a topic for the time of year
+const TB_NO_REPEAT = [104, 52, 26];         // weeks an any-time topic stays out after use (tries the longest first)
+const TB_NO_REPEAT_SEASONAL = [40, 20];        // seasonal topics come back next season, never weeks apart
+
+function tbMondayOf(d = new Date()){ const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return ymd(x); }
+const tbWeekAdd = (k, n) => { const x = parse(k); x.setDate(x.getDate() + 7 * n); return ymd(x); };
+const tbFridayOf = k => { const x = parse(k); x.setDate(x.getDate() + 4); return ymd(x); };
+function tbSeed(s){ let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function tbRand(seed){ let a = seed; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+/* The rule for one week, given which week each topic was last used. */
+function tbPickWeek(k, idx, last){
+  const mid = parse(k); mid.setDate(mid.getDate() + 2); const m = mid.getMonth() + 1;
+  const byId = (a, b) => a.id < b.id ? -1 : 1, rnd = tbRand(tbSeed("mjm-toolbox|" + k));
+  const fresh = (list, wins) => { for (const w of wins){ const c = list.filter(t => !(t.id in last) || idx - last[t.id] >= w); if (c.length) return c; } return []; };
+  const seasonal = fresh(TB_TOPICS.filter(t => t.months && t.months.includes(m)).sort(byId), TB_NO_REPEAT_SEASONAL);
+  const all = TB_TOPICS.filter(t => !t.months).sort(byId);
+  let general = fresh(all, TB_NO_REPEAT);
+  if (!general.length){ const old = Math.min(...all.map(t => last[t.id] ?? -1)); general = all.filter(t => (last[t.id] ?? -1) === old); }   // longest unused
+  const list = seasonal.length && (rnd() < TB_SEASONAL_SHARE || !general.length) ? seasonal : general;
+  return list[Math.floor(rnd() * list.length)].id;
+}
+/* The topic id for every week from the anchor up to k. Frozen weeks and overrides win; picks count toward "no repeats". */
+const tbSchedCache = {};
+function tbScheduleTo(k){
+  if (tbSchedCache[k]) return tbSchedCache[k];
+  const out = {}, last = {}, fixed = typeof TB_SCHEDULE !== "undefined" ? TB_SCHEDULE : {};
+  for (let w = TB_WEEK_ANCHOR, i = 0; w <= k; w = tbWeekAdd(w, 1), i++){
+    const id = TB_WEEK_OVERRIDES[w] || fixed[w] || tbPickWeek(w, i, last);
+    out[w] = id; last[id] = i;
+  }
+  return tbSchedCache[k] = out;
+}
+function tbWeeklyTopicId(k = tbMondayOf()){
+  if (k < TB_WEEK_ANCHOR) return TB_WEEK_OVERRIDES[k] || tbPickWeek(k, 0, {});
+  const id = tbScheduleTo(k)[k];
+  return TB_TOPICS.some(t => t.id === id) ? id : tbPickWeek(k, 0, {});   // a removed topic falls back to a fresh pick
+}
+/* This week's status on this phone: done when any completed talk (on my own or a crew talk) is for this week. */
+function tbWeekStatus(now = new Date()){
+  const k = tbMondayOf(now), due = tbFridayOf(k), today = ymd(now), topic = TB_TOPICS.find(t => t.id === tbWeeklyTopicId(k));
+  const mine = (state.tbTalks || []).filter(t => t.weekKey === k);
+  const done = mine.filter(t => t.status === "completed").sort((a, b) => b.completedAt - a.completedAt)[0] || null;
+  const draft = mine.find(t => t.status !== "completed" && t.mode === "individual") || null;
+  return { k, due, topic, done, draft, overdue:!done && today > due };
+}
+/* "Dec 7–13" or "Dec 28–Jan 3" for the week starting Monday k. */
+function tbWeekRange(k){ const mon = parse(k), sun = parse(k), M = d => d.toLocaleDateString("en-US", { month:"short" }); sun.setDate(sun.getDate() + 6);
+  return `${M(mon)} ${mon.getDate()}–${M(sun) === M(mon) ? "" : M(sun) + " "}${sun.getDate()}`; }
+/* Home card (above the time card). */
+function tbWeeklyHome(o = {}){
+  if (!TB_WEEKLY_ON) return "";
+  const s = tbWeekStatus(); if (!s.topic) return "";
+  if (o.home && s.done) return "";   // Home: card disappears once this week's talk is done; Toolbox tab still shows it
+  const range = tbWeekRange(s.k);
+  const due = parse(s.due).toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" });
+  const lv = s.done ? "done" : s.overdue ? "late" : "todo";
+  const tag = s.done ? "Done" : s.overdue ? "Overdue" : "This week";
+  const sub = s.done ? `Completed ${PK.dt(s.done.completedAt)}${s.done.mode === "crew" ? " · crew talk" : ""}` : `About ${s.topic.mins} min · ${s.overdue ? "was due" : "due"} ${due}`;
+  const btn = s.done ? `<button class="btn ghost" data-act="tbweekopen">View</button>`
+    : `<button class="btn primary" data-act="tbsolo">${s.draft ? "Continue" : s.overdue ? "Do it now" : "Start talk"}</button>`;
+  return `<section class="wcard tbwk tbwk-${lv}"><div class="tbwkhead"><span>Weekly toolbox talk · ${esc(range)}</span><span class="tbwktag">${tag}</span></div>
+    <div class="tbwktitle">${TB_ICON}<span><b>${esc(s.topic.title)}</b><small>${esc(sub)}</small></span></div>
+    ${btn}${!s.done ? `<button class="linkbtn tbwkcrew" data-act="tbweek">Lead it with my crew instead</button>` : ""}</section>`;
+}
+
+</script>
 <script>/* ---- modules/toolbox.js ---- */
 /* Toolbox Talks (0.24). Host calls only what it checks with typeof: renderToolbox, tbAction (TB_ACTIONS),
    tbSheet (TB_SHEETS), makeTBFiles, tbRecord, tbHome, tbJobKey, tbHistLabel, tbSetJob, tbSignMeta, tbSetSignature,
@@ -2577,8 +3392,8 @@ const TB_TOPICS = [
    Records carry a document id, topic id and revision, job, attendance and timestamps, ready for a future
    email -> Power Automate -> SharePoint flow (not built here).
    Data: state.tbTalks, state.tbCrew (names only), state.tbSeq. Photos in IndexedDB "tbp:<talkId>:<photoId>". */
-const TB_ACTIONS = new Set(["tbhome","tbstart","tbweek","tbcustom","tblib","tbtopic","tbopen","tbjob","tbpickjob","tbaddp","tbaddcrew","tbrmp",
-  "tbsign","tbunsign","tbfinal","tbreview","tbpreview","tbdelete","tbagain","tbphotodel","tbdrinc","tblist"]);
+const TB_ACTIONS = new Set(["tbsolo","tbweekopen","tbsolonext","tbsoloback","tbsoloack","tbsolodone","tbhome","tbstart","tbweek","tbcustom","tblib","tbtopic","tbopen","tbjob","tbpickjob","tbaddp","tbaddcrew","tbrmp",
+  "tbsign","tbunsign","tbfinal","tbreview","tbpreview","tbdelete","tbclear","tbagain","tbphotodel","tbdrinc","tblist"]);
 const TB_SHEETS = new Set(["tbjob","tbreview"]);
 let tbView = "home", tbOpenId = null, tbTopicId = null, tbDelArmed = 0;
 const tbAll = () => (state.tbTalks = state.tbTalks || []);
@@ -2586,19 +3401,23 @@ const tbGet = id => tbAll().find(t => t.id === id);
 const tbCur = () => tbGet(tbOpenId);
 const tbJobKey = () => { const t = tbCur(); return t ? t.job : null; };
 const tbTopic = id => (typeof TB_TOPICS !== "undefined" ? TB_TOPICS : []).find(t => t.id === id);
-const tbWeekTopic = () => { const T = TB_TOPICS, d = new Date(), wk = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 6048e5); return T[(d.getFullYear() * 53 + wk) % T.length]; };
+const tbWeekTopic = () => { if (typeof TB_WEEKLY_ON !== "undefined" && TB_WEEKLY_ON){ const w = tbTopic(tbWeeklyTopicId()); if (w) return w; }
+  const T = TB_TOPICS, d = new Date(), wk = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 6048e5); return T[(d.getFullYear() * 53 + wk) % T.length]; };
 const tbDone = t => t.status === "completed";
 const tbSignedAny = t => !!(t.supSig || t.attendees.some(a => a.sig));
 const tbNowT = () => { const n = new Date(); return `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`; };
 const tbFmt = (d, t) => [PK.date(d), t ? twFmtT(t) : ""].filter(Boolean).join(", ");
 
-function tbNew(topic){
+function tbNew(topic, o = {}){
   state.tbSeq = (state.tbSeq || 0) + 1;
   const n = new Date(), id = (crypto.randomUUID && crypto.randomUUID()) || uid() + uid();
   const t = { id, docId:`TBT-${ymd(n).replace(/-/g, "")}-${String(state.tbSeq).padStart(3, "0")}`, created:Date.now(), updatedAt:Date.now(), status:"draft",
     job:activeJob() || "", jobSet:false, location:"", date:ymd(n), time:tbNowT(), conductedBy:state.settings.name || "",
     custom:!topic, topic:topic ? JSON.parse(JSON.stringify(topic)) : { id:"custom", rev:"site-specific", status:"custom", title:"", mins:"", intro:"", hazards:[], practices:[], ppe:[], questions:[], takeaways:[], sources:[] },
-    siteHazards:"", notes:"", concerns:"", corrective:"", photos:[], attendees:[], supSig:null, events:[] };
+    siteHazards:"", notes:"", concerns:"", corrective:"", photos:[], attendees:[], supSig:null, events:[],
+    weekKey:o.weekKey || null, mode:o.mode || "crew" };
+  /* 0.28: on my own = the employee reads, acknowledges and signs as the only attendee; no supervisor signature. */
+  if (t.mode === "individual"){ t.step = "read"; t.ack = false; t.attendees = [{ id:uid(), name:state.settings.name || "", sig:null }]; }
   tbAll().unshift(t); return t;
 }
 /* Content edits clear every signature; adding people doesn't. */
@@ -2621,7 +3440,7 @@ function tbHistLabel(){ const t = tbCur(); return t ? `${t.docId} ${t.topic.titl
 
 /* ---------- screens ---------- */
 const tbWrap = inner => `${brandbar()}${tabsHtml()}<main class="wrap twwrap">${window.PIPELINE_DEV ? `<p class="note">DEV: talks stay on this device; sharing only makes test copies.</p>` : ""}${inner}</main>`;
-const tbDraftNote = tp => tp.status === "approved" ? `<span class="pill ok">Approved${tp.reviewer ? " by " + esc(tp.reviewer) : ""}</span>`
+const tbDraftNote = tp => tp.status === "draft" ? `<span class="pill">OSHA-based</span>` : tp.status === "approved" ? `<span class="pill ok">Approved${tp.reviewer ? " by " + esc(tp.reviewer) : ""}</span>`
   : tp.status === "custom" ? `<span class="pill">Site-specific</span>` : `<span class="pill warn">Draft, not yet approved</span>`;
 function tbCard(t){
   const j = jobOf(t.job), signed = t.attendees.filter(a => a.sig).length;
@@ -2633,7 +3452,7 @@ function tbTopicBody(tp){
   const L = (h, a) => a && a.length ? `<h3 class="tbh">${h}</h3><ul class="tbul">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   return `<p class="tbintro">${esc(tp.intro || "")}</p>${L("Hazards", tp.hazards)}${L("Safe work practices", tp.practices)}${L("PPE", tp.ppe)}${L("Discussion questions", tp.questions)}${L("Key takeaways", tp.takeaways)}
     ${tp.sources && tp.sources.length ? `<h3 class="tbh">Sources</h3><ul class="tbul tbsrc">${tp.sources.map(s => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)}</li>`).join("")}</ul>` : ""}
-    <p class="note">${tp.status === "custom" ? "Site-specific talk written on this job." : `Library revision ${esc(tp.rev || "")}. ${tp.status === "approved" ? "" : "Draft content from OSHA and other public sources for M.J. Moran safety review. Not approved company policy."}`}</p>`;
+    <p class="note">${tp.status === "custom" ? "Site-specific talk written on this job." : `Library revision ${esc(tp.rev || "")}. ${tp.status === "approved" ? "" : "Written from OSHA standards and other public sources."}`}</p>`;
 }
 function renderToolbox(){
   const t = tbCur();
@@ -2642,7 +3461,7 @@ function renderToolbox(){
   let inner;
   if (tbView === "library"){
     inner = `<button class="linkbtn" data-act="tbhome">‹ Toolbox talks</button><h2 class="twh">Topic library</h2>
-      <p class="note">${TB_TOPICS.length} topics. Every topic is a draft until M.J. Moran safety staff approve it.</p>
+      <p class="note">${TB_TOPICS.length} topics, written from OSHA standards and other public sources.</p>
       ${TB_TOPICS.map(tp => `<button class="twcard" data-act="tbtopic" data-id="${esc(tp.id)}"><span class="twct"><b>${esc(tp.title)}</b>${tbDraftNote(tp)}</span><span class="twcs">About ${esc(tp.mins)} min</span></button>`).join("")}`;
   } else if (tbView === "topic" && tbTopic(tbTopicId)){
     const tp = tbTopic(tbTopicId);
@@ -2650,9 +3469,10 @@ function renderToolbox(){
       <article class="line drsec"><div class="body">${tbTopicBody(tp)}</div></article>`;
   } else if (tbView === "drafts" || tbView === "history"){
     const list = tbView === "drafts" ? drafts : done;
-    inner = `<button class="linkbtn" data-act="tbhome">‹ Toolbox talks</button><h2 class="twh">${tbView === "drafts" ? "Saved drafts" : "Completed talks"}</h2>${list.length ? list.map(tbCard).join("") : `<p class="note">None yet.</p>`}`;
+    inner = `<button class="linkbtn" data-act="tbhome">‹ Toolbox talks</button><h2 class="twh">${tbView === "drafts" ? "Saved drafts" : "Completed talks"}</h2>${list.length ? list.map(tbCard).join("") : `<p class="note">None yet.</p>`}
+      ${tbView === "history" && list.length ? `<button class="btn ghost twdel" data-act="tbclear">Clear completed (${list.length})</button><p class="note">Removes them from this phone only. PDFs already sent stay in Sent history.</p>` : ""}`;
   } else {
-    inner = `<section class="wcard tbweek"><div class="wlbl">This week’s talk</div><div class="drday" style="font-size:20px;font-weight:800;margin:4px 0">${esc(wt.title)}</div>
+    inner = (typeof TB_WEEKLY_ON !== "undefined" && TB_WEEKLY_ON ? tbWeeklyHome() + `<button class="linkbtn" data-act="tbtopic" data-id="${esc(wt.id)}" style="margin:0 0 10px">Read this week’s talk</button>` + `<section class="wcard tbweek" hidden><div class="wlbl">This week’s talk</div>` : `<section class="wcard tbweek"><div class="wlbl">This week’s talk</div>`) + `<div class="drday" style="font-size:20px;font-weight:800;margin:4px 0">${esc(wt.title)}</div>
         <div class="twcs">About ${esc(wt.mins)} min · ${tbDraftNote(wt)}</div>
         <div class="drcbtns" style="margin-top:12px"><button class="btn primary" data-act="tbweek">Start this talk</button><button class="btn ghost" data-act="tbtopic" data-id="${esc(wt.id)}">Read it</button></div></section>
       <div class="tbgrid">
@@ -2680,7 +3500,12 @@ function tbSigsHtml(t){
       ${s ? `<img src="${s.png}" alt="Supervisor signature">${done ? "" : `<button class="linkbtn" data-act="tbunsign" data-role="sup">Clear</button>`}` : done ? "" : `<button class="btn ghost" data-act="tbsign" data-role="sup">Sign</button>`}</div>
     <p class="note" style="margin:6px 0 0">Signatures are never copied from another talk. Changing the talk clears them.</p>`;
 }
+function tbRemove(list){
+  list.forEach(t => (t.photos || []).forEach(p => idb.del(tbPKey(t.id, p.id)).catch(() => {})));
+  state.tbTalks = tbAll().filter(x => !list.includes(x));
+}
 function renderTBTalk(t){
+  if (t.mode === "individual") return renderTBSolo(t);
   const j = jobOf(t.job), done = tbDone(t), tp = t.topic;
   const tag = j ? `<button class="tag" data-act="tbjob" style="--c:${colorOf(t.job)}" ${done ? "disabled" : ""}><span class="band">${j.no ? `<span class="no">${esc(j.no)}</span>` : ""}<span class="nm">${esc(j.name)}</span></span><span class="jt"></span></button>`
     : `<button class="tag nojob" data-act="tbjob"><span class="band"><span>Pick a job</span></span><span class="jt"></span></button>`;
@@ -2698,11 +3523,54 @@ function renderTBTalk(t){
       <div class="twph">${t.photos.map(p => `<figure><img data-tbp="${esc(p.id)}" alt="Photo">${done ? "" : `<button class="x" data-act="tbphotodel" data-pid="${esc(p.id)}" aria-label="Remove photo">×</button>`}</figure>`).join("")}
         ${done ? "" : `<label class="btn ghost twpbtn"><input type="file" accept="image/*" class="sr" data-tbphoto="1">Add photo (optional)</label>`}</div>`)}
     ${twSec("Attendance and signatures", `<div id="tb-sigs">${tbSigsHtml(t)}</div>`, `<small>${t.attendees.length}</small>`)}
-    ${done ? "" : `<button class="btn ghost twdel" data-act="tbdelete">Delete this draft</button>`}`;
+    <button class="btn ghost twdel" data-act="tbdelete">${done ? "Delete this talk" : "Delete this draft"}</button>`;
   document.getElementById("app").innerHTML = tbWrap(inner) + `<nav class="bar"><div class="wrap">${done
     ? `<button class="btn ghost" data-act="tbagain">New talk, same topic</button><button class="btn go" data-act="tbpreview">View PDF</button>`
     : `<button class="btn ghost" data-act="tbreview">Review PDF</button><button class="btn go" data-act="tbfinal">Complete talk</button>`}</div></nav>`;
   tbThumbs(t); renderSheet();
+}
+
+/* ---------- on my own (0.28): read, then acknowledge and sign ---------- */
+function renderTBSolo(t){
+  const tp = t.topic, done = tbDone(t), me = t.attendees[0] || {}, wk = t.weekKey ? `Week of ${tbWeekRange(t.weekKey)}` : "";
+  let inner, bar;
+  if (done){
+    inner = `<div class="twtop"><button class="linkbtn" data-act="tbhome">‹ Toolbox talks</button><span>${esc(t.docId)}</span><span class="pill ok">Completed</span></div>
+      <section class="wcard tbsolodone"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+        <h2 class="twh">Talk complete</h2><p class="sub">${esc(tp.title)} · signed ${esc(PK.dt(t.completedAt))}</p></section>
+      <section class="wcard"><b>Send your sign-off to the office</b><p class="note" style="margin:6px 0 10px">A PDF with the topic, your notes and your signature. It goes when you send it from the next screen.</p>
+        <button class="btn primary" data-act="tbpreview" style="width:100%">Send to office</button></section>
+      ${t.weekKey ? `<p class="note">Next week’s talk opens Monday, ${esc(PK.date(tbWeekAdd(t.weekKey, 1)))}.</p>` : ""}
+      <article class="line drsec"><div class="body"><h3 class="tbh" style="margin-top:0">${esc(tp.title)}</h3>${tbTopicBody(tp)}</div></article>
+      <button class="btn ghost twdel" data-act="tbdelete">Delete this talk</button>`;
+    bar = `<button class="btn ghost" data-act="tbhome">Toolbox talks</button><button class="btn go" data-act="tbpreview">View PDF</button>`;
+  } else if (t.step !== "sign"){
+    inner = `<div class="twtop"><button class="linkbtn" data-act="tbhome">‹ Toolbox talks</button><span>${esc(wk)}</span></div>
+      <h2 class="twh" style="margin:4px 0">${esc(tp.title)}</h2><p class="note" style="margin-top:0">About ${esc(tp.mins)} min · on your own</p>
+      <article class="line drsec"><div class="body">${tbTopicBody(tp)}</div></article>`;
+    bar = `<button class="btn ghost" data-act="tbhome">Later</button><button class="btn go" data-act="tbsolonext">I’ve read it · Continue</button>`;
+  } else {
+    inner = `<div class="twtop"><button class="linkbtn" data-act="tbsoloback">‹ Back to the talk</button><span>${esc(wk)}</span></div>
+      <h2 class="twh" style="margin:4px 0">Sign off: ${esc(tp.title)}</h2>
+      ${(() => { const j = jobOf(t.job); return `<div class="field"><span>Job you’re on</span>${j
+        ? `<button class="tag" data-act="tbjob" style="--c:${colorOf(t.job)}"><span class="band">${j.no ? `<span class="no">${esc(j.no)}</span>` : ""}<span class="nm">${esc(j.name)}</span></span><span class="jt"></span></button>`
+        : `<button class="tag nojob" data-act="tbjob"><span class="band"><span>Pick a job</span></span><span class="jt"></span></button>`}</div>`; })()}
+      ${tbIn(t, "location", "Location on the job (optional)", { ph:"Building, floor, area" })}
+      <button class="tbsoloack" data-act="tbsoloack" role="checkbox" aria-checked="${!!t.ack}"><span class="tbbox" aria-hidden="true">${t.ack ? "✓" : ""}</span><span>I read this week’s toolbox talk and understand it.</span></button>
+      ${tbIn(t, "siteHazards", "Hazards on my job this week (optional)", { area:true, rows:2 })}
+      ${tbIn(t, "concerns", "Questions or concerns (optional)", { area:true, rows:2 })}
+      <div class="twsig"><div><b>${esc(me.name || "Your signature")}</b><span>${me.sig ? `Signed ${esc(PK.dt(me.sig.at))}` : "Not signed"}</span></div>
+        ${me.sig ? `<img src="${me.sig.png}" alt="Your signature"><button class="linkbtn" data-act="tbunsign" data-role="${esc(me.id)}">Clear</button>` : `<button class="btn ghost" data-act="tbsign" data-role="${esc(me.id)}">Sign</button>`}</div>`;
+    bar = `<button class="btn ghost" data-act="tbsoloback">Back</button><button class="btn go" data-act="tbsolodone">Complete talk</button>`;
+  }
+  document.getElementById("app").innerHTML = tbWrap(inner) + `<nav class="bar"><div class="wrap">${bar}</div></nav>`;
+  renderSheet();
+}
+function tbSoloStart(){
+  const s = tbWeekStatus();
+  if (s.done){ tbOpenId = s.done.id; return; }
+  if (s.draft){ tbOpenId = s.draft.id; return; }
+  const n = tbNew(s.topic, { weekKey:s.k, mode:"individual" }); n.job = activeJob() || ""; tbOpenId = n.id;
 }
 
 /* ---------- edits ---------- */
@@ -2731,12 +3599,17 @@ function tbAddPerson(name){
 }
 function tbIssues(t){
   const bad = [], warn = [];
+  if (t.mode === "individual"){
+    if (!jobOf(t.job)) bad.push("Pick the job you’re on.");
+    if (!t.ack) bad.push("Check the box to confirm you read and understand the talk.");
+    if (!(t.attendees[0] && t.attendees[0].sig)) bad.push("Sign to complete the talk.");
+    return { bad, warn };
+  }
   if (!jobOf(t.job)) bad.push("Pick the job.");
   if (!(t.topic.title || "").trim()) bad.push("Give the talk a title.");
   if (!t.attendees.length) bad.push("Add at least one attendee.");
   if (!t.supSig) bad.push("Supervisor signature is needed to complete the talk.");
   const uns = t.attendees.filter(a => !a.sig).map(a => a.name); if (uns.length) warn.push(`Not signed: ${uns.join(", ")}.`);
-  if (t.topic.status === "draft") warn.push("This topic is a draft that safety staff haven’t approved yet.");
   return { bad, warn };
 }
 
@@ -2748,8 +3621,14 @@ function tbAction(a, el){
     case "tblist": tbOpenId = null; tbView = el.dataset.v; renderToolbox(); return;
     case "tblib": tbOpenId = null; tbView = "library"; renderToolbox(); window.scrollTo(0,0); return;
     case "tbtopic": tbOpenId = null; tbTopicId = el.dataset.id; tbView = "topic"; renderToolbox(); window.scrollTo(0,0); return;
-    case "tbweek": case "tbstart": { const n = tbNew(a === "tbweek" ? tbWeekTopic() : tbTopic(tbTopicId) || tbWeekTopic()); tbOpenId = n.id; save(); renderToolbox(); window.scrollTo(0,0); return; }
+    case "tbweek": case "tbstart": { const wk = a === "tbweek" && typeof TB_WEEKLY_ON !== "undefined" && TB_WEEKLY_ON ? tbMondayOf() : null;
+      const n = tbNew(a === "tbweek" ? tbWeekTopic() : tbTopic(tbTopicId) || tbWeekTopic(), { weekKey:wk, mode:"crew" }); tbOpenId = n.id; save(); tab = "toolbox"; render(); window.scrollTo(0,0); return; }
+    case "tbsolo": tbSoloStart(); save(); tab = "toolbox"; sheet = null; render(); window.scrollTo(0,0); return;
+    case "tbweekopen": { const s = tbWeekStatus(); if (s.done) tbOpenId = s.done.id; tab = "toolbox"; render(); window.scrollTo(0,0); return; }
     case "tbcustom": { const n = tbNew(null); tbOpenId = n.id; save(); renderToolbox(); window.scrollTo(0,0); return; }
+    case "tbclear": { const done = tbAll().filter(tbDone); if (!done.length) return;
+      if (Date.now() - tbDelArmed > 4000){ tbDelArmed = Date.now(); toast(`Tap Clear again to delete all ${done.length} completed talk${done.length === 1 ? "" : "s"} from this phone. Anything already sent stays sent.`); return; }
+      tbDelArmed = 0; tbRemove(done); save(); renderToolbox(); toast("Completed talks cleared"); return; }
     case "tbopen": tbOpenId = el.dataset.id; sheet = null; renderToolbox(); window.scrollTo(0,0); return;
     case "tbjob": if (t && !tbDone(t)){ sheet = { type:"tbjob" }; renderSheet(); } return;
     case "tbpickjob": tbSetJob(el.dataset.k); sheet = null; save(); renderToolbox(); return;
@@ -2760,21 +3639,30 @@ function tbAction(a, el){
       save(); render(); return; }
   }
   if (!t) return;
-  if (tbDone(t) && !["tbpreview","tbreview"].includes(a)) return;
+  if (tbDone(t) && !["tbpreview","tbreview","tbdelete"].includes(a)) return;
   switch (a){
+    case "tbsolonext": t.step = "sign"; save(); renderToolbox(); window.scrollTo(0,0); return;
+    case "tbsoloback": t.step = "read"; save(); renderToolbox(); window.scrollTo(0,0); return;
+    case "tbsoloack": t.ack = !t.ack; t.updatedAt = Date.now(); save(); { const y = window.scrollY; renderToolbox(); window.scrollTo(0, y); } return;
+    case "tbsolodone": { const { bad } = tbIssues(t); if (bad.length) return toast(bad[0]);
+      t.status = "completed"; t.completedAt = Date.now(); t.conductedBy = t.attendees[0].name || t.conductedBy; (t.events = t.events || []).push({ type:"completed", at:t.completedAt });
+      save(); renderToolbox(); window.scrollTo(0,0); toast("Talk completed"); return; }
     case "tbaddp": tbAddPerson(document.getElementById("tb-name")?.value); return;
     case "tbaddcrew": tbAddPerson(el.dataset.n); return;
     case "tbrmp": { t.attendees = t.attendees.filter(x => x.id !== el.dataset.id); save(); const y = window.scrollY; renderToolbox(); window.scrollTo(0, y); return; }
     case "tbsign": sheet = { type:"sign", target:"tb", role:el.dataset.role }; renderSheet(); return;
     case "tbunsign": if (el.dataset.role === "sup") t.supSig = null; else { const p = t.attendees.find(x => x.id === el.dataset.role); if (p) p.sig = null; }
-      save(); { const s = document.getElementById("tb-sigs"); if (s) s.innerHTML = tbSigsHtml(t); } return;
+      save(); { const s = document.getElementById("tb-sigs"); if (s) s.innerHTML = tbSigsHtml(t); else renderToolbox(); } return;
     case "tbphotodel": idb.del(tbPKey(t.id, el.dataset.pid)).catch(() => {}); t.photos = t.photos.filter(p => p.id !== el.dataset.pid); tbEdited(t); save(); renderToolbox(); return;
     case "tbreview": sheet = { type:"tbreview" }; renderSheet(); return;
     case "tbpreview": openPreview("tb"); return;
     case "tbfinal": { const { bad } = tbIssues(t); if (bad.length){ sheet = { type:"tbreview" }; renderSheet(); return; }
       t.status = "completed"; t.completedAt = Date.now(); (t.events = t.events || []).push({ type:"completed", at:t.completedAt }); save(); renderToolbox(); toast("Talk completed and locked."); return; }
-    case "tbdelete": if (Date.now() - tbDelArmed > 4000){ tbDelArmed = Date.now(); toast("Tap Delete again to remove this draft."); return; }
-      t.photos.forEach(p => idb.del(tbPKey(t.id, p.id)).catch(() => {})); state.tbTalks = tbAll().filter(x => x !== t); tbOpenId = null; tbView = "home"; save(); renderToolbox(); toast("Draft deleted"); return;
+    case "tbdelete": { const wasDone = tbDone(t);
+      if (Date.now() - tbDelArmed > 4000){ tbDelArmed = Date.now(); toast(wasDone ? "Tap Delete again to remove this talk from this phone. Anything already sent stays sent." : "Tap Delete again to remove this draft."); return; }
+      tbDelArmed = 0; const thisWeek = wasDone && t.weekKey && typeof tbMondayOf === "function" && t.weekKey === tbMondayOf();
+      tbRemove([t]); tbOpenId = null; tbView = "home"; save(); renderToolbox(); window.scrollTo(0,0);
+      toast(!wasDone ? "Draft deleted" : thisWeek && !tbWeekStatus().done ? "Talk deleted. This week’s talk is open again." : "Talk deleted"); return; }
   }
 }
 function tbSheet(){
@@ -2789,6 +3677,7 @@ function tbSheet(){
 }
 function tbSignMeta(role){
   const t = tbCur(), p = t && t.attendees.find(a => a.id === role);
+  if (t && t.mode === "individual") return { title:`Sign: ${t.topic.title}`, sub:"Confirms you read this toolbox talk and understand it.", label:"Name (print)", name:(p && p.name) || state.settings.name || "", company:false };
   return role === "sup" ? { title:"Supervisor signature", sub:"Confirms this toolbox talk was conducted as recorded.", label:"Name (print)", name:state.settings.name || t.conductedBy || "", company:false }
     : { title:`${p ? p.name : "Attendee"}: sign in`, sub:"Confirms you attended this toolbox talk. Hand the phone to the attendee.", label:"Name (print)", name:p ? p.name : "", company:false };
 }
@@ -2814,9 +3703,9 @@ async function buildTBPdf(t){
   const j = jobOf(t.job) || { name:"", no:"" }, tp = t.topic, C = PK.C;
   const k = PK.start({ title:"TOOLBOX TALK", sub:t.docId, foot:`${t.docId}  ·  ${j.no ? j.no + "  " : ""}${j.name}` });
   let y = PK.header(k);
-  y = PK.fields(k, y, [[["Project", j.name, .44], ["Job no.", j.no, .16], ["Date and time", tbFmt(t.date, t.time), .22], ["Conducted by", t.conductedBy, .18]],
+  y = PK.fields(k, y, [[["Project", j.name, .44], ["Job no.", j.no, .16], ["Date and time", tbFmt(t.date, t.time), .22], [t.mode === "individual" ? "Completed by" : "Conducted by", t.conductedBy, .18]],
     [["Project location", t.location, .6], ["Topic", tp.title, .4]]], { wrap:1 });
-  y = PK.section(k, y, tp.title || "Toolbox talk", { right:t.custom ? "Site-specific talk" : `${tp.mins ? "About " + tp.mins + " min  ·  " : ""}Library rev ${tp.rev}${tp.status === "approved" ? "" : "  ·  DRAFT, not approved policy"}` });
+  y = PK.section(k, y, tp.title || "Toolbox talk", { right:t.custom ? "Site-specific talk" : `${tp.mins ? "About " + tp.mins + " min  ·  " : ""}Library rev ${tp.rev}` });
   if ((tp.intro || "").trim()) y = PK.para(k, y, tp.intro);
   const list = (h, a) => { if (!a || !a.length) return; y = PK.section(k, y, h, { keep:50 }); y = PK.para(k, y, a.map(x => "•  " + x).join("\n"), { size:9.5 }); };
   [["Hazards", tp.hazards], ["Safe work practices", tp.practices], ["PPE", tp.ppe], ["Discussion questions", tp.questions], ["Key takeaways", tp.takeaways]].forEach(([h, a]) => list(h, a));
@@ -2827,10 +3716,16 @@ async function buildTBPdf(t){
   y = PK.table(k, y, { head:["#", "Name", "Signature", "Signed"], body:t.attendees.map((a, i) => [i + 1, a.name, "", a.sig ? PK.dt(a.sig.at) : "Not signed"]), rowH:30,
     cols:{ 0:{ cellWidth:24, halign:"center" }, 1:{ cellWidth:170 }, 2:{ cellWidth:180 }, 3:{ halign:"left" } },
     didDrawCell:c => { const s = c.section === "body" && c.column.index === 2 && sigs[c.row.index]; if (s && s.png) try { k.doc.addImage(s.png, "PNG", c.cell.x + 4, c.cell.y + 3, Math.min(150, c.cell.width - 8), c.cell.height - 6); } catch(e){} } });
+  if (t.mode === "individual"){
+    y = PK.section(k, y, "Acknowledgment", { keep:50 });
+    y = PK.para(k, y, `${t.ack ? "[X]" : "[  ]"}  I read this week’s toolbox talk and understand it.${t.weekKey ? `  (Weekly talk, week of ${tbWeekRange(t.weekKey)}, completed on my own.)` : ""}`);
+    y += 6;
+  } else {
   y = PK.need(k, y, 90); y = PK.section(k, y, "Supervisor", { noBreak:1 }) + 40;
   PK.sig(k, k.L, y, (k.R - k.L - 30) / 2, "Supervisor", t.supSig);
   PK.text(k, t.status === "completed" ? `Completed ${PK.dt(t.completedAt)}` : "Draft: not completed", k.R, y + 22, { s:8, c:C.GRAY, a:"right" });
   y += 46;
+  }
   if (tp.sources && tp.sources.length){ y = PK.section(k, y, "Sources", { keep:40 }); y = PK.para(k, y, tp.sources.map(s => `${s.label}${s.url ? "  " + s.url : ""}`).join("\n"), { size:8.5, lead:11 }); }
   if (t.photos.length){
     y = PK.section(k, y, "Photos", { keep:240 }); const W = k.R - k.L, pw = (W - 16) / 2, ph = pw * 0.75;
@@ -3345,7 +4240,7 @@ function fbEmail(){
   return { subject, body, id:s.id };
 }
 function fbSettingsBlock(){
-  return `<h3>Help &amp; Feedback</h3><div class="opts" style="margin-bottom:16px"><button class="opt" data-act="fbopen"><span><b>Help &amp; Feedback</b><span>Report a problem or suggest an idea</span></span></button></div>`;
+  return `<h3>Help &amp; Feedback</h3><div class="opts" style="margin-bottom:16px"><button class="opt" data-act="fbopen"><span><b>Help &amp; Feedback</b><span>Report a problem or suggest an idea</span></span></button>${typeof wnSettingsRow === "function" ? wnSettingsRow() : ""}</div>`;
 }
 function fbSheet(){
   const t = fbType(), e = fbEnv(), shareFiles = fbDraft.shot && navigator.canShare && (() => { try { return navigator.canShare({ files:[fbDraft.shot] }); } catch(x){ return false; } })();
@@ -3402,6 +4297,124 @@ function fbAction(a, el){
   }
 }
 document.addEventListener("change", e => { if (e.target && e.target.id === "fb-shot"){ fbRead(); fbDraft.shot = e.target.files && e.target.files[0] || null; renderSheet(); } });
+
+</script>
+<script>/* ---- modules/releases.js ---- */
+/* Release notes (0.29.0). The one place employee-facing notes live: the What's New sheet and
+   Settings → Help & Feedback → What's new in Pipeline both read this list. Newest first.
+   RULES (see docs/RELEASE_PROCESS.md):
+   - RELEASES[0].v must equal APP_VERSION (build.py refuses to build otherwise).
+   - Production releases only. DEV-only steps (like 0.28.x) are folded into the next production release.
+   - Write for field employees: what they can do now and why it helps. No code words.
+   - Sections: added (New), improved (Improved), fixed (Fixed), notes (Good to know). Leave a section out when empty.
+   - Each item is [short title, one or two plain sentences]; notes are plain sentences. */
+const RELEASES = Object.freeze([
+  { v:"0.29.0", date:"2026-12-06",
+    added:[
+      ["Weekly toolbox talk", "One short safety talk each week, the same for everyone. It shows on Home on Monday and is due Friday. Read it, sign it and send it in a few minutes, or your foreman can run it with the crew."],
+      ["121 toolbox topics", "Mostly plumbing, HVAC and mechanical, matched to the time of year."],
+      ["What’s new", "This screen. You can find past updates any time in Settings → Help & Feedback."]],
+    improved:[
+      ["Clean up toolbox talks", "Delete a finished talk, or clear the whole completed list. PDFs you already sent stay in Sent history."]],
+    notes:["Your time cards, drafts, photos and sent history are all still here. Nothing to reinstall."] },
+  { v:"0.27.0", date:"2026-12-05",
+    added:[
+      ["Fillable T&M slip", "The T&M slip PDF has fillable boxes, so the office can type in prices."],
+      ["Help & Feedback", "In Settings. Report a problem or suggest an idea by email, with a screenshot if you want."]] },
+  { v:"0.26.3", date:"2026-12-04",
+    fixed:[
+      ["ETO balance", "ETO you enter for earlier days this week now comes off your balance."]],
+    improved:[
+      ["Clearer ETO warning", "You’re told when ETO on your card is dated before your starting balance."]] },
+  { v:"0.26.2", date:"2026-12-04",
+    improved:[
+      ["Cleaner job list", "Sample projects removed from the job list."]] },
+  { v:"0.26.1", date:"2026-12-04",
+    added:[
+      ["ETO and holidays", "ETO and Holiday rows on the time card, an estimated ETO balance (set it up once in Settings) and company holidays filled in for you."]],
+    fixed:[
+      ["T&M slip", "Back on the approved form."]] },
+  { v:"0.25.0", date:"2026-12-04",
+    added:[
+      ["New forms", "Daily Report, Test Witness and Toolbox Talks."],
+      ["Resources", "Dimensional catalogs, suppliers and Safety Data Sheets in one place."],
+      ["Updates", "A bar tells you when a new version is ready. Tap Update now when it suits you."]],
+    notes:["Time card and stock slips keep the approved PDFs."] }
+]);
+
+</script>
+<script>/* ---- modules/whatsnew.js ---- */
+/* What's New (0.29.0). Shows the release notes once per version per install, on the Home screen only.
+   - Remembers the last version shown in its own key (WN_KEY); time cards, drafts and settings are not touched.
+   - New install (no saved data when the page loaded): a short welcome after the name is set, not history.
+   - Existing phone with no key yet (upgrading from 0.27.0 or earlier): the current release.
+   - Skipped versions: every release newer than the last one shown, newest first.
+   - Waits for Home with no other sheet open, so it never covers a form. Never reloads anything.
+   - Release history: Settings → Help & Feedback → What's new in Pipeline (all of RELEASES).
+   - Automated browsers (navigator.webdriver) skip the automatic sheet so other tests aren't covered;
+     tests opt in with window.__WN_TEST. Real phones never set navigator.webdriver. */
+const WN_KEY = window.PIPELINE_DEV ? "pipeline-dev-whatsnew-seen" : "mjm-whatsnew-seen";
+const WN_ACTIONS = new Set(["wncontinue", "wnhistory"]);
+const WN_SHEETS = new Set(["whatsnew"]);
+let wnChecked = false;
+
+const wnGet = () => { try { return localStorage.getItem(WN_KEY); } catch(e){ return null; } };
+const wnSet = v => { try { localStorage.setItem(WN_KEY, v); } catch(e){} };
+const wnDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" }); };
+
+/* Which sheet, if any, this launch should show. */
+function wnPlan(){
+  const seen = wnGet();
+  if (seen === APP_VERSION) return null;
+  if (!seen) return WN_HAD_DATA ? { mode:"update", list:[RELEASES[0]] } : { mode:"welcome" };
+  const list = RELEASES.filter(r => verNewer(r.v, seen) && !verNewer(r.v, APP_VERSION));
+  return list.length ? { mode:"update", list } : null;
+}
+function wnCheck(){
+  if (wnChecked || (navigator.webdriver && !window.__WN_TEST)) return;
+  setTimeout(() => {
+    if (wnChecked || tab !== "home" || sheet || !state.settings.name) return;
+    wnChecked = true;
+    const p = wnPlan(); wnSet(APP_VERSION);
+    if (!p) return;
+    sheet = { type:"whatsnew", mode:p.mode, list:(p.list || []).map(r => r.v) }; renderSheet();
+  }, 0);
+}
+
+function wnItems(r){
+  const S = [["added", "New", "#137FC0", "★"], ["improved", "Improved", "#2E9E5B", "✓"], ["fixed", "Fixed", "#6B4FA0", "⚑"]];
+  return S.filter(([k]) => r[k] && r[k].length).map(([k, label, c, ic]) => `<section class="wnsec"><h3><span style="background:${c}" aria-hidden="true">${ic}</span>${label}</h3><ul>
+      ${r[k].map(([t, d]) => `<li><b>${esc(t)}</b><small>${esc(d)}</small></li>`).join("")}</ul></section>`).join("")
+    + (r.notes && r.notes.length ? `<section class="wnsec"><h3><span style="background:#C98A00" aria-hidden="true">!</span>Good to know</h3>${r.notes.map(n => `<div class="wnnote">${esc(n)}</div>`).join("")}</section>` : "");
+}
+const wnHead = (title, pill, sub) => `<div class="wnhead"><div class="wnbrand"><b>Pipeline</b><i>Keep it flowing</i></div>
+  <h2>${title}</h2><div class="wnmeta"><span class="pill">${esc(pill)}</span><span>${esc(sub)}</span></div></div>`;
+
+function wnSheet(){
+  const s = sheet;
+  if (s.mode === "welcome") return `<div class="wn">${wnHead("Welcome to Pipeline", `Version ${APP_VERSION}`, "M.J. Moran field app")}
+    <div class="wnbody"><section class="wnsec"><h3><span style="background:#137FC0" aria-hidden="true">★</span>Start here</h3><ul>
+      <li><b>Time card</b><small>Right on Home. Fill in each day, then send it at the end of the week.</small></li>
+      <li><b>Field forms</b><small>T&amp;M slips, material, photos, daily reports, valve charts and toolbox talks. Each one makes a PDF you send from your phone.</small></li>
+      <li><b>Trade tools</b><small>Offsets, trade math, elevations and conversions.</small></li></ul></section>
+      <section class="wnsec"><h3><span style="background:#C98A00" aria-hidden="true">!</span>Good to know</h3><div class="wnnote">Everything stays on this phone. Add Pipeline to your Home Screen so it’s one tap away.</div></section></div>
+    <div class="wnfoot"><button class="btn go" data-act="wncontinue">Get started</button><p>Questions or ideas? Settings → Help &amp; Feedback</p></div></div>`;
+  if (s.mode === "history") return `<div class="wn">${wnHead("What’s new in Pipeline", `You have ${APP_VERSION}`, "Every update, newest first")}
+    <div class="wnbody">${RELEASES.map(r => `<div class="wnrel"><h4>Version ${esc(r.v)}<span>${esc(wnDate(r.date))}</span></h4>${wnItems(r)}</div>`).join("")}</div>
+    <div class="wnfoot"><button class="btn go" data-act="wncontinue">Close</button></div></div>`;
+  const list = RELEASES.filter(r => (s.list || []).includes(r.v)), one = list.length === 1;
+  return `<div class="wn">${wnHead("What’s new", `Version ${APP_VERSION}`, one ? wnDate(list[0].date) : `${list.length} updates since you last looked`)}
+    <div class="wnbody">${one ? wnItems(list[0]) : list.map(r => `<div class="wnrel"><h4>Version ${esc(r.v)}<span>${esc(wnDate(r.date))}</span></h4>${wnItems(r)}</div>`).join("")}
+      <button class="linkbtn wnall" data-act="wnhistory">See all updates</button></div>
+    <div class="wnfoot"><button class="btn go" data-act="wncontinue">Continue to Pipeline</button><p>Shows once per update</p></div></div>`;
+}
+function wnAction(a){
+  if (a === "wncontinue"){ sheet = null; renderSheet(); return; }
+  if (a === "wnhistory"){ sheet = { type:"whatsnew", mode:"history" }; renderSheet(); return; }
+}
+function wnSettingsRow(){
+  return `<button class="opt" data-act="wnhistory"><span><b>What’s new in Pipeline</b><span>Version ${esc(APP_VERSION)} and past updates</span></span></button>`;
+}
 
 </script>
 <script>/* ---- modules/keypad.js ---- */
@@ -3503,8 +4516,10 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.27.0";
+const APP_VERSION = "0.29.0";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
+/* 0.29: was anything saved before this page loaded? (What's New: welcome for a new install, notes for an existing one) */
+const WN_HAD_DATA = (() => { try { return !!localStorage.getItem(STORE); } catch(e){ return true; } })();
 
 /* ---------- Dates ---------- */
 const pad = n => String(n).padStart(2,"0");
@@ -3566,7 +4581,7 @@ function render(){
   const w = wk(), dates = datesOf(week), isToday = week === todayWE;
   const todayI = (new Date().getDay()+6)%7;
   const prevWeek = latestWeekBefore(week);
-  if (tab === "home"){ renderHome(); return; }
+  if (tab === "home"){ renderHome(); if (typeof wnCheck === "function") wnCheck(); return; }
   if (tab === "daily"){ if (typeof renderDaily === "function"){ renderDaily(); return; } tab = "home"; toast("Daily Report didn’t load. Reload the app."); }
   if (tab === "toolbox"){ if (typeof renderToolbox === "function"){ renderToolbox(); return; } tab = "home"; }
   if (tab === "tests"){ if (typeof renderTests === "function"){ renderTests(); return; } tab = "home"; toast("Test witness forms didn’t load. Reload the app."); }
@@ -5496,6 +6511,7 @@ function renderHome(){
         return `${lbl && bh < 18 ? `<em class="wv out">${lbl}</em>` : ""}<i class="${h ? "" : "z"}" style="height:${bh}px">${lbl && bh >= 18 ? `<em class="wv">${lbl}</em>` : ""}</i>`; })()}<span>${DAYS[i][0]}</span></div>`).join("")}</div>
       <button class="btn primary" data-act="tab" data-t="time">Open time card</button>
     </section>${typeof etoHome === "function" ? etoHome() + "</div>" : ""}
+    ${typeof tbWeeklyHome === "function" ? tbWeeklyHome({ home:true }) : ""}
 
     ${typeof drHome === "function" ? drHome() : ""}
     <section class="hsec hs-field"><h2>Field</h2>
@@ -5725,8 +6741,9 @@ function renderSheet(){
   if (typeof TB_SHEETS !== "undefined" && TB_SHEETS.has(sheet.type)) inner = tbSheet();
   if (typeof ETO_SHEETS !== "undefined" && ETO_SHEETS.has(sheet.type)) inner = etoSheet();
   if (typeof FB_SHEETS !== "undefined" && FB_SHEETS.has(sheet.type)) inner = fbSheet();
+  if (typeof WN_SHEETS !== "undefined" && WN_SHEETS.has(sheet.type)) inner = wnSheet();
   const prevScroll = el.querySelector(".sheet") ? el.querySelector(".sheet").scrollTop : 0;
-  el.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" data-stop><div class="grab" aria-hidden="true"></div><button class="sheetx" data-act="sheetclose" aria-label="Close">×</button>${inner}</div></div>`;
+  el.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" data-stop data-kind="${esc(sheet.type)}"><div class="grab" aria-hidden="true"></div><button class="sheetx" data-act="sheetclose" aria-label="Close">×</button>${inner}</div></div>`;
   lockBackground();
   const sh = el.querySelector(".sheet"); sheetGestures(sh);
   if (opening) try { sh.focus({ preventScroll:true }); } catch(e){} else sh.scrollTop = prevScroll;
@@ -6098,6 +7115,7 @@ document.addEventListener("click", e => {
   if (typeof TB_ACTIONS !== "undefined" && TB_ACTIONS.has(a)){ tbAction(a, t); return; }
   if (typeof ETO_ACTIONS !== "undefined" && ETO_ACTIONS.has(a)){ etoAction(a, t); return; }
   if (typeof FB_ACTIONS !== "undefined" && FB_ACTIONS.has(a)){ fbAction(a, t); return; }
+  if (typeof WN_ACTIONS !== "undefined" && WN_ACTIONS.has(a)){ wnAction(a); return; }
   switch(a){
     case "devblocked": e.preventDefault(); toast("DEV: use Share Test PDF to email the actual PDF."); break;
     case "day": dayIdx = +t.dataset.d; render(); break;
