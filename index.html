@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="pipeline-version" content="0.50.2">
+<meta name="pipeline-version" content="0.50.3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2072,7 +2072,7 @@ function renderDaily(){
   ${typeof tbDrSection === "function" ? tbDrSection(d) : ""}
   ${drSec("Photos", `<div class="drphotos" id="drphotos">${d.photos.map(p => `<div class="drph"><img data-drp="${esc(p.id)}" alt="${esc(p.caption || "Report photo")}"><input class="in" data-dr="photocap.${esc(p.id)}" value="${esc(p.caption)}" placeholder="Caption"><button class="x" data-act="drphotodel" data-id="${esc(p.id)}" aria-label="Remove photo">×</button></div>`).join("")}</div>
       <div class="pbtns"><label class="btn primary pbtn"><input id="dr-cam" type="file" accept="image/*" capture="environment" class="sr">Take photo</label><label class="btn ghost pbtn"><input id="dr-files" type="file" accept="image/*" multiple class="sr">Photo library</label></div>`)}
-  ${drSec("Sign-off (optional)", d.signature ? `<div class="drsig"><img src="${d.signature.png}" alt="Signature of ${esc(d.signature.name)}"><p class="note">${esc(d.signature.name)}, ${new Date(d.signature.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</p><button class="btn ghost" data-act="drunsign">Remove signature</button></div>`
+  ${drSec("Sign-off (optional)", d.signature ? `<div class="drsig"><img src="${esc(safePng(d.signature.png))}" alt="Signature of ${esc(d.signature.name)}"><p class="note">${esc(d.signature.name)}, ${new Date(d.signature.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</p><button class="btn ghost" data-act="drunsign">Remove signature</button></div>`
       : `<button class="btn ghost" style="width:100%" data-act="drsign">Sign report</button>`)}
   <div id="drhistsec">${drSec("Report history", drHistHtml())}</div>
   <div class="drend"><button class="btn ghost" data-act="drarchive">Save to history and start new</button></div>
@@ -3187,7 +3187,7 @@ const twSec = (title, body, extra = "") => `<article class="line drsec"><div cla
 function twSigsHtml(t){
   const row = (role, label) => { const s = t.sigs[role];
     return `<div class="twsig"><div><b>${label}</b><span>${s ? `${esc(s.name)}${s.company ? ", " + esc(s.company) : ""} · signed ${esc(twFmtDT(s.at))}` : "Not signed"}</span></div>
-      ${s ? `<img src="${s.png}" alt="Signature of ${esc(s.name)}"><button class="linkbtn" data-act="twunsign" data-role="${role}">Remove</button>` : `<button class="btn ghost" data-act="twsign" data-role="${role}">Sign</button>`}</div>`; };
+      ${s ? `<img src="${esc(safePng(s.png))}" alt="Signature of ${esc(s.name)}"><button class="linkbtn" data-act="twunsign" data-role="${role}">Remove</button>` : `<button class="btn ghost" data-act="twsign" data-role="${role}">Sign</button>`}</div>`; };
   return row("sup", "M.J.M. job supervisor") + row("wit", "Witness / owner’s representative")
     + `<p class="note" style="margin:6px 0 0">Changing anything on this test clears both signatures.</p>`;
 }
@@ -5362,6 +5362,8 @@ document.addEventListener("change", e => { if (e.target && e.target.id === "fb-s
    - Sections: added (New), improved (Improved), fixed (Fixed), notes (Good to know). Leave a section out when empty.
    - Each item is [short title, one or two plain sentences]; notes are plain sentences. */
 const RELEASES = Object.freeze([
+  { v:"0.50.3", date:"2026-12-14",
+    fixed:[["Safer restore", "Restoring a backup now checks the file and keeps only real signature pictures. Signatures are always shown safely."]] },
   { v:"0.50.2", date:"2026-12-14",
     fixed:[["T&M signature", "Your signature now sits on the Signature line at its own size, instead of squashed small up by Work ordered by. Sign again on any slip you already signed."]] },
   { v:"0.50.1", date:"2026-12-14",
@@ -5725,7 +5727,7 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.50.2";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
+const APP_VERSION = "0.50.3";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
 /* 0.29: was anything saved before this page loaded? (What's New: welcome for a new install, notes for an existing one) */
 const WN_HAD_DATA = (() => { try { return !!localStorage.getItem(STORE); } catch(e){ return true; } })();
@@ -5918,7 +5920,7 @@ const tmHours = () => sum(tmd().labor.map(l => parseFloat(l.hrs) || 0));
 function sigBoxHtml(){
   const d = tmd();
   return d.sig
-    ? `<img src="${d.sig}" alt="Signature" style="max-width:100%;max-height:96px"><div class="note" style="margin:4px 0 0">${esc(d.orderedBy)}, signed ${new Date(d.sigAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</div>
+    ? `<img src="${esc(safePng(d.sig))}" alt="Signature" style="max-width:100%;max-height:96px"><div class="note" style="margin:4px 0 0">${esc(d.orderedBy)}, signed ${new Date(d.sigAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</div>
        <button class="btn ghost" data-act="sign" style="height:44px;margin-top:8px">Sign again</button>`
     : `<button class="btn primary" data-act="sign" style="width:100%">Get signature</button><p class="note" style="margin:8px 0 0">Hand the phone to the person who ordered the work.</p>`;
 }
@@ -13016,6 +13018,7 @@ async function make(){
   return { file:new File([blob], `Pipeline${CH === "dev" ? " DEV" : ""} backup ${ymd(now)} ${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}.zip`, { type:"application/zip" }), man };
 }
 async function read(file){
+  if (file.size > 500 * 1024 * 1024) throw new Error("That file is too big to be a Pipeline backup.");
   if (!window.JSZip) throw new Error("The backup tool didn’t load. Connect to the internet once and try again.");
   let z; try { z = await JSZip.loadAsync(file); } catch(e){ throw new Error("That file isn’t a Pipeline backup."); }
   const mf = z.file("manifest.json"), df = z.file("data.json"); if (!mf || !df) throw new Error("That file isn’t a Pipeline backup.");
@@ -13030,7 +13033,12 @@ async function apply({ z }){
   for (const n of names) bins[+n.slice(4)] = await z.file(n).async("uint8array");
   const files = data.files.map(([k, v]) => [k, unpack(v, bins)]);
   if (!data.localStorage || typeof data.localStorage[STORE] !== "string") throw new Error("The backup has no saved records in it.");
-  JSON.parse(data.localStorage[STORE]);   // must parse before anything is replaced
+  // PL-24 (0.50.3): the saved records must parse and look like Pipeline's, and any signature picture in them must be
+  // a real PNG; anything else is dropped before it is written
+  let st; try { st = JSON.parse(data.localStorage[STORE]); } catch(e){ throw new Error("The backup’s saved records are damaged. Nothing was changed."); }
+  if (!st || typeof st !== "object" || Array.isArray(st) || typeof st.settings !== "object") throw new Error("That file isn’t a Pipeline backup.");
+  const clean = v => { if (Array.isArray(v)) return v.map(clean); if (v && typeof v === "object"){ for (const k of Object.keys(v)){ if ((k === "png" || k === "sig") && typeof v[k] === "string" && !safePng(v[k])) v[k] = null; else v[k] = clean(v[k]); } } return v; };
+  data.localStorage[STORE] = JSON.stringify(clean(st));
   // saved records first, then the file store in one transaction; if either fails, the old records go back
   const old = {}; KEYS().forEach(k => old[k] = localStorage.getItem(k));
   const put = src => KEYS().forEach(k => { if (src[k] != null) localStorage.setItem(k, src[k]); else localStorage.removeItem(k); });
