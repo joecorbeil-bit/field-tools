@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="pipeline-version" content="0.50.0">
+<meta name="pipeline-version" content="0.50.1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1623,6 +1623,10 @@ body.desk .navbar{left:232px}
 .navhub .bigbtn{width:100%;min-height:56px;font-size:18px;margin:12px 0}
 .navsec .hb span{white-space:normal}
 .navsec .etohome,.navsec .mncard{margin-bottom:12px}
+/* 0.50.1 (Joe's screenshot 12/14, iOS 26.6.2 Home Screen app): iOS 26 can leave room for a Safari toolbar that
+   isn't there, so bars pinned to the bottom stop short and the page shows below them. Each bottom bar now carries
+   a strip of its own color down past the bottom edge. Harmless where the bug doesn't happen (it's off screen). */
+.navbar::after,.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:inherit;pointer-events:none}
 
 </style>
 <style>/* ---- modules/theme.css ---- */
@@ -5358,6 +5362,8 @@ document.addEventListener("change", e => { if (e.target && e.target.id === "fb-s
    - Sections: added (New), improved (Improved), fixed (Fixed), notes (Good to know). Leave a section out when empty.
    - Each item is [short title, one or two plain sentences]; notes are plain sentences. */
 const RELEASES = Object.freeze([
+  { v:"0.50.1", date:"2026-12-14",
+    fixed:[["Gap under the bottom buttons", "On iOS 26 a strip of the page could show below the Home, Job, Tools, Me buttons. The buttons now reach the bottom of the screen."]] },
   { v:"0.50.0", date:"2026-12-14",
     added:[
       ["Home, Job, Tools, Me", "Four buttons along the bottom. Home shows what’s due, with the time card always on top. Pin the tools you use most."],
@@ -5717,7 +5723,7 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.50.0";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
+const APP_VERSION = "0.50.1";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
 /* 0.29: was anything saved before this page loaded? (What's New: welcome for a new install, notes for an existing one) */
 const WN_HAD_DATA = (() => { try { return !!localStorage.getItem(STORE); } catch(e){ return true; } })();
