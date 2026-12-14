@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="pipeline-version" content="0.50.1">
+<meta name="pipeline-version" content="0.50.2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2886,7 +2886,7 @@ function buildTMV019(){
   t("DATE COMPLETED", L+3, 675, { b:1, s:7.5 }); t("TOTAL MATERIALS", 235, 675, { b:1, s:7.5 }); t(mdy(d.completed), L+4, 690, { s:10, c:INK });
   t("Work ordered by:", L, 712, { s:9 }); doc.line(L,715,M,715); doc.setTextColor(...INK); fitBox(doc, d.orderedBy, 112, 701, 240, 14);
   t("Signature:", L, 740, { s:9 }); doc.line(L,743,M,743);
-  if (d.sig){ const im = new Image(); doc.addImage(d.sig, "PNG", 88, 714, 150, 28); t("Signed " + new Date(d.sigAt).toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}), M, 740, { s:6.5, a:"right" }); }
+  if (d.sig){ tmSigPlace(doc, d); t("Signed " + new Date(d.sigAt).toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}), M, 740, { s:6.5, a:"right" }); }
   t("I hereby acknowledge the satisfactory completion of the above described work.", L, 756, { s:6.5 });
   // description
   box(R0,180,R-R0,18,1); t("DESCRIPTION OF WORK", (R0+R)/2, 192, { s:8.5, a:"center" }); box(R0,198,R-R0,222);
@@ -2997,7 +2997,7 @@ function buildTMFillable(){
   F("Date_Completed", L+2, 678, 192, 16, mdy(d.completed), { s:10 }); F("Materials_Box_Total", 234, 678, 118, 16, "", { s:10, a:"right" });
   t("Work ordered by:", L, 712, { s:9 }); doc.line(L,715,M,715); F("Work_Ordered_By", 110, 701, 244, 13.5, d.orderedBy, { s:10 });
   t("Signature:", L, 740, { s:9 }); doc.line(L,743,M,743);
-  if (d.sig){ doc.addImage(d.sig, "PNG", 88, 714, 150, 28); t("Signed " + new Date(d.sigAt).toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}), M, 740, { s:6.5, a:"right" }); }
+  if (d.sig){ tmSigPlace(doc, d); t("Signed " + new Date(d.sigAt).toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}), M, 740, { s:6.5, a:"right" }); }
   t("I hereby acknowledge the satisfactory completion of the above described work.", L, 756, { s:6.5 });
   // description (same font sizing as v0.19; text that doesn't fit continues on page 2, as before)
   box(R0,180,R-R0,18,1); t("DESCRIPTION OF WORK", (R0+R)/2, 192, { s:8.5, a:"center" }); box(R0,198,R-R0,222);
@@ -5362,6 +5362,8 @@ document.addEventListener("change", e => { if (e.target && e.target.id === "fb-s
    - Sections: added (New), improved (Improved), fixed (Fixed), notes (Good to know). Leave a section out when empty.
    - Each item is [short title, one or two plain sentences]; notes are plain sentences. */
 const RELEASES = Object.freeze([
+  { v:"0.50.2", date:"2026-12-14",
+    fixed:[["T&M signature", "Your signature now sits on the Signature line at its own size, instead of squashed small up by Work ordered by. Sign again on any slip you already signed."]] },
   { v:"0.50.1", date:"2026-12-14",
     fixed:[["Gap under the bottom buttons", "On iOS 26 a strip of the page could show below the Home, Job, Tools, Me buttons. The buttons now reach the bottom of the screen."]] },
   { v:"0.50.0", date:"2026-12-14",
@@ -5723,7 +5725,7 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.50.1";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
+const APP_VERSION = "0.50.2";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
 /* 0.29: was anything saved before this page loaded? (What's New: welcome for a new install, notes for an existing one) */
 const WN_HAD_DATA = (() => { try { return !!localStorage.getItem(STORE); } catch(e){ return true; } })();
@@ -6016,6 +6018,26 @@ function initSigPad(){
   c.onpointerdown = e => { down = true; last = pt(e); c.setPointerCapture(e.pointerId); e.preventDefault(); };
   c.onpointermove = e => { if (!down) return; const p = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); last = p; sigDirty = true; e.preventDefault(); };
   c.onpointerup = c.onpointercancel = () => { down = false; };
+}
+/* 0.50.2: the signature as drawn, cropped to the ink (the pad's gray guide line and empty space dropped), so the
+   T&M PDF can place it at its own shape on the Signature line instead of squashing the whole 200 px pad into it. */
+function sigTrim(c){
+  try {
+    const g = c.getContext("2d"), W = c.width, H = c.height, px = g.getImageData(0, 0, W, H).data;
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const i = (y * W + x) * 4; if (px[i] * .3 + px[i+1] * .59 + px[i+2] * .11 < 150){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 < 0) return { png:c.toDataURL("image/png"), w:W, h:H };
+    const pad = Math.round(4 * (window.devicePixelRatio || 1)); x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(W - 1, x1 + pad); y1 = Math.min(H - 1, y1 + pad);
+    const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+    const og = o.getContext("2d"); og.fillStyle = "#fff"; og.fillRect(0, 0, o.width, o.height); og.drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    return { png:o.toDataURL("image/png"), w:o.width, h:o.height };
+  } catch(e){ return { png:c.toDataURL("image/png"), w:c.width, h:c.height }; }
+}
+/* place a T&M signature on the Signature line at its own shape (older signatures without a size keep the old box) */
+function tmSigPlace(doc, d){
+  if (!d.sig) return;
+  if (d.sigW && d.sigH){ const s = Math.min(165 / d.sigW, 26 / d.sigH), w = d.sigW * s, h = d.sigH * s; doc.addImage(d.sig, "PNG", 88, 741 - h, w, h); }
+  else doc.addImage(d.sig, "PNG", 88, 714, 150, 28);
 }
 function tmIssues(){
   const d = tmd(), bad = [], warn = [];
@@ -8581,7 +8603,7 @@ document.addEventListener("click", e => {
       if (sheet.target === "tb" && typeof tbSetSignature === "function"){ tbSetSignature(sheet.role, nm, document.getElementById("sigpad").toDataURL("image/png")); sheet = null; render(); toast("Signature saved"); break; }
       if (sheet.target === "tw" && typeof twSetSignature === "function"){ twSetSignature(sheet.role, nm, document.getElementById("sigpad").toDataURL("image/png"), (document.getElementById("sig-co")?.value || "").trim()); sheet = null; render(); toast("Signature saved"); break; }
       if (sheet.target === "dr" && typeof drSetSignature === "function"){ drSetSignature(nm, document.getElementById("sigpad").toDataURL("image/png")); sheet = null; render(); toast("Signature saved"); break; }
-      const d = tmd(); d.orderedBy = nm; d.sig = document.getElementById("sigpad").toDataURL("image/png"); d.sigAt = Date.now();
+      const d = tmd(); d.orderedBy = nm; { const t = sigTrim(document.getElementById("sigpad")); d.sig = t.png; d.sigW = t.w; d.sigH = t.h; } d.sigAt = Date.now();
       save(); sheet = null; render(); toast("Signature saved"); break; }
     case "tmatrm": { const d = tmd(), a = (d.atts || []).find(x => x.id === t.dataset.id); if (a){
       const attachments = d.atts;
