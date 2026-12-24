@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="pipeline-version" content="0.51.0">
+<meta name="pipeline-version" content="0.51.1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6346,6 +6346,8 @@ Send to: ${FEEDBACK_CONFIG.to}` : "");
    - Sections: added (New), improved (Improved), fixed (Fixed), notes (Good to know). Leave a section out when empty.
    - Each item is [short title, one or two plain sentences]; notes are plain sentences. */
 const RELEASES = Object.freeze([
+  { v:"0.51.1", date:"2026-12-23",
+    fixed:[["Safer backups", "Restoring a backup now checks the whole file first. A damaged file, or one someone has changed, is turned away and everything on your phone stays as it was."]] },
   { v:"0.51.0", date:"2026-12-15",
     added:[["Problem log", "If something goes wrong in Pipeline, your phone now writes it down. See it in Settings, Help & Feedback, Problem log on this phone. Tap Copy and paste it into your feedback so it can be fixed. It stays on your phone and is never sent on its own."]],
     fixed:[
@@ -6695,16 +6697,23 @@ function storageNotice(message){
   document.getElementById("storage-status").textContent = message;
 }
 
+/* What the loader needs to open saved records. Restore uses the same check before it replaces anything (R-02, DEV 0.51.2).
+   Returns null when the records can be opened, otherwise a short reason. */
+function snapshotProblem(saved){
+  const obj = v => !!v && typeof v === "object" && !Array.isArray(v);
+  if (!obj(saved)) return "not a record set";
+  if (!obj(saved.settings)) return "no settings";
+  if (!obj(saved.weeks)) return "no time card weeks";
+  for (const w of Object.values(saved.weeks)) if (!obj(w) || !Array.isArray(w.lines) || !w.lines.every(obj)) return "a damaged time card week";
+  return null;
+}
+
 function load(){
   try {
     savedSnapshot = localStorage.getItem(STORE);
     if (savedSnapshot === null) return seed();
     const saved = JSON.parse(savedSnapshot);
-    if (!saved?.settings || !saved.weeks ||
-        typeof saved.settings !== "object" || Array.isArray(saved.settings) ||
-        typeof saved.weeks !== "object" || Array.isArray(saved.weeks)){
-      throw new Error("Invalid Pipeline snapshot");
-    }
+    if (snapshotProblem(saved)) throw new Error("Invalid Pipeline snapshot");
     // Older phase rows can inherit a job from the preceding row.
     for (const savedWeek of Object.values(saved.weeks)){
       let lastJob = null;
@@ -6816,7 +6825,7 @@ const phaseName = c => (PHASE_GROUPS.flatMap(g => g.items).concat(state.customPh
 const COLORS = ["#6E7C8A","#137FC0","#2E8B57","#D9731F","#6B4FA0","#B23A6B"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* Bump on every build that ships; the update button compares this with the hosted copy. */
-const APP_VERSION = "0.51.0";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
+const APP_VERSION = "0.51.1";   // must match RELEASES[0].v in modules/releases.js (build.py checks)
 const STORE = window.PIPELINE_DEV ? "pipeline-dev-timecard-v1" : "mjm-timecard-v1";
 /* 0.29: was anything saved before this page loaded? (What's New: welcome for a new install, notes for an existing one) */
 const WN_HAD_DATA = (() => { try { return !!localStorage.getItem(STORE); } catch(e){ return true; } })();
@@ -16910,7 +16919,7 @@ ${p.text}
         if (!b) throw new Error("backup file is missing part " + v.i);
         if (v.__bk === "blob") return v.name ? new File([b], v.name, { type: v.type || "" }) : new Blob([b], { type: v.type || "" });
         if (v.__bk === "ab") return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
-        const C = globalThis[v.t] || Uint8Array;
+        const C = { Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, Float64Array, Uint8ClampedArray }[v.t] || Uint8Array;
         return new C(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
       }
       const o = {};
@@ -16955,12 +16964,16 @@ ${p.text}
     const man = JSON.parse(await mf.async("string"));
     if (man.app !== "Pipeline" || man.format !== 1) throw new Error("That file isn’t a Pipeline backup.");
     if (man.channel !== CH) throw new Error(man.channel === "dev" ? "That’s a DEV backup. It can only be restored into Pipeline DEV." : "That’s a production backup. It can’t be restored into Pipeline DEV.");
+    const whole = (v) => Number.isSafeInteger(v) && v >= 0;
+    if (!man.counts || !["weeks", "history", "files"].every((k) => whole(man.counts[k])) || typeof man.version !== "string" || man.version.length > 20 || isNaN(Date.parse(man.createdAt))) throw new Error("That file isn’t a Pipeline backup.");
     return { z, man };
   }
   async function apply({ z }) {
     const data = JSON.parse(await z.file("data.json").async("string")), bins = [];
     const names = Object.keys(z.files).filter((n) => /^bin\/\d+$/.test(n)).sort((a, b) => +a.slice(4) - +b.slice(4));
     for (const n of names) bins[+n.slice(4)] = await z.file(n).async("uint8array");
+    if (!Array.isArray(data.files) || !data.files.every((f) => Array.isArray(f) && f.length === 2 && typeof f[0] === "string"))
+      throw new Error("That backup is incomplete or damaged. Nothing was changed.");
     const files = data.files.map(([k, v]) => [k, unpack(v, bins)]);
     if (!data.localStorage || typeof data.localStorage[STORE] !== "string") throw new Error("The backup has no saved records in it.");
     let st;
@@ -16970,6 +16983,7 @@ ${p.text}
       throw new Error("The backup’s saved records are damaged. Nothing was changed.");
     }
     if (!st || typeof st !== "object" || Array.isArray(st) || typeof st.settings !== "object") throw new Error("That file isn’t a Pipeline backup.");
+    if (snapshotProblem(st)) throw new Error("That backup is incomplete or damaged. Nothing was changed.");
     const clean = (v) => {
       if (Array.isArray(v)) return v.map(clean);
       if (v && typeof v === "object") {
@@ -17008,7 +17022,7 @@ ${p.text}
   <div class="stack"><button class="btn ghost" data-act="bkmake">${busy ? "Making the backup…" : "Back up"}</button>
   <label class="btn ghost bkpick">Restore from a backup<input type="file" accept=".zip,application/zip" class="sr" id="bk-file"></label></div>
   ${picked ? `<div class="issues ${armed ? "bad" : ""}" style="margin-top:10px"><strong>Backup from ${esc(when(picked.man.createdAt))} (v${esc(picked.man.version)})</strong>
-    ${picked.man.counts.weeks} time card weeks, ${picked.man.counts.history} sent items, ${picked.man.counts.files} stored files.<br>Restoring replaces everything on this phone with this backup.
+    ${Number(picked.man.counts.weeks)} time card weeks, ${Number(picked.man.counts.history)} sent items, ${Number(picked.man.counts.files)} stored files.<br>Restoring replaces everything on this phone with this backup.
     <div class="stack" style="margin-top:10px"><button class="btn danger" data-act="bkapply">${armed ? "Tap again to replace everything" : "Replace everything"}</button><button class="btn ghost" data-act="bkcancel">Cancel</button></div></div>` : ""}`;
   var again = () => {
     if (sheet && sheet.type === "settings") renderSheet();
